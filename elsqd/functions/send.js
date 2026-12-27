@@ -1,30 +1,31 @@
-// netlify/functions/send.js
-exports.handler = async (event) => {
-  // Разрешаем только POST
-  if (event.httpMethod !== "POST") {
-    return { statusCode: 405, body: "Method Not Allowed" };
+export async function onRequest(context) {
+  const { request, env } = context;
+
+  if (request.method === "OPTIONS") {
+    return new Response(null, {
+      status: 204,
+      headers: {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Headers": "Content-Type",
+        "Access-Control-Allow-Methods": "POST, OPTIONS",
+      },
+    });
   }
 
-  // CORS-заголовки (можно ограничить вашым доменом вместо *)
-  const headers = {
-    "Access-Control-Allow-Origin": "https://elsanketa.netlify.app",
-    "Access-Control-Allow-Headers": "Content-Type",
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-  };
-
-  // Обработка preflight-запроса
-  if (event.httpMethod === "OPTIONS") {
-    return { statusCode: 204, headers, body: "" };
+  if (request.method !== "POST") {
+    return new Response("Method Not Allowed", { status: 405 });
   }
 
-  // Читаем URL вебхука из переменной окружения (на сервере, не в браузере!)
-  const webhookUrl = process.env.DISCORD_WEBHOOK_URL;
+  const webhookUrl = env.DISCORD_WEBHOOK_URL;
   if (!webhookUrl) {
-    return { statusCode: 500, headers, body: JSON.stringify({ error: "Webhook not configured" }) };
+    return new Response(JSON.stringify({ error: "Webhook not configured" }), {
+      status: 500,
+      headers: { "Content-Type": "application/json" },
+    });
   }
 
   try {
-    const payload = JSON.parse(event.body || "{}");
+    const payload = await request.json();
     const res = await fetch(webhookUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -36,18 +37,14 @@ exports.handler = async (event) => {
       throw new Error(`Discord: ${res.status} ${text}`);
     }
 
-    // Возвращаем ID сообщения (если нужно для номера заявки)
-    const data = await res.json().catch(() => ({}));
-    return {
-      statusCode: 200,
-      headers,
-      body: JSON.stringify({ ok: true, id: data.id || null }),
-    };
+    return new Response(JSON.stringify({ ok: true }), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
   } catch (err) {
-    return {
-      statusCode: 500,
-      headers,
-      body: JSON.stringify({ ok: false, error: err.message }),
-    };
+    return new Response(JSON.stringify({ ok: false, error: err.message }), {
+      status: 500,
+      headers: { "Content-Type": "application/json" },
+    });
   }
-};
+}
