@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#0b0910">
   <meta name="description" content="Elysium Squad — команда VanillaSquad. Наш город, состав, правила, анкета и сборка модов.">
   <title>Elysium Squad — VanillaSquad</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23e9d5ff'/%3E%3Cstop offset='100%25' stop-color='%237e4be0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23160b2b'/%3E%3Crect x='2.5' y='2.5' width='59' height='59' rx='13.5' fill='none' stroke='%23a879ff' stroke-opacity='0.6' stroke-width='2.5'/%3E%3Cpath d='M40 18H20V46H40M20 32H35' fill='none' stroke='url(%23g)' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolygon points='48,9 55,17 48,25 41,17' fill='%23fff' stroke='%23a879ff' stroke-width='1.5'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,12 +18,13 @@
     .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.04em}.brand-mark{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#7c4db4,#b18af0 55%,#8be5a9);display:grid;place-items:center;color:#120e1a;box-shadow:0 0 28px rgba(168,121,238,.28);font-size:20px}
     .links{display:flex;align-items:center;gap:24px;color:var(--muted);font-size:14px;font-weight:700}.links a:hover,.links a.active,.links button:hover,.links button.active{color:var(--green)}
     .link-btn{background:transparent;border:0;color:var(--muted);font:inherit;cursor:pointer;padding:0;transition:color .2s}
-    .discord{padding:11px 17px;border-radius:12px;background:linear-gradient(110deg,#8f65d0,#a879ee);color:#fff!important;box-shadow:0 8px 28px rgba(168,121,238,.18);font-weight:700;font-size:14px}
+    .discord{padding:11px 17px;border-radius:12px;background:linear-gradient(110deg,#8f65d0,#a879ee);color:#fff!important;box-shadow:0 8px 28px rgba(168,121,238,.18);font-weight:700;font-size:14px;white-space:nowrap}
     .page{display:none}.page.active{display:block}
     .hero{padding:92px 0 72px;position:relative;overflow:hidden}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green);flex-shrink:0}
     h1{font-size:clamp(44px,8vw,82px);line-height:1.03;letter-spacing:-.065em;margin:20px 0 20px}.gradient{background:linear-gradient(100deg,#fff 12%,#c7a6ff 53%,#a0f0b9 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
     .lead{max-width:690px;color:#c0bacb;font-size:clamp(16px,2vw,19px);margin:0}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 19px;border-radius:13px;font-weight:800;font-size:14px;font-family:inherit;border:1px solid var(--line);cursor:pointer;transition:.2s}.btn.primary{background:linear-gradient(110deg,#8f65d0,#a879ee);border:0;color:white;box-shadow:0 10px 30px rgba(168,121,238,.2)}.btn.secondary{background:rgba(255,255,255,.035);color:#e9e2f5}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn:disabled{opacity:.6;cursor:not-allowed;transform:none;filter:none}
-    .hero-note{margin-top:52px;display:flex;gap:10px;align-items:center;color:var(--muted);font-size:13px}.hero-note strong{color:var(--green)}
+    .hero-note{margin-top:52px;display:flex;gap:10px;align-items:center;color:var(--muted);font-size:13px;flex-wrap:wrap}.hero-note strong{color:var(--green)}
+    .ip-copy{display:inline-flex}.ip-copy button{border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--text);border-radius:10px;padding:7px 12px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:.2s}.ip-copy button:hover{border-color:var(--purple);color:var(--green)}
     section{padding:64px 0;scroll-margin-top:88px}.section-head{margin-bottom:28px}.kicker{color:var(--green);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.section-head h2{font-size:clamp(29px,4vw,43px);letter-spacing:-.045em;line-height:1.15;margin:8px 0}.section-head p{color:var(--muted);max-width:650px;margin:0}
     .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,rgba(26,23,38,.92),rgba(15,14,23,.94));border:1px solid var(--line);border-radius:19px;padding:24px;box-shadow:0 16px 50px rgba(0,0,0,.16)}.card-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:rgba(168,121,238,.13);color:#d7bdff;font-size:20px;margin-bottom:18px}.card h3{margin:0 0 7px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:14px}
     .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}.stat{padding:18px 20px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.025)}.stat b{display:block;font-size:22px;color:var(--green)}.stat span{color:var(--muted);font-size:12px}
@@ -31,7 +33,7 @@
     .join{border:1px solid rgba(168,121,238,.3);background:radial-gradient(ellipse at 100% 0%,rgba(154,240,181,.13),transparent 45%),linear-gradient(120deg,rgba(88,55,130,.25),rgba(20,18,30,.9));border-radius:24px;padding:34px;display:flex;align-items:center;justify-content:space-between;gap:24px}.join h2{font-size:clamp(26px,4vw,38px);margin:0 0 8px;letter-spacing:-.04em}.join p{margin:0;color:var(--muted);max-width:600px}
     footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
-    /* Анкета в стиле about.html */
+    /* Анкета */
     .form-shell{max-width:720px;margin:0 auto}
     .form-card{background:linear-gradient(145deg,rgba(26,23,38,.92),rgba(15,14,23,.94));border:1px solid var(--line);border-radius:24px;padding:34px 32px 32px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
     .form-card-head{margin-bottom:26px;padding-bottom:20px;border-bottom:1px solid var(--line)}
@@ -48,8 +50,111 @@
     .hp-field{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
     .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;z-index:100;background:rgba(17,16,26,.96);border:1px solid var(--green);color:var(--text);padding:12px 18px;border-radius:14px;font-size:13px;font-weight:700;box-shadow:0 14px 36px rgba(0,0,0,.5);display:flex;align-items:center;gap:9px;transition:opacity .25s ease,transform .25s ease}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
     .mod-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}.mod-item{background:linear-gradient(145deg,rgba(26,23,38,.92),rgba(15,14,23,.94));border:1px solid var(--line);border-radius:15px;padding:16px 18px;display:flex;align-items:center;gap:11px;font-size:14px;font-weight:600}.mod-item .dot{width:8px;height:8px}
-    .ip-copy{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}.ip-copy button{border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--text);border-radius:10px;padding:8px 12px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}.ip-copy button:hover{border-color:var(--purple);color:var(--green)}
+
+    /* Планшеты и мобилки */
     @media(max-width:760px){.nav{height:auto;min-height:70px;flex-wrap:wrap;padding:13px 0}.links{order:3;width:100%;overflow:auto;gap:18px;padding-bottom:4px}.links a,.links button{white-space:nowrap}.grid{grid-template-columns:1fr}.members{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.hero{padding:65px 0 50px}.join{align-items:flex-start;flex-direction:column}.discord{padding:9px 12px}.radio-group{grid-template-columns:1fr}.mod-list{grid-template-columns:1fr}.form-card{padding:24px 18px 22px;border-radius:20px}}
+
+    /* ===== ОПТИМИЗАЦИЯ ПОД 2K / БОЛЬШИЕ ЭКРАНЫ (1600px+) ===== */
+    @media (min-width: 1600px) {
+      body {
+        background:
+          radial-gradient(ellipse 900px 600px at 18% 4%, rgba(116, 61, 164, .25), transparent 60%),
+          radial-gradient(ellipse 820px 560px at 82% 22%, rgba(71, 158, 116, .15), transparent 58%),
+          var(--bg);
+      }
+      .wrap { width: min(1360px, calc(100% - 80px)); }
+      .nav { height: 86px; gap: 32px; }
+      .brand { font-size: 19px; gap: 14px; }
+      .brand-mark { width: 46px; height: 46px; border-radius: 15px; font-size: 23px; }
+      .links { gap: 30px; font-size: 16px; }
+      .discord { padding: 13px 22px; font-size: 15px; border-radius: 14px; }
+
+      .hero { padding: 112px 0 88px; }
+      .eyebrow { font-size: 13px; gap: 10px; }
+      h1 { font-size: clamp(58px, 6.2vw, 96px); margin: 22px 0 24px; }
+      .lead { max-width: 820px; font-size: 21px; }
+      .actions { gap: 15px; margin-top: 36px; }
+      .btn { padding: 15px 24px; font-size: 15px; border-radius: 14px; }
+      .hero-note { margin-top: 60px; font-size: 15px; gap: 12px; }
+
+      section { padding: 80px 0; }
+      .section-head { margin-bottom: 34px; }
+      .kicker { font-size: 12px; }
+      .section-head h2 { font-size: clamp(36px, 3.4vw, 50px); }
+      .section-head p { max-width: 780px; font-size: 16px; }
+
+      .grid { gap: 20px; }
+      .card { padding: 28px; border-radius: 21px; }
+      .card-icon { width: 48px; height: 48px; font-size: 22px; margin-bottom: 20px; }
+      .card h3 { font-size: 19px; }
+      .card p { font-size: 15px; }
+
+      .stats { gap: 16px; margin-top: 32px; }
+      .stat { padding: 22px 24px; border-radius: 17px; }
+      .stat b { font-size: 25px; }
+      .stat span { font-size: 13px; }
+
+      .members { gap: 20px; }
+      .member { gap: 20px; }
+      .avatar { width: 68px; height: 68px; flex-basis: 68px; font-size: 22px; border-radius: 19px; }
+      .member h3 { font-size: 21px; }
+      .member small { font-size: 14px; }
+      .member-links a { font-size: 13px; padding: 7px 13px; }
+
+      .rules-intro { padding: 26px 28px; font-size: 16px; }
+      .rule-group { border-radius: 18px; margin: 16px 0; }
+      .rule-group summary { padding: 22px 26px; font-size: 17px; }
+      .rule-content { padding: 0 26px 24px; font-size: 15px; }
+
+      .join { padding: 42px; border-radius: 28px; gap: 32px; }
+      .join h2 { font-size: clamp(30px, 3vw, 42px); }
+      .join p { max-width: 720px; font-size: 16px; }
+
+      /* Форма анкеты на 2K */
+      .form-shell { max-width: 860px; }
+      .form-card { padding: 42px 40px 40px; border-radius: 26px; }
+      .form-card-head { margin-bottom: 30px; padding-bottom: 24px; }
+      .form-card-head h2 { font-size: 36px; }
+      .form-card-head p { font-size: 15px; }
+
+      #form {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        column-gap: 18px;
+        row-gap: 18px;
+      }
+      #form > .field { margin-bottom: 0; grid-column: 1 / -1; }
+      #form > .field:nth-child(1),
+      #form > .field:nth-child(2),
+      #form > .field:nth-child(3) {
+        grid-column: span 1;
+      }
+      #form > .submit-btn,
+      #form > #err-form {
+        grid-column: 1 / -1;
+        margin-top: 4px;
+      }
+
+      .field-label { font-size: 14px; }
+      input, select, textarea { padding: 15px 17px; font-size: 16px; border-radius: 14px; }
+      textarea { min-height: 110px; }
+      .radio-option { padding: 15px 17px; font-size: 15px; }
+      .radio-icon { width: 40px; height: 40px; }
+      .submit-btn { padding: 17px; font-size: 16px; }
+      .success h2 { font-size: 28px; }
+
+      .mod-list { gap: 16px; }
+      .mod-item { padding: 20px 22px; font-size: 15px; }
+    }
+
+    /* ===== 4K / УЛЬТРАШИРОКИЕ (2200px+) ===== */
+    @media (min-width: 2200px) {
+      .wrap { width: min(1520px, calc(100% - 120px)); }
+      .nav { height: 92px; }
+      .hero { padding: 130px 0 100px; }
+      .form-shell { max-width: 920px; }
+      .form-card { padding: 48px 46px 46px; }
+    }
   </style>
 </head>
 <body>
@@ -57,18 +162,18 @@
   <div class="wrap nav">
     <a class="brand" href="#" onclick="showPage('about'); return false;"><span class="brand-mark">✦</span><span>ELYSIUM SQUAD</span></a>
     <nav class="links" aria-label="Основная навигация">
-      <button class="link-btn active" onclick="goAbout('#about')">О нас</button>
-      <button class="link-btn" onclick="goAbout('#team')">Наша команда</button>
-      <button class="link-btn" onclick="goAbout('#rules')">Правила</button>
-      <button class="link-btn" onclick="showPage('anketa')">Анкета</button>
-      <button class="link-btn" onclick="showPage('modpack')">Сборка модов</button>
+      <button class="link-btn active" data-nav="about" onclick="goAbout('#about')">О нас</button>
+      <button class="link-btn" data-nav="about" onclick="goAbout('#team')">Наша команда</button>
+      <button class="link-btn" data-nav="about" onclick="goAbout('#rules')">Правила</button>
+      <button class="link-btn" data-nav="anketa" onclick="showPage('anketa')">Анкета</button>
+      <button class="link-btn" data-nav="modpack" onclick="showPage('modpack')">Сборка модов</button>
     </nav>
     <a class="btn discord" href="https://discord.gg/Uftvv6Q4kg" target="_blank" rel="noreferrer">Наш Discord ↗</a>
   </div>
 </header>
 
 <main id="top">
-  <!-- ================= ABOUT (структура about.html) ================= -->
+  <!-- ================= ABOUT ================= -->
   <div id="page-about" class="page active">
     <div class="wrap hero" id="about">
       <div class="eyebrow"><span class="dot"></span> VanillaSquad · XII сезон</div>
@@ -79,7 +184,8 @@
         <button class="btn secondary" type="button" onclick="goAbout('#team')">Познакомиться с командой</button>
         <button class="btn secondary" type="button" onclick="showPage('anketa')">Заполнить анкету</button>
       </div>
-      <div class="hero-note"><span class="dot"></span> Наш игровой дом — <strong>mc.vanillasquad.com</strong>
+      <div class="hero-note">
+        <span class="dot"></span> Наш игровой дом — <strong>mc.vanillasquad.com</strong>
         <div class="ip-copy"><button type="button" onclick="copyIP()">Скопировать IP</button></div>
       </div>
     </div>
@@ -149,7 +255,7 @@
     </section>
   </div>
 
-  <!-- ================= ANKETA (в том же стиле) ================= -->
+  <!-- ================= ANKETA ================= -->
   <div id="page-anketa" class="page">
     <div class="wrap" style="padding:64px 0">
       <div class="form-shell">
@@ -188,7 +294,7 @@
     </div>
   </div>
 
-  <!-- ================= MODPACK (в том же стиле) ================= -->
+  <!-- ================= MODPACK ================= -->
   <div id="page-modpack" class="page">
     <div class="wrap" style="padding:64px 0">
       <div class="join" style="align-items:flex-start;flex-direction:column">
@@ -213,41 +319,265 @@
 
 <script>
   const SERVER_IP = "mc.vanillasquad.com";
-  let toastTimer=null;
-  function showToast(msg){const t=document.getElementById('toast');document.getElementById('toast-text').textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
-  async function copyIP(){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(SERVER_IP)}else{const ta=document.createElement('textarea');ta.value=SERVER_IP;ta.style.position='fixed';ta.style.left='-9999px';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta)}showToast('IP сервера скопирован: '+SERVER_IP)}catch(e){showToast('Не удалось скопировать IP')}}
-  function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+name).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
-  function goAbout(anchor){showPage('about');setTimeout(()=>{const el=document.querySelector(anchor);if(el)el.scrollIntoView({behavior:'smooth'})},50)}
+  let toastTimer = null;
 
-  const API_URL="/api/send";const COUNTER_NAMESPACE="elsanketa";const COUNTER_KEY="zayavki_v1";const MIN_FILL_MS=5000;
-  const form=document.getElementById("form"),formWrap=document.getElementById("form-wrap"),success=document.getElementById("success"),submitBtn=document.getElementById("submit-btn"),againBtn=document.getElementById("again-btn"),hpField=document.getElementById("website"),startedAt=document.getElementById("form-started"),applicationNumber=document.getElementById("application-number");
-  const nameInput=document.getElementById("name"),nicknameInput=document.getElementById("nickname"),ageInput=document.getElementById("age"),bioInput=document.getElementById("bio"),sourceSelect=document.getElementById("source"),familiarityInput=document.getElementById("familiarity"),activityInput=document.getElementById("activity"),rulesInput=document.getElementById("rulesPhrase");
-  startedAt.value=String(Date.now());
-  ageInput.addEventListener("input",()=>{ageInput.value=ageInput.value.replace(/\D/g,"").slice(0,2)});
-  const showError=(id,msg)=>{const el=document.getElementById(id);el.textContent=msg;el.classList.add("show")};
-  const clearErrors=()=>{document.querySelectorAll(".error").forEach(e=>{e.textContent="";e.classList.remove("show")})};
-  const fakeSuccess=()=>{formWrap.classList.add("hidden");success.classList.remove("hidden")};
-  const isBot=()=>{if(hpField.value.trim()!==""){console.warn("[honeypot] hidden field");return true}const elapsed=Date.now()-Number(startedAt.value||0);if(elapsed<MIN_FILL_MS){console.warn("[honeypot] too fast",elapsed);return true}return false};
-  async function fetchWithTimeout(url,ms=3500){const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),ms);try{return await fetch(url,{signal:ctrl.signal})}finally{clearTimeout(timer)}}
-  async function getNextNumber(){try{const r=await fetchWithTimeout(`https://abacus.jasoncameron.dev/hit/${COUNTER_NAMESPACE}/${COUNTER_KEY}`);if(r.ok){const d=await r.json();if(typeof d.value==="number")return d.value}}catch(e){}try{const r=await fetchWithTimeout(`https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_KEY}/up`);if(r.ok){const d=await r.json();const v=d.value??d.count??d.data?.value??d.data?.count;if(typeof v==="number")return v}}catch(e){}try{const r=await fetchWithTimeout(`https://api.countapi.xyz/hit/${COUNTER_NAMESPACE}/${COUNTER_KEY}`);if(r.ok){const d=await r.json();if(typeof d.value==="number")return d.value}}catch(e){}throw new Error("counters unavailable")}
-  function truncateDiscord(str,max=1024){return str.length>max?str.slice(0,max-1)+"…":str}
-  form.addEventListener("submit",async e=>{e.preventDefault();clearErrors();if(isBot()){fakeSuccess();return}
-    const name=nameInput.value.trim(),nickname=nicknameInput.value.trim(),age=ageInput.value.trim(),bio=bioInput.value.trim(),source=sourceSelect.value,familiarity=familiarityInput.value.trim(),activity=activityInput.value.trim(),micEl=document.querySelector('input[name="mic"]:checked'),mic=micEl?micEl.value:"",rulesPhrase=rulesInput.value.trim();let ok=true;
-    const nameRegex=/^[А-Яа-яЁёA-Za-z\s-]+$/;if(!name){showError("err-name","Введите имя");ok=false}else if(!nameRegex.test(name)){showError("err-name","Только русские и английские буквы, пробел и дефис");ok=false}else if(name.length>20){showError("err-name","Не более 20 символов");ok=false}
-    const nickRegex=/^[A-Za-zА-Яа-яЁё0-9_-]{2,24}$/;if(!nickname){showError("err-nickname","Укажите никнейм");ok=false}else if(!nickRegex.test(nickname)){showError("err-nickname","От 2 до 24 символов: буквы, цифры, _ или -");ok=false}
-    if(!age){showError("err-age","Укажите возраст");ok=false}else if(!/^\d{1,2}$/.test(age)){showError("err-age","Только цифры, до 2 символов");ok=false}else{const a=Number(age);if(a<15||a>30){showError("err-age","Возраст от 15 до 30");ok=false}}
-    if(!bio){showError("err-bio","Опишите себя");ok=false}else if(bio.length>1000){showError("err-bio","Максимум 1000 символов");ok=false}
-    if(!source){showError("err-source","Выберите вариант");ok=false}
-    if(!familiarity){showError("err-familiarity","Напишите, как давно знакомы с VanillaSquad");ok=false}else if(familiarity.length>1000){showError("err-familiarity","Максимум 1000 символов");ok=false}
-    if(!activity){showError("err-activity","Опишите, чем хотите заниматься");ok=false}
-    if(!mic){showError("err-mic","Выберите вариант");ok=false}
-    if(!rulesPhrase){showError("err-rules","Укажите кодовую фразу");ok=false}else if(rulesPhrase.length>50){showError("err-rules","Не более 50 символов");ok=false}
-    if(!ok)return;submitBtn.disabled=true;submitBtn.textContent="Отправляем...";let number="—";try{number=await getNextNumber()}catch(err){console.error(err)}
-    const payload={username:"Анкета Elysium",embeds:[{title:`Заявка №${number}`,color:0xA879FF,fields:[
-      {name:"👤 Имя",value:name.slice(0,256),inline:true},{name:"🏷️ Никнейм",value:nickname.slice(0,256),inline:true},{name:"🎂 Возраст",value:age.slice(0,16),inline:true},{name:"📝 О себе",value:truncateDiscord(bio,1024),inline:false},{name:"📢 От кого узнали",value:source.slice(0,256),inline:false},{name:"🕰️ Как давно знакомы с VanillaSquad",value:truncateDiscord(familiarity,1024),inline:false},{name:"🏗️ Чем хочет заниматься",value:truncateDiscord(activity,1024),inline:false},{name:"🎤 Микрофон",value:mic.slice(0,64),inline:true},{name:"🔑 Кодовая фраза",value:rulesPhrase.slice(0,256),inline:true}
-    ],timestamp:new Date().toISOString(),footer:{text:"Заявка с сайта Elysium Squad"}}]};
-    try{const res=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});if(!res.ok){const txt=await res.text().catch(()=>"");throw new Error("Proxy: "+res.status+" "+txt)}applicationNumber.innerHTML='Заявка № <strong>'+number+'</strong>';formWrap.classList.add("hidden");success.classList.remove("hidden")}catch(err){console.error(err);showError("err-form","Не удалось отправить заявку. Попробуйте ещё раз.");submitBtn.disabled=false;submitBtn.textContent="Отправить заявку"}});
-  againBtn.addEventListener("click",()=>{form.reset();clearErrors();submitBtn.disabled=false;submitBtn.textContent="Отправить заявку";startedAt.value=String(Date.now());applicationNumber.innerHTML='Заявка № <strong>—</strong>';success.classList.add("hidden");formWrap.classList.remove("hidden")});
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-text').textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  async function copyIP() {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(SERVER_IP);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = SERVER_IP;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      showToast('IP сервера скопирован: ' + SERVER_IP);
+    } catch (e) {
+      showToast('Не удалось скопировать IP');
+    }
+  }
+
+  function updateNav(name) {
+    document.querySelectorAll('.link-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.nav === name);
+    });
+  }
+
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    updateNav(name);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function goAbout(anchor) {
+    showPage('about');
+    setTimeout(() => {
+      const el = document.querySelector(anchor);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 50);
+  }
+
+  const API_URL = "/api/send";
+  const COUNTER_NAMESPACE = "elsanketa";
+  const COUNTER_KEY = "zayavki_v1";
+  const MIN_FILL_MS = 5000;
+
+  const form = document.getElementById("form"),
+        formWrap = document.getElementById("form-wrap"),
+        success = document.getElementById("success"),
+        submitBtn = document.getElementById("submit-btn"),
+        againBtn = document.getElementById("again-btn"),
+        hpField = document.getElementById("website"),
+        startedAt = document.getElementById("form-started"),
+        applicationNumber = document.getElementById("application-number");
+
+  const nameInput = document.getElementById("name"),
+        nicknameInput = document.getElementById("nickname"),
+        ageInput = document.getElementById("age"),
+        bioInput = document.getElementById("bio"),
+        sourceSelect = document.getElementById("source"),
+        familiarityInput = document.getElementById("familiarity"),
+        activityInput = document.getElementById("activity"),
+        rulesInput = document.getElementById("rulesPhrase");
+
+  startedAt.value = String(Date.now());
+  ageInput.addEventListener("input", () => {
+    ageInput.value = ageInput.value.replace(/\D/g, "").slice(0, 2);
+  });
+
+  const showError = (id, msg) => {
+    const el = document.getElementById(id);
+    el.textContent = msg;
+    el.classList.add("show");
+  };
+  const clearErrors = () => {
+    document.querySelectorAll(".error").forEach(e => {
+      e.textContent = "";
+      e.classList.remove("show");
+    });
+  };
+  const fakeSuccess = () => {
+    formWrap.classList.add("hidden");
+    success.classList.remove("hidden");
+  };
+  const isBot = () => {
+    if (hpField.value.trim() !== "") {
+      console.warn("[honeypot] hidden field");
+      return true;
+    }
+    const elapsed = Date.now() - Number(startedAt.value || 0);
+    if (elapsed < MIN_FILL_MS) {
+      console.warn("[honeypot] too fast", elapsed);
+      return true;
+    }
+    return false;
+  };
+
+  async function fetchWithTimeout(url, ms = 3500) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), ms);
+    try {
+      return await fetch(url, { signal: ctrl.signal });
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function getNextNumber() {
+    try {
+      const r = await fetchWithTimeout(`https://abacus.jasoncameron.dev/hit/${COUNTER_NAMESPACE}/${COUNTER_KEY}`);
+      if (r.ok) {
+        const d = await r.json();
+        if (typeof d.value === "number") return d.value;
+      }
+    } catch (e) {}
+    try {
+      const r = await fetchWithTimeout(`https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_KEY}/up`);
+      if (r.ok) {
+        const d = await r.json();
+        const v = d.value ?? d.count ?? d.data?.value ?? d.data?.count;
+        if (typeof v === "number") return v;
+      }
+    } catch (e) {}
+    try {
+      const r = await fetchWithTimeout(`https://api.countapi.xyz/hit/${COUNTER_NAMESPACE}/${COUNTER_KEY}`);
+      if (r.ok) {
+        const d = await r.json();
+        if (typeof d.value === "number") return d.value;
+      }
+    } catch (e) {}
+    throw new Error("counters unavailable");
+  }
+
+  function truncateDiscord(str, max = 1024) {
+    return str.length > max ? str.slice(0, max - 1) + "…" : str;
+  }
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    clearErrors();
+    if (isBot()) {
+      fakeSuccess();
+      return;
+    }
+
+    const name = nameInput.value.trim(),
+          nickname = nicknameInput.value.trim(),
+          age = ageInput.value.trim(),
+          bio = bioInput.value.trim(),
+          source = sourceSelect.value,
+          familiarity = familiarityInput.value.trim(),
+          activity = activityInput.value.trim(),
+          micEl = document.querySelector('input[name="mic"]:checked'),
+          mic = micEl ? micEl.value : "",
+          rulesPhrase = rulesInput.value.trim();
+
+    let ok = true;
+
+    const nameRegex = /^[А-Яа-яЁёA-Za-z\s-]+$/;
+    if (!name) { showError("err-name", "Введите имя"); ok = false; }
+    else if (!nameRegex.test(name)) { showError("err-name", "Только русские и английские буквы, пробел и дефис"); ok = false; }
+    else if (name.length > 20) { showError("err-name", "Не более 20 символов"); ok = false; }
+
+    const nickRegex = /^[A-Za-zА-Яа-яЁё0-9_-]{2,24}$/;
+    if (!nickname) { showError("err-nickname", "Укажите никнейм"); ok = false; }
+    else if (!nickRegex.test(nickname)) { showError("err-nickname", "От 2 до 24 символов: буквы, цифры, _ или -"); ok = false; }
+
+    if (!age) { showError("err-age", "Укажите возраст"); ok = false; }
+    else if (!/^\d{1,2}$/.test(age)) { showError("err-age", "Только цифры, до 2 символов"); ok = false; }
+    else {
+      const a = Number(age);
+      if (a < 15 || a > 30) { showError("err-age", "Возраст от 15 до 30"); ok = false; }
+    }
+
+    if (!bio) { showError("err-bio", "Опишите себя"); ok = false; }
+    else if (bio.length > 1000) { showError("err-bio", "Максимум 1000 символов"); ok = false; }
+
+    if (!source) { showError("err-source", "Выберите вариант"); ok = false; }
+
+    if (!familiarity) { showError("err-familiarity", "Напишите, как давно знакомы с VanillaSquad"); ok = false; }
+    else if (familiarity.length > 1000) { showError("err-familiarity", "Максимум 1000 символов"); ok = false; }
+
+    if (!activity) { showError("err-activity", "Опишите, чем хотите заниматься"); ok = false; }
+
+    if (!mic) { showError("err-mic", "Выберите вариант"); ok = false; }
+
+    if (!rulesPhrase) { showError("err-rules", "Укажите кодовую фразу"); ok = false; }
+    else if (rulesPhrase.length > 50) { showError("err-rules", "Не более 50 символов"); ok = false; }
+
+    if (!ok) return;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Отправляем...";
+
+    let number = "—";
+    try { number = await getNextNumber(); } catch (err) { console.error(err); }
+
+    const payload = {
+      username: "Анкета Elysium",
+      embeds: [{
+        title: `Заявка №${number}`,
+        color: 0xA879FF,
+        fields: [
+          { name: "👤 Имя", value: name.slice(0, 256), inline: true },
+          { name: "🏷️ Никнейм", value: nickname.slice(0, 256), inline: true },
+          { name: "🎂 Возраст", value: age.slice(0, 16), inline: true },
+          { name: "📝 О себе", value: truncateDiscord(bio, 1024), inline: false },
+          { name: "📢 От кого узнали", value: source.slice(0, 256), inline: false },
+          { name: "🕰️ Как давно знакомы с VanillaSquad", value: truncateDiscord(familiarity, 1024), inline: false },
+          { name: "🏗️ Чем хочет заниматься", value: truncateDiscord(activity, 1024), inline: false },
+          { name: "🎤 Микрофон", value: mic.slice(0, 64), inline: true },
+          { name: "🔑 Кодовая фраза", value: rulesPhrase.slice(0, 256), inline: true }
+        ],
+        timestamp: new Date().toISOString(),
+        footer: { text: "Заявка с сайта Elysium Squad" }
+      }]
+    };
+
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        const txt = await res.text().catch(() => "");
+        throw new Error("Proxy: " + res.status + " " + txt);
+      }
+      applicationNumber.innerHTML = 'Заявка № <strong>' + number + '</strong>';
+      formWrap.classList.add("hidden");
+      success.classList.remove("hidden");
+    } catch (err) {
+      console.error(err);
+      showError("err-form", "Не удалось отправить заявку. Попробуйте ещё раз.");
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Отправить заявку";
+    }
+  });
+
+  againBtn.addEventListener("click", () => {
+    form.reset();
+    clearErrors();
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Отправить заявку";
+    startedAt.value = String(Date.now());
+    applicationNumber.innerHTML = 'Заявка № <strong>—</strong>';
+    success.classList.add("hidden");
+    formWrap.classList.remove("hidden");
+  });
 </script>
 </body>
 </html>
