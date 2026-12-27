@@ -1,10 +1,9 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b0910">
-  <meta name="description" content="Elysium Squad — команда VanillaSquad. Анкета на вступление, состав, сборка модов.">
   <title>Elysium Squad — VanillaSquad</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23e9d5ff'/%3E%3Cstop offset='100%25' stop-color='%237e4be0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23160b2b'/%3E%3Crect x='2.5' y='2.5' width='59' height='59' rx='13.5' fill='none' stroke='%23a879ff' stroke-opacity='0.6' stroke-width='2.5'/%3E%3Cpath d='M40 18H20V46H40M20 32H35' fill='none' stroke='url(%23g)' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolygon points='48,9 55,17 48,25 41,17' fill='%23fff' stroke='%23a879ff' stroke-width='1.5'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,36 +36,41 @@
       font-family: Manrope, system-ui, sans-serif;
       line-height: 1.65;
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
     }
 
     a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
 
-    /* ===== HEADER ===== */
-    header {
+    /* ===== ШАПКА ===== */
+    .site-header {
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
       background: rgba(9, 8, 16, .82);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--line);
     }
-    .nav {
-      height: 76px;
+    .site-header-inner {
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+      min-height: 76px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 24px;
+      flex-wrap: wrap;
+      padding: 10px 0;
     }
-    .brand {
+
+    .logo {
       display: flex;
       align-items: center;
       gap: 12px;
-      font-weight: 800;
-      letter-spacing: .04em;
       color: var(--text);
     }
-    .brand-mark {
+    .logo-emblem {
       width: 40px;
       height: 40px;
       border-radius: 13px;
@@ -76,16 +80,33 @@
       color: #120e1a;
       box-shadow: 0 0 28px rgba(168, 121, 238, .28);
       font-size: 20px;
+      font-weight: 800;
+      flex-shrink: 0;
     }
-    .links {
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .logo-title {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: .04em;
+      color: var(--text);
+    }
+    .logo-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: .04em;
+    }
+
+    .nav {
       display: flex;
       align-items: center;
       gap: 24px;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 700;
+      flex-wrap: wrap;
     }
-    .links a:hover, .links a.active { color: var(--green); }
     .nav-btn {
       background: transparent;
       border: 0;
@@ -93,34 +114,29 @@
       font-family: inherit;
       font-size: 14px;
       font-weight: 700;
-      cursor: pointer;
       padding: 0;
+      cursor: pointer;
       transition: color .2s;
     }
     .nav-btn:hover, .nav-btn.active { color: var(--green); }
 
-    .discord {
-      padding: 11px 17px;
-      border-radius: 12px;
-      background: linear-gradient(110deg, #8f65d0, #a879ee);
-      color: #fff !important;
-      box-shadow: 0 8px 28px rgba(168, 121, 238, .18);
-      font-weight: 700;
-      font-size: 14px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    /* ===== КОНТЕЙНЕР ===== */
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 40px 0 64px;
+      flex: 1;
     }
 
-    /* ===== PAGES ===== */
     .page { display: none; }
     .page.active { display: block; }
 
+    /* ===== ГЛАВНАЯ ===== */
     .hero {
-      padding: 72px 0 48px;
-      position: relative;
+      padding: 52px 0 48px;
+      text-align: left;
     }
-    .eyebrow {
+    .hero-tag {
       display: inline-flex;
       align-items: center;
       gap: 9px;
@@ -129,44 +145,48 @@
       font-weight: 800;
       letter-spacing: .16em;
       text-transform: uppercase;
+      margin-bottom: 18px;
     }
-    .dot {
+    .hero-tag::before {
+      content: "";
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: var(--green);
       box-shadow: 0 0 14px var(--green);
-      flex-shrink: 0;
     }
-    h1 {
-      font-size: clamp(38px, 6vw, 68px);
-      line-height: 1.05;
-      letter-spacing: -.06em;
-      margin: 18px 0 16px;
-    }
-    .gradient {
+    .hero h1 {
+      font-size: clamp(44px, 8vw, 80px);
+      line-height: 1.03;
+      letter-spacing: -.065em;
+      margin: 0 0 20px;
       background: linear-gradient(100deg, #fff 12%, #c7a6ff 53%, #a0f0b9 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      font-weight: 800;
     }
-    .lead {
+    .hero p {
       max-width: 690px;
       color: #c0bacb;
-      font-size: clamp(15px, 2vw, 18px);
+      font-size: clamp(16px, 2vw, 19px);
       margin: 0;
     }
-    .actions {
+    .hero-actions {
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
-      margin-top: 28px;
+      margin-top: 30px;
     }
-    .btn {
+
+    /* Кнопки в стиле about.html */
+    .btn-discord,
+    .btn-outline,
+    .btn-copy-hero {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 9px;
       padding: 13px 19px;
       border-radius: 13px;
       font-weight: 800;
@@ -174,134 +194,71 @@
       font-family: inherit;
       border: 1px solid var(--line);
       cursor: pointer;
-      transition: .2s;
+      transition: transform .2s, filter .2s, background .2s, border-color .2s, color .2s;
     }
-    .btn.primary {
+    .btn-discord {
       background: linear-gradient(110deg, #8f65d0, #a879ee);
       border: 0;
       color: #fff;
       box-shadow: 0 10px 30px rgba(168, 121, 238, .2);
     }
-    .btn.secondary {
+    .btn-outline,
+    .btn-copy-hero {
       background: rgba(255, 255, 255, .035);
       color: #e9e2f5;
     }
-    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
-    .btn:disabled { opacity: .6; cursor: not-allowed; transform: none; filter: none; }
-
-    section { padding: 44px 0; scroll-margin-top: 88px; }
-    .section-head { margin-bottom: 24px; }
-    .kicker {
+    .btn-discord:hover,
+    .btn-outline:hover,
+    .btn-copy-hero:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+    .btn-copy-hero.copied {
+      border-color: var(--green);
       color: var(--green);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-    .section-head h2 {
-      font-size: clamp(26px, 4vw, 40px);
-      letter-spacing: -.045em;
-      line-height: 1.15;
-      margin: 8px 0 10px;
-    }
-    .section-head p {
-      color: var(--muted);
-      max-width: 650px;
-      margin: 0;
+      background: rgba(154, 240, 181, .08);
     }
 
-    .card {
+    /* ===== ИНФО-КАРТОЧКИ ===== */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 28px 0 16px;
+    }
+    .info-card {
       background: linear-gradient(145deg, rgba(26, 23, 38, .92), rgba(15, 14, 23, .94));
       border: 1px solid var(--line);
       border-radius: 19px;
       padding: 24px;
       box-shadow: 0 16px 50px rgba(0, 0, 0, .16);
+      transition: border-color .2s, transform .2s;
     }
-
-    /* ===== INFO / TEAM / STATS ===== */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+    .info-card:hover {
+      border-color: rgba(168, 121, 238, .4);
+      transform: translateY(-2px);
     }
-    .card-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      display: grid;
-      place-items: center;
-      background: rgba(168, 121, 238, .13);
-      color: #d7bdff;
-      font-size: 20px;
-      margin-bottom: 16px;
-    }
-    .card h3 { margin: 0 0 7px; font-size: 17px; }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 24px;
-    }
-    .stat {
-      padding: 18px 20px;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      background: rgba(255, 255, 255, .025);
-    }
-    .stat b { display: block; font-size: 20px; color: var(--green); }
-    .stat span { color: var(--muted); font-size: 12px; }
-
-    .members {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-    .member { display: flex; align-items: center; gap: 17px; }
-    .avatar {
-      width: 58px;
-      height: 58px;
-      flex: 0 0 58px;
-      border-radius: 17px;
-      background: linear-gradient(145deg, #7445a9, #9a72d6 55%, #8fe7ad);
-      display: grid;
-      place-items: center;
-      color: #130f1b;
-      font-weight: 900;
-      font-size: 19px;
-    }
-    .role {
+    .info-card .label {
       color: var(--green);
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: .1em;
+      letter-spacing: .16em;
       text-transform: uppercase;
+      margin-bottom: 8px;
     }
-    .member h3 { margin: 3px 0 0; font-size: 18px; }
-    .member small { color: var(--muted); }
-    .member-links {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-      flex-wrap: wrap;
+    .info-card .value {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text);
     }
-    .member-links a {
-      font-size: 12px;
-      font-weight: 700;
+    .info-card .sub {
       color: var(--muted);
-      background: rgba(255, 255, 255, .035);
-      border: 1px solid var(--line);
-      padding: 6px 11px;
-      border-radius: 10px;
-      transition: .2s;
-    }
-    .member-links a:hover {
-      color: var(--green);
-      border-color: rgba(154, 240, 181, .4);
+      font-size: 13px;
+      margin-top: 6px;
     }
 
-    /* ===== COPY IP ===== */
+    /* Копирование IP */
     .ip-copy-wrap {
       margin-top: 12px;
       display: flex;
@@ -313,7 +270,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(9, 8, 16, .7);
+      background: rgba(9, 8, 16, .72);
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 9px 12px;
@@ -358,33 +315,134 @@
       color: var(--green);
     }
 
-    /* ===== ANKETA FORM (about.html style) ===== */
-    .form-shell {
-      max-width: 720px;
-      margin: 0 auto;
+    /* ===== ЗАГОЛОВКИ СЕКЦИЙ ===== */
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      letter-spacing: -.045em;
+      line-height: 1.15;
+      font-weight: 800;
+      margin: 48px 0 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
+    .section-title::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 14px var(--green);
+      flex-shrink: 0;
+    }
+
+    /* ===== СОСТАВ КОМАНДЫ ===== */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .team-card {
+      background: linear-gradient(145deg, rgba(26, 23, 38, .92), rgba(15, 14, 23, .94));
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      padding: 24px;
+      box-shadow: 0 16px 50px rgba(0, 0, 0, .16);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+    .team-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #7c4db4, #b18af0 55%, #8be5a9);
+    }
+    .team-role {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .team-name {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .team-links {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .team-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .035);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      transition: .2s;
+    }
+    .team-link:hover {
+      color: var(--green);
+      border-color: rgba(154, 240, 181, .4);
+    }
+
+    /* ===== СТРАНИЦА АНКЕТЫ (в стиле about.html) ===== */
     .form-card {
       background: linear-gradient(145deg, rgba(26, 23, 38, .92), rgba(15, 14, 23, .94));
       border: 1px solid var(--line);
       border-radius: 24px;
-      padding: 34px 32px 32px;
+      padding: 36px 34px 34px;
       box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
+      max-width: 680px;
+      margin: 24px auto 0;
     }
-    .form-card-head {
-      margin-bottom: 26px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--line);
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
     }
-    .form-card-head h2 {
-      margin: 8px 0 8px;
-      font-size: clamp(24px, 3.5vw, 32px);
-      letter-spacing: -.04em;
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .badge span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 14px var(--green);
+    }
+
+    #form-wrap h2 {
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 800;
+      letter-spacing: -.045em;
       line-height: 1.15;
+      margin: 0 0 8px;
     }
-    .form-card-head p {
-      margin: 0;
+    #form-wrap > p {
       color: var(--muted);
       font-size: 14px;
+      margin: 0 0 26px;
     }
 
     .field { margin-bottom: 18px; }
@@ -409,9 +467,7 @@
       outline: none;
       transition: border-color .2s, box-shadow .2s, background .2s;
     }
-    input::placeholder, textarea::placeholder {
-      color: #7c758e;
-    }
+    input::placeholder, textarea::placeholder { color: #7c758e; }
     input:focus, select:focus, textarea:focus {
       border-color: var(--purple);
       box-shadow: 0 0 0 3px rgba(168, 121, 238, .2);
@@ -427,15 +483,8 @@
       background-position: right 15px center;
       cursor: pointer;
     }
-    select option {
-      background: #11101a;
-      color: #f3f0fa;
-    }
-    textarea {
-      min-height: 96px;
-      resize: vertical;
-      line-height: 1.55;
-    }
+    select option { background: #11101a; color: #f3f0fa; }
+    textarea { min-height: 96px; resize: vertical; line-height: 1.55; }
 
     .error {
       color: var(--danger);
@@ -446,7 +495,6 @@
     }
     .error.show { display: block; }
 
-    /* Radio cards */
     .radio-group {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -516,7 +564,7 @@
     }
     .submit-btn:disabled { opacity: .65; cursor: not-allowed; }
 
-    .ghost-btn {
+    button.ghost {
       width: 100%;
       background: rgba(255, 255, 255, .035);
       border: 1px solid var(--line);
@@ -530,9 +578,11 @@
       transition: .2s;
       margin-top: 10px;
     }
-    .ghost-btn:hover { background: rgba(168, 121, 238, .12); border-color: var(--purple); }
+    button.ghost:hover {
+      background: rgba(168, 121, 238, .12);
+      border-color: var(--purple);
+    }
 
-    /* Success */
     .success { text-align: center; padding: 18px 0 8px; }
     .check {
       width: 68px;
@@ -555,11 +605,7 @@
       letter-spacing: -.03em;
       margin: 0 0 10px;
     }
-    .success p {
-      color: var(--muted);
-      font-size: 14px;
-      margin: 0 0 20px;
-    }
+    .success p { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
     .application-number {
       display: inline-flex;
       align-items: center;
@@ -573,49 +619,73 @@
       font-size: 13px;
       font-weight: 700;
     }
-    .application-number strong {
-      color: #fff;
-      font-size: 16px;
-    }
+    .application-number strong { color: #fff; font-size: 16px; }
+    .hidden { display: none !important; }
 
-    /* ===== MODPACK ===== */
-    .join {
+    /* ===== СБОРКА МОДОВ ===== */
+    .modpack-hero {
       border: 1px solid rgba(168, 121, 238, .3);
       background:
         radial-gradient(ellipse at 100% 0%, rgba(154, 240, 181, .13), transparent 45%),
         linear-gradient(120deg, rgba(88, 55, 130, .25), rgba(20, 18, 30, .9));
       border-radius: 24px;
       padding: 34px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
+      text-align: left;
+      margin-bottom: 28px;
     }
-    .join h2 {
-      font-size: clamp(24px, 3.5vw, 34px);
-      margin: 6px 0 8px;
+    .modpack-hero h2 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 800;
       letter-spacing: -.04em;
+      margin: 0 0 10px;
     }
-    .join p { margin: 0; color: var(--muted); max-width: 600px; }
+    .modpack-hero p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+      max-width: 650px;
+      margin: 0 0 24px;
+    }
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 20px;
+      border-radius: 13px;
+      font-weight: 800;
+      font-size: 14px;
+      font-family: inherit;
+      color: #fff;
+      background: linear-gradient(110deg, #8f65d0, #a879ee);
+      box-shadow: 0 10px 30px rgba(168, 121, 238, .2);
+      transition: transform .15s, filter .2s;
+    }
+    .btn-download:hover { transform: translateY(-2px); filter: brightness(1.08); }
 
     .mod-list {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-top: 16px;
+      gap: 14px;
     }
     .mod-item {
       background: linear-gradient(145deg, rgba(26, 23, 38, .92), rgba(15, 14, 23, .94));
       border: 1px solid var(--line);
       border-radius: 15px;
-      padding: 16px 18px;
+      padding: 18px;
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       font-size: 14px;
       font-weight: 600;
     }
-    .mod-item .dot { width: 8px; height: 8px; }
+    .mod-item .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+      flex-shrink: 0;
+    }
 
     /* ===== HONEYPOT ===== */
     .hp-field {
@@ -629,6 +699,7 @@
       pointer-events: none !important;
     }
 
+    /* ===== ТОСТ ===== */
     .toast {
       position: fixed;
       left: 50%;
@@ -654,288 +725,253 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
-
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 28px 0;
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 40px;
-    }
-    .foot {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      flex-shrink: 0;
     }
 
     @media (max-width: 760px) {
-      .nav {
-        height: auto;
-        min-height: 70px;
-        flex-wrap: wrap;
+      .site-header-inner {
         padding: 13px 0;
+        min-height: 70px;
       }
-      .links {
+      .nav {
         order: 3;
         width: 100%;
-        overflow: auto;
         gap: 18px;
         padding-bottom: 4px;
       }
-      .links a, .nav-btn { white-space: nowrap; }
-      .grid { grid-template-columns: 1fr; }
-      .members { grid-template-columns: 1fr; }
-      .stats { grid-template-columns: 1fr; }
+      .container { padding: 24px 0 48px; }
+      .info-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr; }
       .mod-list { grid-template-columns: 1fr; }
       .radio-group { grid-template-columns: 1fr; }
-      .hero { padding: 52px 0 36px; }
+      .hero { padding: 32px 0 28px; }
       .form-card { padding: 24px 18px 22px; border-radius: 20px; }
-      .join { align-items: flex-start; flex-direction: column; padding: 26px 22px; }
-      .discord { padding: 9px 12px; }
+      .modpack-hero { padding: 24px 20px; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .btn-discord, .btn-outline, .btn-copy-hero { justify-content: center; }
     }
   </style>
 </head>
 <body>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#" onclick="showPage('home'); return false;">
-      <span class="brand-mark">✦</span>
-      <span>ELYSIUM SQUAD</span>
-    </a>
-    <nav class="links" aria-label="Основная навигация">
-      <button class="nav-btn active" data-page="home" onclick="showPage('home')">Главная</button>
-      <button class="nav-btn" data-page="anketa" onclick="showPage('anketa')">Анкета</button>
-      <button class="nav-btn" data-page="modpack" onclick="showPage('modpack')">Сборка модов</button>
-      <!-- Если about.html лежит рядом, можно раскомментировать ссылку: -->
-      <!-- <a href="about.html">О нас</a> -->
-    </nav>
-    <a class="discord" href="https://discord.gg/gzkTACQKbz" target="_blank" rel="noreferrer">Наш Discord ↗</a>
-  </div>
-</header>
+  <!-- ===== ШАПКА ===== -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="#" class="logo" onclick="showPage('home'); return false;">
+        <span class="logo-emblem">✦</span>
+        <span class="logo-text">
+          <span class="logo-title">ELYSIUM SQUAD</span>
+          <span class="logo-sub">VanillaSquad</span>
+        </span>
+      </a>
 
-<main id="top">
-
-  <!-- ================= ГЛАВНАЯ ================= -->
-  <section id="page-home" class="page active">
-    <div class="wrap hero">
-      <div class="eyebrow"><span class="dot"></span> VanillaSquad · XII сезон</div>
-      <h1><span class="gradient">Elysium</span><br>Squad</h1>
-      <p class="lead">Мы — дружный клан на ванильном сервере VanillaSquad. Строим, развиваемся, помогаем друг другу и создаём уютный город в мире Minecraft. Присоединяйся к нашей команде!</p>
-      <div class="actions">
-        <a class="btn primary" href="https://discord.gg/gzkTACQKbz" target="_blank" rel="noreferrer">Присоединиться к Discord ↗</a>
-        <button class="btn secondary" type="button" onclick="showPage('anketa')">Заполнить анкету</button>
-        <button class="btn secondary" id="copy-ip-hero-btn" type="button" onclick="copyServerIP('hero')">
-          <span id="copy-ip-hero-label">Скопировать IP сервера</span>
-        </button>
-      </div>
+      <nav class="nav">
+        <button class="nav-btn active" data-page="home" onclick="showPage('home')">Главная</button>
+        <button class="nav-btn" data-page="anketa" onclick="showPage('anketa')">Анкета</button>
+        <button class="nav-btn" data-page="modpack" onclick="showPage('modpack')">Сборка модов</button>
+      </nav>
     </div>
+  </header>
 
-    <div class="wrap">
-      <div class="grid">
-        <article class="card">
-          <div class="card-icon">⌂</div>
-          <h3>Строим вместе</h3>
-          <p>Развиваем город, продумываем общий стиль и создаём пространство, которым приятно пользоваться каждому участнику.</p>
-        </article>
-        <article class="card">
-          <div class="card-icon">✧</div>
-          <h3>Поддерживаем друг друга</h3>
-          <p>Делимся опытом, помогаем с проектами и стараемся решать вопросы спокойно и по делу.</p>
-        </article>
-        <article class="card">
-          <div class="card-icon">◈</div>
-          <h3>Играем честно</h3>
-          <p>Уважаем правила сервера и города, ценим вклад каждого и бережно относимся к общим ресурсам.</p>
-        </article>
-      </div>
+  <main class="container">
 
-      <div class="stats">
-        <div class="stat">
-          <b>10.12.2023</b>
-          <span>Дата создания клана</span>
-        </div>
-        <div class="stat">
-          <b>XII сезон</b>
-          <span>Сезон VanillaSquad</span>
-        </div>
-        <div class="stat" style="display:flex;flex-direction:column;gap:8px;">
-          <b>mc.vanillasquad.com</b>
-          <span>IP сервера — нажмите, чтобы скопировать</span>
-          <button type="button" class="copy-ip-btn" id="copy-ip-card-btn" onclick="copyServerIP('card')">
-            <span>Копировать IP</span>
+    <!-- ================= ГЛАВНАЯ ================= -->
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <div class="hero-tag">VanillaSquad • Клан</div>
+        <h1>Elysium Squad</h1>
+        <p>Мы — дружный клан на ванильном сервере VanillaSquad. Строим, развиваемся, помогаем друг другу и создаём уютный город в мире Minecraft. Присоединяйся к нашей команде!</p>
+        <div class="hero-actions">
+          <a href="https://discord.gg/Uftvv6Q4kg" target="_blank" rel="noopener" class="btn-discord">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+            Наш Discord-сервер
+          </a>
+          <button type="button" class="btn-copy-hero" id="copy-ip-hero-btn" onclick="copyServerIP('hero')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span id="copy-ip-hero-label">Скопировать IP</span>
           </button>
-        </div>
-      </div>
-    </div>
-
-    <div class="wrap" style="padding-top: 40px;">
-      <div class="section-head">
-        <div class="kicker">Люди Elysium</div>
-        <h2>Наша команда</h2>
-        <p>Управление городом и командой — совместная ответственность.</p>
-      </div>
-      <div class="members">
-        <article class="card member">
-          <div class="avatar">E</div>
-          <div>
-            <div class="role">Глава клана</div>
-            <h3>ELS_envy</h3>
-            <small>Основатель и руководитель команды</small>
-            <div class="member-links">
-              <a href="https://discord.com/users/977242977472766003" target="_blank" rel="noreferrer">Discord: swaggyplugg</a>
-              <a href="https://t.me/iwtmm" target="_blank" rel="noreferrer">Telegram: @iwtmm</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card member">
-          <div class="avatar">E</div>
-          <div>
-            <div class="role">Заместитель главы</div>
-            <h3>ELS_frusiee</h3>
-            <small>Помогает координировать жизнь города</small>
-            <div class="member-links">
-              <a href="https://discord.com/users/1264220999898103884" target="_blank" rel="noreferrer">Discord: qnockep</a>
-              <a href="https://t.me/qnoekp" target="_blank" rel="noreferrer">Telegram: @qnoekp</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= АНКЕТА ================= -->
-  <section id="page-anketa" class="page">
-    <div class="wrap" style="padding-top: 48px;">
-      <div class="form-shell">
-        <div class="form-card">
-          <div id="form-wrap">
-            <div class="form-card-head">
-              <div class="eyebrow"><span class="dot"></span> Elysium Squad · Набор</div>
-              <h2>Заявка на вступление</h2>
-              <p>Заполните анкету, чтобы мы могли познакомиться поближе и пригласить Вас в клан.</p>
-            </div>
-
-            <form id="form" novalidate autocomplete="off">
-              <div class="field">
-                <label class="field-label" for="name">1. Ваше имя <span class="req">*</span></label>
-                <input id="name" type="text" placeholder="Как к Вам обращаться" autocomplete="name" maxlength="20" />
-                <div class="error" id="err-name"></div>
-              </div>
-
-              <div class="field">
-                <label class="field-label" for="nickname">2. Никнейм на сервере VanillaSquad <span class="req">*</span></label>
-                <input id="nickname" type="text" placeholder="Ваш ник в игре" maxlength="24" />
-                <div class="error" id="err-nickname"></div>
-              </div>
-
-              <div class="field">
-                <label class="field-label" for="age">3. Сколько Вам лет? <span class="req">*</span></label>
-                <input id="age" type="text" inputmode="numeric" placeholder="От 15 до 30" maxlength="2" />
-                <div class="error" id="err-age"></div>
-              </div>
-
-              <div class="field">
-                <label class="field-label" for="bio">4. Опишите себя, как человека <span class="req">*</span></label>
-                <textarea id="bio" placeholder="Расскажите немного о себе, характере и интересах" maxlength="1000"></textarea>
-                <div class="error" id="err-bio"></div>
-              </div>
-
-              <div class="field">
-                <label class="field-label" for="source">5. От кого узнали о клане? <span class="req">*</span></label>
-                <select id="source">
-                  <option value="">Выберите вариант</option>
-                  <option>От рекламы в игре/Дискорде</option>
-                  <option>От друзей</option>
-                  <option>Другое</option>
-                </select>
-                <div class="error" id="err-source"></div>
-              </div>
-
-              <div class="field">
-                <label class="field-label" for="familiarity">6. Как давно знакомы с VanillaSquad? <span class="req">*</span></label>
-                <textarea id="familiarity" placeholder="Напишите, как давно Вы знаете о VanillaSquad" maxlength="1000"></textarea>
-                <div class="error" id="err-familiarity"></div>
-              </div>
-
-              <div class="field">
-                <label class="field-label" for="activity">7. Чем хотите заниматься в клане? <span class="req">*</span></label>
-                <textarea id="activity" placeholder="Постройки, Фермы, Добыча ресурсов, Помощь и т.д."></textarea>
-                <div class="error" id="err-activity"></div>
-              </div>
-
-              <div class="field">
-                <label class="field-label">8. Наличие микрофона <span class="req">*</span></label>
-                <div class="radio-group">
-                  <label class="radio-option">
-                    <input type="radio" name="mic" value="Есть микрофон" />
-                    <span class="radio-icon">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-                    </span>
-                    <span>Есть микрофон</span>
-                  </label>
-                  <label class="radio-option">
-                    <input type="radio" name="mic" value="Нет микрофона" />
-                    <span class="radio-icon">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="1" x2="23" y2="23"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12"/><path d="M15 9.34V4a3 3 0 0 0-5.94-.6"/><path d="M17 16.95A7 7 0 0 1 5 12v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-                    </span>
-                    <span>Нет микрофона</span>
-                  </label>
-                </div>
-                <div class="error" id="err-mic"></div>
-              </div>
-
-              <div class="field">
-                <label class="field-label" for="rulesPhrase">9. Ознакомлены ли Вы с правилами нашего Клана и Дискорда? <span class="req">*</span></label>
-                <input id="rulesPhrase" type="text" placeholder="Укажите кодовую фразу, спрятанную в правилах" maxlength="50" />
-                <div class="error" id="err-rules"></div>
-              </div>
-
-              <div class="hp-field" aria-hidden="true">
-                <label for="website">Website</label>
-                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" data-honeypot="1" />
-              </div>
-              <input type="hidden" id="form-started" value="" />
-
-              <button type="submit" class="submit-btn" id="submit-btn">Отправить заявку</button>
-              <div class="error" id="err-form" style="text-align:center;margin-top:12px"></div>
-            </form>
-          </div>
-
-          <div id="success" class="success hidden" style="display:none;">
-            <div class="check">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#120e1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <h2>Спасибо! Заявка отправлена</h2>
-            <div class="application-number" id="application-number">Заявка № <strong>—</strong></div>
-            <p>Мы получили Ваши данные и скоро свяжемся с Вами.</p>
-            <button type="button" class="ghost-btn" id="again-btn">Заполнить ещё раз</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= СБОРКА МОДОВ ================= -->
-  <section id="page-modpack" class="page">
-    <div class="wrap" style="padding-top: 48px;">
-      <div class="join">
-        <div>
-          <div class="kicker">Комфортная игра</div>
-          <h2>Сборка модов от Elysium</h2>
-          <p>Мы подготовили специальную сборку модов и шейдеров для комфортной игры на сервере VanillaSquad. В неё входят только разрешённые моды, которые не нарушают правила сервера и делают игру удобнее.</p>
-        </div>
-        <!-- ЗАМЕНИТЕ ссылку на скачивание -->
-        <div class="actions" style="margin-top:0;">
-          <a class="btn primary" href="https://ВАША_ССЫЛКА_НА_СКАЧИВАНИЕ" target="_blank" rel="noreferrer">Скачать сборку ↓</a>
+          <a href="#" class="btn-outline" onclick="showPage('anketa'); return false;">Заполнить анкету</a>
         </div>
       </div>
 
-      <div class="section-head" style="margin-top:36px;">
-        <div class="kicker">Состав сборки</div>
-        <h2>Что внутри</h2>
+      <!-- Инфо о сервере и клане -->
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="label">Сервер</div>
+          <div class="value">VanillaSquad</div>
+          <div class="ip-copy-wrap">
+            <div class="ip-pill" onclick="copyServerIP('card')" title="Нажмите, чтобы скопировать IP">
+              <span class="ip-text" id="server-ip-text">mc.vanillasquad.com</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </div>
+            <button type="button" class="copy-ip-btn" id="copy-ip-card-btn" onclick="copyServerIP('card')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Копировать IP</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="label">Дата создания клана</div>
+          <div class="value">10.12.2023</div>
+          <div class="sub">День рождения Elysium Squad</div>
+        </div>
+
+        <div class="info-card">
+          <div class="label">Сезон</div>
+          <div class="value">XII сезон</div>
+          <div class="sub">Стартовал 27 июня 2026</div>
+        </div>
       </div>
+
+      <!-- Состав клана -->
+      <h2 class="section-title">Состав команды</h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-role">Глава клана</div>
+          <div class="team-name">ELS_envy</div>
+          <div class="team-links">
+            <a href="https://discord.com/users/977242977472766003" target="_blank" rel="noopener" class="team-link">Discord: swaggyplugg</a>
+            <a href="https://t.me/iwtmm" target="_blank" rel="noopener" class="team-link">Telegram: @iwtmm</a>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-role">Заместитель главы</div>
+          <div class="team-name">ELS_frusiee</div>
+          <div class="team-links">
+            <a href="https://discord.com/users/1264220999898103884" target="_blank" rel="noopener" class="team-link">Discord: qnockep</a>
+            <a href="https://t.me/qnoekp" target="_blank" rel="noopener" class="team-link">Telegram: @qnoekp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= АНКЕТА ================= -->
+    <section id="page-anketa" class="page">
+      <div class="form-card">
+        <div id="form-wrap">
+          <div class="brand">
+            <div class="badge"><span></span> Elysium Squad • Анкета</div>
+          </div>
+          <h2>Заявка на вступление</h2>
+          <p>Заполните анкету, чтобы мы могли познакомиться поближе и пригласить Вас в клан.</p>
+
+          <form id="form" novalidate autocomplete="off">
+            <div class="field">
+              <label class="field-label" for="name">1. Ваше имя <span class="req">*</span></label>
+              <input id="name" type="text" placeholder="Как к Вам обращаться" autocomplete="name" maxlength="20" />
+              <div class="error" id="err-name"></div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="nickname">2. Никнейм на сервере VanillaSquad <span class="req">*</span></label>
+              <input id="nickname" type="text" placeholder="Ваш ник в игре" maxlength="24" />
+              <div class="error" id="err-nickname"></div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="age">3. Сколько Вам лет? <span class="req">*</span></label>
+              <input id="age" type="text" inputmode="numeric" placeholder="От 15 до 30" maxlength="2" />
+              <div class="error" id="err-age"></div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="bio">4. Опишите себя, как человека <span class="req">*</span></label>
+              <textarea id="bio" placeholder="Расскажите немного о себе, характере и интересах" maxlength="1000"></textarea>
+              <div class="error" id="err-bio"></div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="source">5. От кого узнали о клане? <span class="req">*</span></label>
+              <select id="source">
+                <option value="">Выберите вариант</option>
+                <option>От рекламы в игре/Дискорде</option>
+                <option>От друзей</option>
+                <option>Другое</option>
+              </select>
+              <div class="error" id="err-source"></div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="familiarity">6. Как давно знакомы с VanillaSquad? <span class="req">*</span></label>
+              <textarea id="familiarity" placeholder="Напишите, как давно Вы знаете о VanillaSquad" maxlength="1000"></textarea>
+              <div class="error" id="err-familiarity"></div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="activity">7. Чем хотите заниматься в клане? <span class="req">*</span></label>
+              <textarea id="activity" placeholder="Постройки, Фермы, Добыча ресурсов, Помощь и т.д."></textarea>
+              <div class="error" id="err-activity"></div>
+            </div>
+
+            <div class="field">
+              <label class="field-label">8. Наличие микрофона <span class="req">*</span></label>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input type="radio" name="mic" value="Есть микрофон" />
+                  <span class="radio-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                  </span>
+                  <span>Есть микрофон</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="mic" value="Нет микрофона" />
+                  <span class="radio-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="1" x2="23" y2="23"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12"/><path d="M15 9.34V4a3 3 0 0 0-5.94-.6"/><path d="M17 16.95A7 7 0 0 1 5 12v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                  </span>
+                  <span>Нет микрофона</span>
+                </label>
+              </div>
+              <div class="error" id="err-mic"></div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="rulesPhrase">9. Ознакомлены ли Вы с правилами нашего Клана и Дискорда? <span class="req">*</span></label>
+              <input id="rulesPhrase" type="text" placeholder="Укажите кодовую фразу, спрятанную в правилах" maxlength="50" />
+              <div class="error" id="err-rules"></div>
+            </div>
+
+            <div class="hp-field" aria-hidden="true">
+              <label for="website">Website</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" data-honeypot="1" />
+            </div>
+            <input type="hidden" id="form-started" value="" />
+
+            <button type="submit" class="submit-btn" id="submit-btn">Отправить заявку</button>
+            <div class="error" id="err-form" style="text-align:center;margin-top:12px"></div>
+          </form>
+        </div>
+
+        <div id="success" class="success hidden">
+          <div class="check">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#120e1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h2>Спасибо! Заявка отправлена</h2>
+          <div class="application-number" id="application-number">Заявка № <strong>—</strong></div>
+          <p>Мы получили Ваши данные и скоро свяжемся с Вами.</p>
+          <button type="button" class="ghost" id="again-btn">Заполнить ещё раз</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= СБОРКА МОДОВ ================= -->
+    <section id="page-modpack" class="page">
+      <div class="modpack-hero">
+        <h2>Сборка модов от Elysium</h2>
+        <p>Мы подготовили специальную сборку модов и шейдеров для комфортной игры на сервере VanillaSquad. В неё входят только разрешённые моды, которые не нарушают правила сервера и делают игру удобнее.</p>
+        <a href="https://ВАША_ССЫЛКА_НА_СКАЧИВАНИЕ" target="_blank" rel="noopener" class="btn-download">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Скачать сборку
+        </a>
+      </div>
+
+      <h2 class="section-title">Что внутри</h2>
       <div class="mod-list">
         <div class="mod-item"><span class="dot"></span> Оптимизация (Sodium / Iris)</div>
         <div class="mod-item"><span class="dot"></span> Шейдеры для комфортной игры</div>
@@ -944,309 +980,298 @@
         <div class="mod-item"><span class="dot"></span> Настройки управления и графики</div>
         <div class="mod-item"><span class="dot"></span> Инструкция по установке</div>
       </div>
-    </div>
-  </section>
+    </section>
 
-</main>
+  </main>
 
-<footer>
-  <div class="wrap foot">
-    <span>© Elysium Squad · VanillaSquad</span>
-    <span>Создано для нашего сообщества Minecraft</span>
+  <div class="toast" id="toast">
+    <span class="toast-dot"></span>
+    <span id="toast-text">IP скопирован</span>
   </div>
-</footer>
 
-<div class="toast" id="toast">
-  <span class="dot"></span>
-  <span id="toast-text">IP скопирован</span>
-</div>
+  <script>
+    // ===== КОПИРОВАНИЕ IP =====
+    const SERVER_IP = "mc.vanillasquad.com";
+    let toastTimer = null;
 
-<script>
-  // ===== КОПИРОВАНИЕ IP =====
-  const SERVER_IP = "mc.vanillasquad.com";
-  let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const text = document.getElementById("toast-text");
+      text.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
 
-  function showToast(message) {
-    const toast = document.getElementById("toast");
-    const text = document.getElementById("toast-text");
-    text.textContent = message;
-    toast.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
-  }
-
-  async function copyServerIP(source) {
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(SERVER_IP);
-      } else {
-        const ta = document.createElement("textarea");
-        ta.value = SERVER_IP;
-        ta.style.position = "fixed";
-        ta.style.left = "-9999px";
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
+    async function copyServerIP(source) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(SERVER_IP);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = SERVER_IP;
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+      } catch (err) {
+        console.error("Ошибка копирования:", err);
+        showToast("Не удалось скопировать. IP: " + SERVER_IP);
+        return;
       }
-    } catch (err) {
-      console.error("Ошибка копирования:", err);
-      showToast("Не удалось скопировать. IP: " + SERVER_IP);
-      return;
+
+      const cardBtn = document.getElementById("copy-ip-card-btn");
+      if (cardBtn) {
+        const span = cardBtn.querySelector("span");
+        const original = span ? span.textContent : "Копировать IP";
+        cardBtn.classList.add("copied");
+        if (span) span.textContent = "Скопировано!";
+        setTimeout(() => {
+          cardBtn.classList.remove("copied");
+          if (span) span.textContent = original;
+        }, 2000);
+      }
+
+      const heroBtn = document.getElementById("copy-ip-hero-btn");
+      const heroLabel = document.getElementById("copy-ip-hero-label");
+      if (heroBtn && heroLabel) {
+        heroBtn.classList.add("copied");
+        heroLabel.textContent = "IP скопирован!";
+        setTimeout(() => {
+          heroBtn.classList.remove("copied");
+          heroLabel.textContent = "Скопировать IP";
+        }, 2000);
+      }
+
+      showToast("IP сервера скопирован: " + SERVER_IP);
     }
 
-    const cardBtn = document.getElementById("copy-ip-card-btn");
-    if (cardBtn) {
-      const span = cardBtn.querySelector("span");
-      const original = span ? span.textContent : "Копировать IP";
-      cardBtn.classList.add("copied");
-      if (span) span.textContent = "Скопировано!";
-      setTimeout(() => {
-        cardBtn.classList.remove("copied");
-        if (span) span.textContent = original;
-      }, 2000);
+    // ===== НАВИГАЦИЯ =====
+    function showPage(name) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + name).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.page === name);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    const heroBtn = document.getElementById("copy-ip-hero-btn");
-    const heroLabel = document.getElementById("copy-ip-hero-label");
-    if (heroBtn && heroLabel) {
-      heroBtn.classList.add("copied");
-      heroLabel.textContent = "IP скопирован!";
-      setTimeout(() => {
-        heroBtn.classList.remove("copied");
-        heroLabel.textContent = "Скопировать IP сервера";
-      }, 2000);
-    }
+    // ===== ЛОГИКА АНКЕТЫ =====
+    const API_URL = "/api/send";
+    const COUNTER_NAMESPACE = "elsanketa";
+    const COUNTER_KEY = "zayavki_v1";
+    const MIN_FILL_MS = 5000;
 
-    showToast("IP сервера скопирован: " + SERVER_IP);
-  }
+    const form = document.getElementById("form");
+    const formWrap = document.getElementById("form-wrap");
+    const success = document.getElementById("success");
+    const submitBtn = document.getElementById("submit-btn");
+    const againBtn = document.getElementById("again-btn");
+    const hpField = document.getElementById("website");
+    const startedAt = document.getElementById("form-started");
+    const applicationNumber = document.getElementById("application-number");
 
-  // ===== ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ =====
-  function showPage(name) {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById('page-' + name).classList.add('active');
-    document.querySelectorAll('.nav-btn').forEach(b => {
-      b.classList.toggle('active', b.dataset.page === name);
+    const nameInput = document.getElementById("name");
+    const nicknameInput = document.getElementById("nickname");
+    const ageInput = document.getElementById("age");
+    const bioInput = document.getElementById("bio");
+    const sourceSelect = document.getElementById("source");
+    const familiarityInput = document.getElementById("familiarity");
+    const activityInput = document.getElementById("activity");
+    const rulesInput = document.getElementById("rulesPhrase");
+
+    startedAt.value = String(Date.now());
+
+    ageInput.addEventListener("input", () => {
+      ageInput.value = ageInput.value.replace(/\D/g, "").slice(0, 2);
     });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
 
-  // ===== ЛОГИКА АНКЕТЫ =====
-  const API_URL = "/api/send";
-  const COUNTER_NAMESPACE = "elsanketa";
-  const COUNTER_KEY = "zayavki_v1";
-  const MIN_FILL_MS = 5000;
-
-  const form = document.getElementById("form");
-  const formWrap = document.getElementById("form-wrap");
-  const success = document.getElementById("success");
-  const submitBtn = document.getElementById("submit-btn");
-  const againBtn = document.getElementById("again-btn");
-  const hpField = document.getElementById("website");
-  const startedAt = document.getElementById("form-started");
-  const applicationNumber = document.getElementById("application-number");
-
-  const nameInput = document.getElementById("name");
-  const nicknameInput = document.getElementById("nickname");
-  const ageInput = document.getElementById("age");
-  const bioInput = document.getElementById("bio");
-  const sourceSelect = document.getElementById("source");
-  const familiarityInput = document.getElementById("familiarity");
-  const activityInput = document.getElementById("activity");
-  const rulesInput = document.getElementById("rulesPhrase");
-
-  startedAt.value = String(Date.now());
-
-  ageInput.addEventListener("input", () => {
-    ageInput.value = ageInput.value.replace(/\D/g, "").slice(0, 2);
-  });
-
-  const showError = (id, msg) => {
-    const el = document.getElementById(id);
-    el.textContent = msg;
-    el.classList.add("show");
-  };
-  const clearErrors = () => {
-    document.querySelectorAll(".error").forEach((e) => {
-      e.textContent = "";
-      e.classList.remove("show");
-    });
-  };
-
-  const fakeSuccess = () => {
-    formWrap.style.display = "none";
-    success.classList.remove("hidden");
-    success.style.display = "block";
-  };
-
-  const isBot = () => {
-    if (hpField.value.trim() !== "") {
-      console.warn("[honeypot] сработало скрытое поле");
-      return true;
-    }
-    const elapsed = Date.now() - Number(startedAt.value || 0);
-    if (elapsed < MIN_FILL_MS) {
-      console.warn("[honeypot] слишком быстро:", elapsed, "мс <", MIN_FILL_MS);
-      return true;
-    }
-    return false;
-  };
-
-  async function fetchWithTimeout(url, ms = 3500) {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), ms);
-    try {
-      return await fetch(url, { signal: ctrl.signal });
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-
-  async function getNextNumber() {
-    try {
-      const res = await fetchWithTimeout(`https://abacus.jasoncameron.dev/hit/${COUNTER_NAMESPACE}/${COUNTER_KEY}`);
-      if (res.ok) {
-        const data = await res.json();
-        if (typeof data.value === "number") return data.value;
-      }
-    } catch (e) { console.warn("[counter] Abacus не ответил:", e.message); }
-
-    try {
-      const res = await fetchWithTimeout(`https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_KEY}/up`);
-      if (res.ok) {
-        const data = await res.json();
-        const val = data.value ?? data.count ?? data.data?.value ?? data.data?.count;
-        if (typeof val === "number") return val;
-      }
-    } catch (e) { console.warn("[counter] CounterAPI не ответил:", e.message); }
-
-    try {
-      const res = await fetchWithTimeout(`https://api.countapi.xyz/hit/${COUNTER_NAMESPACE}/${COUNTER_KEY}`);
-      if (res.ok) {
-        const data = await res.json();
-        if (typeof data.value === "number") return data.value;
-      }
-    } catch (e) { console.warn("[counter] CountAPI не ответил:", e.message); }
-
-    throw new Error("Все счётчики недоступны");
-  }
-
-  function truncateDiscord(str, max = 1024) {
-    return str.length > max ? str.slice(0, max - 1) + "…" : str;
-  }
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    clearErrors();
-
-    if (isBot()) {
-      fakeSuccess();
-      return;
-    }
-
-    const name = nameInput.value.trim();
-    const nickname = nicknameInput.value.trim();
-    const age = ageInput.value.trim();
-    const bio = bioInput.value.trim();
-    const source = sourceSelect.value;
-    const familiarity = familiarityInput.value.trim();
-    const activity = activityInput.value.trim();
-    const micEl = document.querySelector('input[name="mic"]:checked');
-    const mic = micEl ? micEl.value : "";
-    const rulesPhrase = rulesInput.value.trim();
-
-    let ok = true;
-
-    const nameRegex = /^[А-Яа-яЁёA-Za-z\s-]+$/;
-    if (!name) { showError("err-name", "Введите имя"); ok = false; }
-    else if (!nameRegex.test(name)) { showError("err-name", "Только русские и английские буквы, пробел и дефис"); ok = false; }
-    else if (name.length > 20) { showError("err-name", "Не более 20 символов"); ok = false; }
-
-    const nickRegex = /^[A-Za-zА-Яа-яЁё0-9_-]{2,24}$/;
-    if (!nickname) { showError("err-nickname", "Укажите никнейм на сервере"); ok = false; }
-    else if (!nickRegex.test(nickname)) { showError("err-nickname", "От 2 до 24 символов: буквы, цифры, _ или -"); ok = false; }
-
-    if (!age) { showError("err-age", "Укажите возраст"); ok = false; }
-    else if (!/^\d{1,2}$/.test(age)) { showError("err-age", "Только цифры, не более 2 символов"); ok = false; }
-    else { const ageNum = Number(age); if (ageNum < 15 || ageNum > 30) { showError("err-age", "Возраст от 15 до 30"); ok = false; } }
-
-    if (!bio) { showError("err-bio", "Опишите себя"); ok = false; }
-    else if (bio.length > 1000) { showError("err-bio", "Максимум 1000 символов"); ok = false; }
-
-    if (!source) { showError("err-source", "Выберите вариант из списка"); ok = false; }
-
-    if (!familiarity) { showError("err-familiarity", "Напишите, как давно знакомы с VanillaSquad"); ok = false; }
-    else if (familiarity.length > 1000) { showError("err-familiarity", "Максимум 1000 символов"); ok = false; }
-
-    if (!activity) { showError("err-activity", "Опишите, чем хотите заниматься"); ok = false; }
-
-    if (!mic) { showError("err-mic", "Выберите вариант"); ok = false; }
-
-    if (!rulesPhrase) { showError("err-rules", "Укажите кодовую фразу из правил"); ok = false; }
-    else if (rulesPhrase.length > 50) { showError("err-rules", "Не более 50 символов"); ok = false; }
-
-    if (!ok) return;
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Отправляем...";
-
-    let number = "—";
-    try { number = await getNextNumber(); } catch (err) { console.error("[counter] Не удалось получить номер:", err); }
-
-    const payload = {
-      username: "Анкета Elysium",
-      embeds: [{
-        title: `Заявка №${number}`,
-        color: 0xA879FF,
-        fields: [
-          { name: "👤 Имя", value: name.slice(0, 256), inline: true },
-          { name: "🏷️ Никнейм", value: nickname.slice(0, 256), inline: true },
-          { name: "🎂 Возраст", value: age.slice(0, 16), inline: true },
-          { name: "📝 О себе", value: truncateDiscord(bio, 1024), inline: false },
-          { name: "📢 От кого узнали о клане", value: source.slice(0, 256), inline: false },
-          { name: "🕰️ Как давно знакомы с VanillaSquad", value: truncateDiscord(familiarity, 1024), inline: false },
-          { name: "🏗️ Чем хочет заниматься в клане", value: truncateDiscord(activity, 1024), inline: false },
-          { name: "🎤 Наличие микрофона", value: mic.slice(0, 64), inline: true },
-          { name: "🔑 Кодовая фраза из правил", value: rulesPhrase.slice(0, 256), inline: true }
-        ],
-        timestamp: new Date().toISOString(),
-        footer: { text: "Заявка с сайта Elysium Squad" }
-      }]
+    const showError = (id, msg) => {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.classList.add("show");
+    };
+    const clearErrors = () => {
+      document.querySelectorAll(".error").forEach((e) => {
+        e.textContent = "";
+        e.classList.remove("show");
+      });
     };
 
-    try {
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) {
-        const txt = await res.text().catch(() => "");
-        throw new Error("Proxy: " + res.status + " " + txt);
-      }
-      applicationNumber.innerHTML = 'Заявка № <strong>' + number + '</strong>';
-      formWrap.style.display = "none";
+    const fakeSuccess = () => {
+      formWrap.classList.add("hidden");
       success.classList.remove("hidden");
-      success.style.display = "block";
-    } catch (err) {
-      console.error(err);
-      showError("err-form", "Не удалось отправить заявку. Попробуйте ещё раз.");
+    };
+
+    const isBot = () => {
+      if (hpField.value.trim() !== "") {
+        console.warn("[honeypot] сработало скрытое поле");
+        return true;
+      }
+      const elapsed = Date.now() - Number(startedAt.value || 0);
+      if (elapsed < MIN_FILL_MS) {
+        console.warn("[honeypot] слишком быстро:", elapsed, "мс <", MIN_FILL_MS);
+        return true;
+      }
+      return false;
+    };
+
+    async function fetchWithTimeout(url, ms = 3500) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), ms);
+      try {
+        return await fetch(url, { signal: ctrl.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function getNextNumber() {
+      try {
+        const res = await fetchWithTimeout(`https://abacus.jasoncameron.dev/hit/${COUNTER_NAMESPACE}/${COUNTER_KEY}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (typeof data.value === "number") return data.value;
+        }
+      } catch (e) { console.warn("[counter] Abacus не ответил:", e.message); }
+
+      try {
+        const res = await fetchWithTimeout(`https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_KEY}/up`);
+        if (res.ok) {
+          const data = await res.json();
+          const val = data.value ?? data.count ?? data.data?.value ?? data.data?.count;
+          if (typeof val === "number") return val;
+        }
+      } catch (e) { console.warn("[counter] CounterAPI не ответил:", e.message); }
+
+      try {
+        const res = await fetchWithTimeout(`https://api.countapi.xyz/hit/${COUNTER_NAMESPACE}/${COUNTER_KEY}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (typeof data.value === "number") return data.value;
+        }
+      } catch (e) { console.warn("[counter] CountAPI не ответил:", e.message); }
+
+      throw new Error("Все счётчики недоступны");
+    }
+
+    function truncateDiscord(str, max = 1024) {
+      return str.length > max ? str.slice(0, max - 1) + "…" : str;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearErrors();
+
+      if (isBot()) {
+        fakeSuccess();
+        return;
+      }
+
+      const name = nameInput.value.trim();
+      const nickname = nicknameInput.value.trim();
+      const age = ageInput.value.trim();
+      const bio = bioInput.value.trim();
+      const source = sourceSelect.value;
+      const familiarity = familiarityInput.value.trim();
+      const activity = activityInput.value.trim();
+      const micEl = document.querySelector('input[name="mic"]:checked');
+      const mic = micEl ? micEl.value : "";
+      const rulesPhrase = rulesInput.value.trim();
+
+      let ok = true;
+
+      const nameRegex = /^[А-Яа-яЁёA-Za-z\s-]+$/;
+      if (!name) { showError("err-name", "Введите имя"); ok = false; }
+      else if (!nameRegex.test(name)) { showError("err-name", "Только русские и английские буквы, пробел и дефис"); ok = false; }
+      else if (name.length > 20) { showError("err-name", "Не более 20 символов"); ok = false; }
+
+      const nickRegex = /^[A-Za-zА-Яа-яЁё0-9_-]{2,24}$/;
+      if (!nickname) { showError("err-nickname", "Укажите никнейм на сервере"); ok = false; }
+      else if (!nickRegex.test(nickname)) { showError("err-nickname", "От 2 до 24 символов: буквы, цифры, _ или -"); ok = false; }
+
+      if (!age) { showError("err-age", "Укажите возраст"); ok = false; }
+      else if (!/^\d{1,2}$/.test(age)) { showError("err-age", "Только цифры, не более 2 символов"); ok = false; }
+      else { const ageNum = Number(age); if (ageNum < 15 || ageNum > 30) { showError("err-age", "Возраст от 15 до 30"); ok = false; } }
+
+      if (!bio) { showError("err-bio", "Опишите себя"); ok = false; }
+      else if (bio.length > 1000) { showError("err-bio", "Максимум 1000 символов"); ok = false; }
+
+      if (!source) { showError("err-source", "Выберите вариант из списка"); ok = false; }
+
+      if (!familiarity) { showError("err-familiarity", "Напишите, как давно знакомы с VanillaSquad"); ok = false; }
+      else if (familiarity.length > 1000) { showError("err-familiarity", "Максимум 1000 символов"); ok = false; }
+
+      if (!activity) { showError("err-activity", "Опишите, чем хотите заниматься"); ok = false; }
+
+      if (!mic) { showError("err-mic", "Выберите вариант"); ok = false; }
+
+      if (!rulesPhrase) { showError("err-rules", "Укажите кодовую фразу из правил"); ok = false; }
+      else if (rulesPhrase.length > 50) { showError("err-rules", "Не более 50 символов"); ok = false; }
+
+      if (!ok) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Отправляем...";
+
+      let number = "—";
+      try { number = await getNextNumber(); } catch (err) { console.error("[counter] Не удалось получить номер:", err); }
+
+      const payload = {
+        username: "Анкета Elysium",
+        embeds: [{
+          title: `Заявка №${number}`,
+          color: 0xA879FF,
+          fields: [
+            { name: "👤 Имя", value: name.slice(0, 256), inline: true },
+            { name: "🏷️ Никнейм", value: nickname.slice(0, 256), inline: true },
+            { name: "🎂 Возраст", value: age.slice(0, 16), inline: true },
+            { name: "📝 О себе", value: truncateDiscord(bio, 1024), inline: false },
+            { name: "📢 От кого узнали о клане", value: source.slice(0, 256), inline: false },
+            { name: "🕰️ Как давно знакомы с VanillaSquad", value: truncateDiscord(familiarity, 1024), inline: false },
+            { name: "🏗️ Чем хочет заниматься в клане", value: truncateDiscord(activity, 1024), inline: false },
+            { name: "🎤 Наличие микрофона", value: mic.slice(0, 64), inline: true },
+            { name: "🔑 Кодовая фраза из правил", value: rulesPhrase.slice(0, 256), inline: true }
+          ],
+          timestamp: new Date().toISOString(),
+          footer: { text: "Заявка с сайта Elysium Squad" }
+        }]
+      };
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+          const txt = await res.text().catch(() => "");
+          throw new Error("Proxy: " + res.status + " " + txt);
+        }
+        applicationNumber.innerHTML = 'Заявка № <strong>' + number + '</strong>';
+        formWrap.classList.add("hidden");
+        success.classList.remove("hidden");
+      } catch (err) {
+        console.error(err);
+        showError("err-form", "Не удалось отправить заявку. Попробуйте ещё раз.");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Отправить заявку";
+      }
+    });
+
+    againBtn.addEventListener("click", () => {
+      form.reset();
+      clearErrors();
       submitBtn.disabled = false;
       submitBtn.textContent = "Отправить заявку";
-    }
-  });
-
-  againBtn.addEventListener("click", () => {
-    form.reset();
-    clearErrors();
-    submitBtn.disabled = false;
-    submitBtn.textContent = "Отправить заявку";
-    startedAt.value = String(Date.now());
-    applicationNumber.innerHTML = 'Заявка № <strong>—</strong>';
-    success.style.display = "none";
-    success.classList.add("hidden");
-    formWrap.style.display = "block";
-  });
-</script>
+      startedAt.value = String(Date.now());
+      applicationNumber.innerHTML = 'Заявка № <strong>—</strong>';
+      success.classList.add("hidden");
+      formWrap.classList.remove("hidden");
+    });
+  </script>
 </body>
 </html>
