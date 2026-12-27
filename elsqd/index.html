@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07060f">
-  <meta name="description" content="Elysium Squad — команда VanillaSquad. Наш город, состав, правила, анкета и сборка модов.">
-  <title>Elysium Squad — VanillaSquad</title>
+  <meta name="description" content="Elysium Squad: команда, наш город, состав, правила, анкета и сборка модов.">
+  <title>Elysium Squad</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23e9d5ff'/%3E%3Cstop offset='50%25' stop-color='%23a855f7'/%3E%3Cstop offset='100%25' stop-color='%2334d399'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230c0a18'/%3E%3Cpath d='M32 7 54 19v26L32 57 10 45V19L32 7Z' fill='url(%23g)'/%3E%3Cpath d='M32 7v50M10 19l44 26M54 19 10 45' stroke='%230c0a18' stroke-opacity='.4' stroke-width='2'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,10 +46,10 @@
       background-attachment:fixed;
     }
     a{color:inherit;text-decoration:none}
-    main{flex:1;display:flex;flex-direction:column;position:relative;z-index:2}
+    main{flex:1;display:flex;flex-direction:column;position:relative;z-index:2;padding-right:200px}
     .wrap{width:min(1080px,calc(100% - 40px));margin-left:max(20px,5vw);margin-right:auto;transition:width .3s}
 
-    /* ===== ПОЛНОЦЕННАЯ СЦЕНА ELYSIUM ===== */
+    /* ===== ФОНОВАЯ СЦЕНА ELYSIUM ===== */
     #scene-wrap{
       position:fixed;
       inset:0;
@@ -81,22 +81,90 @@
     }
     body.subpage #scene-wrap{opacity:.20; filter:blur(1px)}
 
-    /* ===== ХЕДЕР ===== */
-    header{
-      position:sticky; top:0; z-index:30;
-      background:rgba(7,6,15,.76); backdrop-filter:blur(18px);
-      border-bottom:1px solid var(--line);
+    /* ===== ПРАВАЯ НАВИГАЦИЯ (ЖИРНАЯ) ===== */
+    .side-nav{
+      position:fixed;
+      right:20px;
+      top:50%;
+      transform:translateY(-50%);
+      z-index:40;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      padding:12px;
+      border-radius:22px;
+      background:rgba(11,8,22,.84);
+      border:1px solid var(--line-strong);
+      backdrop-filter:blur(18px);
+      box-shadow:0 18px 46px rgba(0,0,0,.5);
+      width:184px;
     }
-    .nav{min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; padding:10px 0}
-    .brand{display:flex; align-items:center; gap:12px; font-family:Sora,sans-serif; font-weight:800; font-size:16px; letter-spacing:.02em; color:#fff}
-    .brand-mark{width:42px; height:42px; border-radius:13px; background:linear-gradient(145deg,#3b1768,#7c3aed 55%,#34d399); display:grid; place-items:center; color:#fff; box-shadow:0 10px 26px rgba(124,58,237,.35); flex-shrink:0}
-    .brand-mark svg{width:24px; height:24px}
-    .links{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
-    .link-btn{background:transparent; border:1px solid transparent; color:var(--muted); font-family:inherit; font-size:14px; font-weight:700; padding:9px 14px; border-radius:11px; cursor:pointer; transition:.2s}
-    .link-btn:hover{color:var(--lilac); background:rgba(168,85,247,.1); border-color:var(--line)}
-    .link-btn.active{color:#fff; background:linear-gradient(180deg,#9333ea,#7c3aed); box-shadow:0 8px 22px rgba(124,58,237,.35)}
-    .discord{display:inline-flex; align-items:center; gap:8px; padding:11px 17px; border-radius:12px; background:linear-gradient(110deg,#5865F2,#7c3aed); color:#fff!important; font-weight:800; font-size:14px; white-space:nowrap; box-shadow:0 10px 26px rgba(88,101,242,.3); transition:.2s}
-    .discord:hover{transform:translateY(-2px); filter:brightness(1.08)}
+    .side-link{
+      background:transparent;
+      border:1px solid transparent;
+      color:var(--muted);
+      font-family:inherit;
+      font-size:15px;
+      font-weight:800;
+      padding:12px 14px;
+      border-radius:13px;
+      cursor:pointer;
+      transition:.2s;
+      text-align:center;
+      white-space:nowrap;
+      letter-spacing:.01em;
+    }
+    .side-link:hover{
+      color:#fff;
+      background:rgba(168,85,247,.18);
+      border-color:var(--line-strong);
+    }
+    .side-link.active{
+      color:#fff;
+      background:linear-gradient(180deg,#9333ea,#7c3aed);
+      box-shadow:0 8px 22px rgba(124,58,237,.42);
+    }
+
+    /* ===== АНИМИРОВАННАЯ DISCORD КНОПКА ===== */
+    .discord-animated{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+      padding:14px 22px;
+      border-radius:13px;
+      font-weight:800;
+      font-size:15px;
+      color:#fff !important;
+      background:linear-gradient(110deg,#5865F2,#8b5cf6,#5865F2);
+      background-size:200% 200%;
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow:0 10px 26px rgba(88,101,242,.34);
+      animation:discordShine 4.5s ease infinite, discordGlow 3.2s ease-in-out infinite;
+      transition:transform .2s, filter .2s;
+      white-space:nowrap;
+    }
+    .discord-animated:hover{
+      transform:translateY(-3px) scale(1.02);
+      filter:brightness(1.12);
+    }
+    .discord-animated svg{width:20px; height:20px; flex-shrink:0}
+    .discord-sm{
+      width:100%;
+      padding:12px 14px;
+      font-size:14px;
+      margin-top:4px;
+      border-radius:13px;
+    }
+    @keyframes discordShine{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+    @keyframes discordGlow{
+      0%,100%{box-shadow:0 0 18px rgba(88,101,242,.32), 0 8px 22px rgba(88,101,242,.25)}
+      50%{box-shadow:0 0 30px rgba(124,58,237,.62), 0 10px 28px rgba(88,101,242,.42)}
+    }
 
     /* ===== СТРАНИЦЫ ===== */
     .page{display:none}
@@ -109,19 +177,15 @@
     h1{font-family:Sora,sans-serif; font-size:clamp(42px,6vw,78px); line-height:1.04; letter-spacing:-.055em; margin:22px 0 18px; font-weight:800}
     .gradient{background:linear-gradient(105deg,#ffffff 8%,#d8b4fe 48%,#6ee7b7 100%); -webkit-background-clip:text; background-clip:text; color:transparent}
     .lead{max-width:540px; color:#c5bede; font-size:clamp(15px,1.7vw,19px); margin:0}
-    .actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:28px}
+    .actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; align-items:center}
     .btn{display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:13px 20px; border-radius:13px; font-weight:800; font-size:14px; font-family:inherit; border:1px solid var(--line-strong); background:rgba(255,255,255,.04); color:var(--text); cursor:pointer; transition:.2s; backdrop-filter:blur(10px)}
     .btn:hover{transform:translateY(-2px); border-color:var(--violet-2); background:rgba(168,85,247,.14)}
     .btn.primary{background:linear-gradient(115deg,#7c3aed,#a855f7); border:0; color:#fff; box-shadow:0 12px 30px rgba(124,58,237,.35)}
     .btn.primary:hover{filter:brightness(1.08)}
     .btn.mint{background:linear-gradient(115deg,#059669,#34d399); border:0; color:#04120c; box-shadow:0 12px 30px rgba(52,211,153,.28)}
-    .hero-note{margin-top:34px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; font-size:13px; color:var(--muted)}
-    .hero-note strong{color:var(--mint); font-family:ui-monospace,Menlo,monospace; font-size:14px}
-    .ip-copy button{border:1px solid var(--line-strong); background:rgba(255,255,255,.04); color:var(--text); border-radius:10px; padding:7px 12px; font-family:inherit; font-size:12px; font-weight:700; cursor:pointer; transition:.2s}
-    .ip-copy button:hover{border-color:var(--violet-2); color:var(--lilac); background:rgba(168,85,247,.14)}
 
     /* ===== СЕКЦИИ ===== */
-    section{padding:58px 0; scroll-margin-top:92px}
+    section{padding:58px 0; scroll-margin-top:40px}
     .section-head{margin-bottom:26px; max-width:660px}
     .kicker{color:var(--mint); font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase}
     .section-head h2{font-family:Sora,sans-serif; font-size:clamp(28px,3.8vw,42px); letter-spacing:-.045em; line-height:1.15; margin:10px 0; color:#fff}
@@ -140,15 +204,14 @@
     .card h3{margin:0 0 7px; font-family:Sora,sans-serif; font-size:18px; color:#fff}
     .card p{margin:0; color:var(--muted); font-size:14px}
 
-    .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:22px}
+    .stats{display:grid; grid-template-columns:minmax(220px,320px); gap:14px; margin-top:22px}
     .stat{padding:20px 22px}
     .stat b{display:block; font-family:Sora,sans-serif; font-size:20px; color:var(--mint); margin-bottom:4px}
     .stat span{color:var(--muted); font-size:12px}
 
-    /* ===== КОМАНДА ===== */
+    /* ===== КОМАНДА (БЕЗ АВАТАРОК) ===== */
     .members{display:grid; grid-template-columns:repeat(2,1fr); gap:18px}
     .member-card{display:flex; align-items:center; gap:18px; padding:24px}
-    .avatar{width:68px; height:68px; flex:0 0 68px; border-radius:18px; background:linear-gradient(145deg,#2e1065,#7c3aed 55%,#34d399); display:grid; place-items:center; color:#fff; font-family:Sora,sans-serif; font-weight:800; font-size:24px; box-shadow:0 12px 28px rgba(124,58,237,.32)}
     .role{display:inline-flex; align-items:center; gap:7px; color:#fbbf24; font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; margin-bottom:4px}
     .role .dot{width:6px; height:6px; background:var(--gold); box-shadow:0 0 10px var(--gold)}
     .member-info h3{margin:0; font-family:Sora,sans-serif; font-size:20px; color:#fff}
@@ -165,7 +228,7 @@
     .rule-group summary{list-style:none; cursor:pointer; padding:19px 22px; font-family:Sora,sans-serif; font-weight:700; font-size:16px; display:flex; align-items:center; justify-content:space-between; color:#fff}
     .rule-group summary::-webkit-details-marker{display:none}
     .rule-group summary:after{content:"+"; color:var(--mint); font-size:22px; font-family:Sora,sans-serif}
-    .rule-group[open] summary:after{content:"−"}
+    .rule-group[open] summary:after{content:"-"}
     .rule-content{padding:0 22px 20px; color:#c2bad8; font-size:14px}
     .rule-content ol{padding-left:22px; margin:0}
     .rule-content li{padding:5px 0}
@@ -230,33 +293,41 @@
     .mod-icon{width:40px; height:40px; flex:0 0 40px; border-radius:12px; display:grid; place-items:center; background:linear-gradient(145deg,rgba(168,85,247,.2),rgba(52,211,153,.16)); border:1px solid var(--line-strong); color:var(--violet-2)}
     .mod-item .dot{width:8px; height:8px; background:var(--emerald); border-radius:50%; box-shadow:0 0 10px var(--emerald)}
 
-    /* ===== ФУТЕР / ТОСТ ===== */
+    /* ===== ФУТЕР ===== */
     footer{margin-top:auto; border-top:1px solid var(--line); padding:28px 0; color:var(--muted); font-size:12px; position:relative; z-index:2; background:rgba(7,6,15,.7); backdrop-filter:blur(10px)}
     .foot{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:center}
     .foot-brand{display:inline-flex; align-items:center; gap:8px; color:var(--mint); font-weight:700}
-    .toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px); opacity:0; pointer-events:none; z-index:100; background:rgba(17,12,34,.96); border:1px solid var(--emerald); color:#fff; padding:12px 18px; border-radius:14px; font-size:13px; font-weight:700; box-shadow:0 14px 36px rgba(0,0,0,.55); display:flex; align-items:center; gap:9px; transition:opacity .25s ease,transform .25s ease}
-    .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
 
     .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1)}
     .reveal.in{opacity:1; transform:none}
 
+    @media (max-width: 1180px){
+      main{padding-right:170px}
+      .side-nav{width:160px; right:12px}
+      .side-link{font-size:13px; padding:10px 10px}
+    }
     @media (max-width: 1080px){
       #scene-wrap{opacity:.82}
+      main{padding-right:0; padding-bottom:84px}
       .wrap{width:min(100% - 32px,100%); margin:0 auto; padding:0 16px}
+      .side-nav{
+        top:auto; bottom:12px; right:12px; left:12px; transform:none;
+        width:auto; flex-direction:row; align-items:center;
+        overflow-x:auto; padding:8px; gap:6px; border-radius:16px;
+      }
+      .side-link{flex:0 0 auto; padding:9px 12px; font-size:13px}
+      .discord-sm{flex:0 0 auto; width:auto; margin-top:0; padding:9px 12px; font-size:12px}
     }
     @media (max-width: 760px){
-      #scene-wrap{display:none}
-      .nav{min-height:70px}
-      .links{width:100%; order:3; overflow:auto; padding-bottom:4px}
-      .link-btn{white-space:nowrap}
-      .grid,.members,.stats,.radio-group,.mod-list{grid-template-columns:1fr}
+      .grid,.members,.radio-group,.mod-list{grid-template-columns:1fr}
       .join,.modpack-banner{flex-direction:column; align-items:flex-start}
       .modpack-action{align-items:flex-start} .modpack-action small{text-align:left}
       .hero{padding:44px 0 36px}
       .form-card{padding:24px 18px 22px; border-radius:20px}
     }
     @media (min-width: 1600px){
-      .wrap{width:min(1160px,55vw); margin-left:6vw}
+      main{padding-right:230px}
+      .wrap{width:min(1160px,56vw); margin-left:6vw}
       .hero{padding:94px 0 80px}
       h1{font-size:clamp(64px,5vw,98px)}
       .lead{max-width:620px; font-size:20px}
@@ -274,52 +345,39 @@
 </head>
 <body>
 
-<!-- ===== ПОЛНОЦЕННАЯ СЦЕНА ELYSIUM ===== -->
+<!-- ===== ФОНОВАЯ СЦЕНА ===== -->
 <div id="scene-wrap" aria-hidden="true">
   <img src="elysium-scene.png" alt="" fetchpriority="high">
 </div>
 
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#" onclick="showPage('about'); return false;">
-      <span class="brand-mark">
-        <svg viewBox="0 0 24 24" fill="none">
-          <path d="M12 2.5 21 8v8l-9 5.5L3 16V8l9-5.5Z" fill="currentColor"/>
-          <path d="M12 2.5V21.5M3 8l18 8M21 8 3 16" stroke="#120a24" stroke-opacity=".45" stroke-width="1.2"/>
-        </svg>
-      </span>
-      <span>ELYSIUM SQUAD</span>
-    </a>
-
-    <nav class="links" aria-label="Основная навигация">
-      <button class="link-btn active" data-nav="about" onclick="goAbout('#about')">О нас</button>
-      <button class="link-btn" data-nav="about" onclick="goAbout('#team')">Наша команда</button>
-      <button class="link-btn" data-nav="about" onclick="goAbout('#rules')">Правила</button>
-      <button class="link-btn" data-nav="anketa" onclick="showPage('anketa')">Анкета</button>
-      <button class="link-btn" data-nav="modpack" onclick="showPage('modpack')">Сборка модов</button>
-    </nav>
-
-    <a class="discord" href="https://discord.gg/Uftvv6Q4kg" target="_blank" rel="noreferrer">Наш Discord ↗</a>
-  </div>
-</header>
+<!-- ===== ПРАВАЯ НАВИГАЦИЯ ===== -->
+<nav class="side-nav" aria-label="Навигация">
+  <button class="side-link active" onclick="goAbout('#about', this)">О нас</button>
+  <button class="side-link" onclick="goAbout('#team', this)">Команда</button>
+  <button class="side-link" onclick="goAbout('#rules', this)">Правила</button>
+  <button class="side-link" onclick="showPage('anketa', this)">Анкета</button>
+  <button class="side-link" onclick="showPage('modpack', this)">Сборка модов</button>
+  <a class="discord-animated discord-sm" href="https://discord.gg/Uftvv6Q4kg" target="_blank" rel="noreferrer">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+    Discord ↗
+  </a>
+</nav>
 
 <main id="top">
   <!-- ================= ABOUT ================= -->
   <div id="page-about" class="page active">
     <div class="wrap hero reveal" id="about">
-      <div class="eyebrow"><span class="dot"></span> VanillaSquad · XII сезон</div>
+      <div class="eyebrow"><span class="dot"></span> Elysium Squad · Клан</div>
       <h1><span class="gradient">Elysium<br>Squad</span></h1>
-      <p class="lead">Мы — команда на сервере VanillaSquad. Вместе развиваем наш город, строим, исследуем мир и помогаем друг другу. Для нас важны уважение, совместная игра и атмосфера, в которую хочется возвращаться.</p>
+      <p class="lead">Мы команда, которая вместе развивает наш город, строит, исследует мир и помогает друг другу. Для нас важны уважение, совместная игра и атмосфера, в которую хочется возвращаться.</p>
 
       <div class="actions">
-        <a class="btn primary" href="https://discord.gg/Uftvv6Q4kg" target="_blank" rel="noreferrer">Присоединиться к Discord ↗</a>
-        <button class="btn" type="button" onclick="goAbout('#team')">Познакомиться с командой</button>
-        <button class="btn mint" type="button" onclick="showPage('anketa')">Заполнить анкету</button>
-      </div>
-
-      <div class="hero-note">
-        <span class="dot"></span> Наш игровой дом — <strong>mc.vanillasquad.com</strong>
-        <div class="ip-copy"><button type="button" onclick="copyIP()">Скопировать IP</button></div>
+        <a class="discord-animated" href="https://discord.gg/Uftvv6Q4kg" target="_blank" rel="noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          Наш Discord ↗
+        </a>
+        <button class="btn" type="button" onclick="goAbout('#team', this)">Познакомиться с командой</button>
+        <button class="btn mint" type="button" onclick="showPage('anketa', this)">Заполнить анкету</button>
       </div>
     </div>
 
@@ -327,7 +385,7 @@
       <div class="section-head reveal">
         <div class="kicker">Кто мы такие</div>
         <h2>Больше, чем просто клан</h2>
-        <p>Elysium Squad — сообщество игроков, которые хотят создавать общий мир, а не просто находиться рядом онлайн.</p>
+        <p>Elysium Squad: сообщество игроков, которые хотят создавать общий мир, а не просто находиться рядом онлайн.</p>
       </div>
 
       <div class="grid">
@@ -358,8 +416,6 @@
 
       <div class="stats">
         <div class="glass-card stat reveal"><b>10.12.2023</b><span>Дата создания клана</span></div>
-        <div class="glass-card stat reveal"><b>XII сезон</b><span>Сезон VanillaSquad</span></div>
-        <div class="glass-card stat reveal"><b>mc.vanillasquad.com</b><span>Наш сервер</span></div>
       </div>
     </section>
 
@@ -367,12 +423,11 @@
       <div class="section-head reveal">
         <div class="kicker">Люди Elysium</div>
         <h2>Наша команда</h2>
-        <p>Управление городом и командой — совместная ответственность.</p>
+        <p>Управление городом и командой: совместная ответственность.</p>
       </div>
 
       <div class="members">
         <article class="glass-card member-card reveal">
-          <div class="avatar">E</div>
           <div class="member-info">
             <div class="role"><span class="dot"></span> Глава клана</div>
             <h3>ELS_envy</h3>
@@ -386,7 +441,6 @@
         </article>
 
         <article class="glass-card member-card reveal">
-          <div class="avatar">E</div>
           <div class="member-info">
             <div class="role"><span class="dot"></span> Заместитель главы</div>
             <h3>ELS_frusiee</h3>
@@ -408,12 +462,12 @@
         <p>Правила нужны для порядка, безопасности и комфортной игры. Они дают участникам и администрации понятные ориентиры и помогают избегать несправедливых решений.</p>
       </div>
 
-      <div class="rules-intro reveal">Соблюдение правил обязательно для всех участников. С уважением друг к другу и сотрудничеством мы сможем создать уникальное и приятное сообщество в нашем городе. Правила делятся на две категории — Discord и город.</div>
+      <div class="rules-intro reveal">Соблюдение правил обязательно для всех участников. С уважением друг к другу и сотрудничеством мы сможем создать уникальное и приятное сообщество в нашем городе. Правила делятся на две категории: Discord и город.</div>
 
       <details class="rule-group reveal" open>
-        <summary>Глава I — Discord</summary>
+        <summary>Глава I: Discord</summary>
         <div class="rule-content"><ol>
-          <li>Запрещены угрозы, оскорбления и домогательства. Наказание — предупреждение и последующее исключение. Вежливое общение обязательно.</li>
+          <li>Запрещены угрозы, оскорбления и домогательства. Наказание: предупреждение и последующее исключение. Вежливое общение обязательно.</li>
           <li>Запрещены любые угрозы в адрес человека.</li>
           <li>Любое приглашение или реклама на другие серверы запрещены.</li>
           <li>Запрещено неадекватное поведение, реклама, мошенничество, спам, флуд и обсуждение политики в текстовых и голосовых каналах.</li>
@@ -422,7 +476,7 @@
       </details>
 
       <details class="rule-group reveal">
-        <summary>Глава II — Город</summary>
+        <summary>Глава II: Город</summary>
         <div class="rule-content"><ol>
           <li>Участник клана обязан соблюдать общие правила сервера.</li>
           <li>Запрещена неактивность игрока в клане более 2-х недель. В случае невозможности принимать участие в клане на неопределённый срок игрок должен предупредить об этом.</li>
@@ -451,8 +505,8 @@
           <p>Загляни на наш Discord-сервер, познакомься с участниками и заполни заявку на вступление.</p>
         </div>
         <div class="actions" style="margin-top:0">
-          <a class="btn primary" href="https://discord.gg/Uftvv6Q4kg" target="_blank" rel="noreferrer">Открыть Discord ↗</a>
-          <button class="btn mint" onclick="showPage('anketa')">Заполнить анкету ↗</button>
+          <a class="discord-animated" href="https://discord.gg/Uftvv6Q4kg" target="_blank" rel="noreferrer">Открыть Discord ↗</a>
+          <button class="btn mint" onclick="showPage('anketa', this)">Заполнить анкету ↗</button>
         </div>
       </div>
     </section>
@@ -478,7 +532,7 @@
               </div>
 
               <div class="field">
-                <label class="field-label" for="nickname">2. Никнейм на сервере VanillaSquad <span class="req">*</span></label>
+                <label class="field-label" for="nickname">2. Ваш никнейм <span class="req">*</span></label>
                 <input id="nickname" type="text" placeholder="Ваш ник в игре" maxlength="24">
                 <div class="error" id="err-nickname"></div>
               </div>
@@ -507,8 +561,8 @@
               </div>
 
               <div class="field">
-                <label class="field-label" for="familiarity">6. Как давно знакомы с VanillaSquad? <span class="req">*</span></label>
-                <textarea id="familiarity" placeholder="Напишите, как давно Вы знаете о VanillaSquad" maxlength="1000"></textarea>
+                <label class="field-label" for="familiarity">6. Как давно вы с нами? <span class="req">*</span></label>
+                <textarea id="familiarity" placeholder="Напишите, как давно вы с нами" maxlength="1000"></textarea>
                 <div class="error" id="err-familiarity"></div>
               </div>
 
@@ -561,7 +615,7 @@
               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
             </div>
             <h2>Спасибо! Заявка отправлена</h2>
-            <div class="application-number" id="application-number">Заявка № <strong>—</strong></div>
+            <div class="application-number" id="application-number">Заявка № <strong>-</strong></div>
             <p>Мы получили Ваши данные и скоро свяжемся с Вами.</p>
             <button type="button" class="ghost-btn" id="again-btn">Заполнить ещё раз</button>
           </div>
@@ -577,7 +631,7 @@
         <div class="modpack-info">
           <div class="kicker">Комфортная игра</div>
           <h2>Сборка модов от Elysium</h2>
-          <p>Мы подготовили специальную сборку модов и шейдеров для комфортной игры на сервере VanillaSquad. В неё входят только разрешённые моды, которые не нарушают правила сервера и делают игру удобнее.</p>
+          <p>Мы подготовили специальную сборку модов и шейдеров для комфортной игры. В неё входят только разрешённые моды, которые не нарушают правила сервера и делают игру удобнее.</p>
           <div class="modpack-tags">
             <span>Minecraft 1.21.6+</span>
             <span>Sodium + Iris</span>
@@ -633,16 +687,13 @@
   <div class="wrap foot">
     <span class="foot-brand">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 21 8v8l-9 5.5L3 16V8l9-5.5Z" fill="#a855f7"/></svg>
-      Elysium Squad · VanillaSquad
+      Elysium Squad
     </span>
     <span>Создано для нашего сообщества Minecraft</span>
   </div>
 </footer>
 
-<div class="toast" id="toast"><span class="dot"></span><span id="toast-text">IP скопирован</span></div>
-
 <script>
-/* ===== ОСТАЛЬНАЯ ЛОГИКА САЙТА ===== */
 const io = ('IntersectionObserver' in window) ? new IntersectionObserver((entries) => {
   entries.forEach(en => {
     if (en.isIntersecting) {
@@ -658,54 +709,28 @@ function bindReveal() {
 }
 bindReveal();
 
-const SERVER_IP = "mc.vanillasquad.com";
-let toastTimer = null;
-
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  document.getElementById('toast-text').textContent = msg;
-  t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+function setActiveSide(el) {
+  document.querySelectorAll('.side-link').forEach(b => b.classList.remove('active'));
+  if (el && el.classList) el.classList.add('active');
 }
 
-async function copyIP() {
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(SERVER_IP);
-    } else {
-      const ta = document.createElement('textarea');
-      ta.value = SERVER_IP;
-      ta.style.position = 'fixed';
-      ta.style.left = '-9999px';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-    }
-    showToast('IP сервера скопирован: ' + SERVER_IP);
-  } catch (e) {
-    showToast('Не удалось скопировать IP');
-  }
-}
-
-function updateNav(name) {
-  document.querySelectorAll('.link-btn').forEach(b => {
-    b.classList.toggle('active', b.dataset.nav === name);
-  });
-}
-
-function showPage(name) {
+function showPage(name, triggerEl) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById('page-' + name).classList.add('active');
-  updateNav(name);
   document.body.classList.toggle('subpage', name === 'anketa' || name === 'modpack');
+  if (triggerEl && triggerEl.classList && triggerEl.classList.contains('side-link')) {
+    setActiveSide(triggerEl);
+  } else {
+    const map = { about: 0, anketa: 3, modpack: 4 };
+    const links = document.querySelectorAll('.side-link');
+    if (typeof map[name] === 'number' && links[map[name]]) setActiveSide(links[map[name]]);
+  }
   window.scrollTo({ top: 0, behavior: 'smooth' });
   setTimeout(() => { bindReveal(); }, 60);
 }
 
-function goAbout(anchor) {
-  showPage('about');
+function goAbout(anchor, triggerEl) {
+  showPage('about', triggerEl || document.querySelector('.side-link'));
   setTimeout(() => {
     const el = document.querySelector(anchor);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -805,7 +830,7 @@ async function getNextNumber() {
 }
 
 function truncateDiscord(str, max = 1024) {
-  return str.length > max ? str.slice(0, max - 1) + "…" : str;
+  return str.length > max ? str.slice(0, max - 1) + "..." : str;
 }
 
 form.addEventListener("submit", async e => {
@@ -850,7 +875,7 @@ form.addEventListener("submit", async e => {
 
   if (!source) { showError("err-source", "Выберите вариант"); ok = false; }
 
-  if (!familiarity) { showError("err-familiarity", "Напишите, как давно знакомы с VanillaSquad"); ok = false; }
+  if (!familiarity) { showError("err-familiarity", "Напишите, как давно вы с нами"); ok = false; }
   else if (familiarity.length > 1000) { showError("err-familiarity", "Максимум 1000 символов"); ok = false; }
 
   if (!activity) { showError("err-activity", "Опишите, чем хотите заниматься"); ok = false; }
@@ -865,7 +890,7 @@ form.addEventListener("submit", async e => {
   submitBtn.disabled = true;
   submitBtn.textContent = "Отправляем...";
 
-  let number = "—";
+  let number = "-";
   try { number = await getNextNumber(); } catch (err) { console.error(err); }
 
   const payload = {
@@ -879,7 +904,7 @@ form.addEventListener("submit", async e => {
         { name: "🎂 Возраст", value: age.slice(0, 16), inline: true },
         { name: "📝 О себе", value: truncateDiscord(bio, 1024), inline: false },
         { name: "📢 От кого узнали", value: source.slice(0, 256), inline: false },
-        { name: "🕰️ Как давно знакомы с VanillaSquad", value: truncateDiscord(familiarity, 1024), inline: false },
+        { name: "🕰️ Как давно вы с нами", value: truncateDiscord(familiarity, 1024), inline: false },
         { name: "🏗️ Чем хочет заниматься", value: truncateDiscord(activity, 1024), inline: false },
         { name: "🎤 Микрофон", value: mic.slice(0, 64), inline: true },
         { name: "🔑 Кодовая фраза", value: rulesPhrase.slice(0, 256), inline: true }
@@ -916,7 +941,7 @@ againBtn.addEventListener("click", () => {
   submitBtn.disabled = false;
   submitBtn.textContent = "Отправить заявку";
   startedAt.value = String(Date.now());
-  applicationNumber.innerHTML = 'Заявка № <strong>—</strong>';
+  applicationNumber.innerHTML = 'Заявка № <strong>-</strong>';
   success.classList.add("hidden");
   formWrap.classList.remove("hidden");
 });
