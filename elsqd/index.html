@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="mystic">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,54 +10,7 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    /* ================= ТЕМЫ ================= */
-    :root, [data-theme="mystic"] {
-      --bg-1: #06040b;
-      --bg-2: #140b26;
-      --card-bg: linear-gradient(160deg, rgba(28, 19, 46, .94), rgba(14, 10, 24, .96));
-      --card-border: rgba(181, 140, 255, .28);
-      --text: #f7f3ff;
-      --muted: #a99bc4;
-      --accent: #b58cff;
-      --accent-2: #ffcf86;
-      --accent-solid: #9b6dff;
-      --accent-glow: rgba(181, 140, 255, .32);
-      --danger: #ff7b9d;
-      --input-bg: rgba(10, 7, 18, .78);
-      --input-border: #443263;
-      --input-focus: #261845;
-      --section-line: rgba(181, 140, 255, .16);
-      --orb-1: rgba(139, 80, 255, .42);
-      --orb-2: rgba(255, 150, 200, .20);
-      --orb-3: rgba(255, 200, 120, .14);
-      --chip-bg: rgba(181, 140, 255, .14);
-      --chip-text: #dfd0ff;
-    }
-
-    [data-theme="vanilla"] {
-      --bg-1: #050b0e;
-      --bg-2: #0b1d22;
-      --card-bg: linear-gradient(160deg, rgba(16, 32, 36, .95), rgba(9, 18, 22, .97));
-      --card-border: rgba(52, 211, 153, .26);
-      --text: #f0fdf9;
-      --muted: #92b8b0;
-      --accent: #34d399;
-      --accent-2: #38bdf8;
-      --accent-solid: #10b981;
-      --accent-glow: rgba(52, 211, 153, .28);
-      --danger: #fb7185;
-      --input-bg: rgba(6, 14, 17, .82);
-      --input-border: #224248;
-      --input-focus: #10292f;
-      --section-line: rgba(52, 211, 153, .16);
-      --orb-1: rgba(16, 185, 129, .34);
-      --orb-2: rgba(56, 189, 248, .24);
-      --orb-3: rgba(250, 204, 21, .10);
-      --chip-bg: rgba(52, 211, 153, .14);
-      --chip-text: #bbf7d0;
-    }
-
-    [data-theme="violet"] {
+    :root {
       --bg-1: #090512;
       --bg-2: #160b2b;
       --card-bg: linear-gradient(160deg, rgba(35, 23, 58, .98), rgba(22, 14, 38, .98));
@@ -80,29 +33,6 @@
       --chip-text: #d9c6ff;
     }
 
-    [data-theme="light"] {
-      --bg-1: #f4effb;
-      --bg-2: #fcf7f9;
-      --card-bg: linear-gradient(160deg, rgba(255, 255, 255, .96), rgba(249, 245, 255, .96));
-      --card-border: rgba(155, 109, 255, .22);
-      --text: #271b3b;
-      --muted: #786991;
-      --accent: #7c4dff;
-      --accent-2: #e08ec8;
-      --accent-solid: #6d3df0;
-      --accent-glow: rgba(124, 77, 255, .22);
-      --danger: #d9466f;
-      --input-bg: #faf7ff;
-      --input-border: #dfd2f2;
-      --input-focus: #ffffff;
-      --section-line: rgba(124, 77, 255, .14);
-      --orb-1: rgba(167, 139, 250, .38);
-      --orb-2: rgba(244, 164, 212, .34);
-      --orb-3: rgba(147, 197, 253, .26);
-      --chip-bg: rgba(124, 77, 255, .10);
-      --chip-text: #5b34c9;
-    }
-
     body {
       font-family: 'Inter', Roboto, sans-serif;
       background: linear-gradient(145deg, var(--bg-1) 0%, var(--bg-2) 100%);
@@ -113,10 +43,9 @@
       justify-content: center;
       padding: 28px 16px 40px;
       overflow-x: hidden;
-      transition: background .35s ease, color .35s ease;
     }
 
-    /* Размытые точки на фоне (как просил) */
+    /* Размытые точки на фоне */
     body::before {
       content: "";
       position: fixed;
@@ -129,7 +58,6 @@
       filter: blur(135px);
       pointer-events: none;
       z-index: 0;
-      transition: background .35s ease;
     }
     body::after {
       content: "";
@@ -143,7 +71,6 @@
       filter: blur(140px);
       pointer-events: none;
       z-index: 0;
-      transition: background .35s ease;
     }
 
     .bg-orb-3 {
@@ -158,37 +85,6 @@
       pointer-events: none;
       z-index: 0;
     }
-
-    /* Переключатель тем */
-    .theme-switcher {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: var(--input-bg);
-      border: 1px solid var(--card-border);
-      backdrop-filter: blur(12px);
-    }
-    .theme-dot {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: transform .15s, border-color .15s;
-    }
-    .theme-dot:hover { transform: scale(1.18); }
-    .theme-dot.active { border-color: #fff; box-shadow: 0 0 10px var(--accent); }
-    .dot-mystic  { background: linear-gradient(135deg, #b58cff, #ffcf86); }
-    .dot-vanilla { background: linear-gradient(135deg, #34d399, #38bdf8); }
-    .dot-violet  { background: linear-gradient(135deg, #a879ff, #7442d8); }
-    .dot-light   { background: linear-gradient(135deg, #f4effb, #7c4dff); }
-    .theme-switcher.hidden { display: none; }
 
     .card {
       position: relative;
@@ -205,7 +101,6 @@
         0 28px 70px rgba(0, 0, 0, .45),
         0 0 0 1px rgba(255,255,255,.03) inset;
       animation: rise .45s cubic-bezier(.2,.8,.2,1) both;
-      transition: background .35s ease, border-color .35s ease;
     }
     @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
@@ -330,21 +225,9 @@
       background: #151024;
       color: #f7f3ff;
     }
-    [data-theme="light"] select option {
-      background: #ffffff;
-      color: #271b3b;
-    }
 
     textarea { min-height: 92px; resize: vertical; line-height: 1.5; }
 
-    .field-hint {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 6px;
-    }
     .error { color: var(--danger); font-size: 12px; margin-top: 6px; display: none; font-weight: 500; }
     .error.show { display: block; }
 
@@ -369,9 +252,7 @@
       color: var(--text);
       transition: border-color .2s, background .2s, box-shadow .2s, transform .15s;
     }
-    .radio-option:hover {
-      border-color: var(--accent);
-    }
+    .radio-option:hover { border-color: var(--accent); }
     .radio-option input {
       position: absolute;
       opacity: 0;
@@ -416,7 +297,6 @@
       box-shadow: 0 12px 30px var(--accent-glow);
       margin-top: 10px;
     }
-    [data-theme="light"] .submit-btn { color: #fff; }
     .submit-btn:hover:not(:disabled) {
       transform: translateY(-1px);
       filter: brightness(1.06);
@@ -481,7 +361,6 @@
       .card { padding: 28px 20px 24px; border-radius: 22px; }
       h1 { font-size: 22px; }
       .radio-group { grid-template-columns: 1fr; }
-      .theme-switcher { top: 10px; right: 10px; }
     }
 
     /* Honeypot */
@@ -500,14 +379,6 @@
 <body>
   <div class="bg-orb-3"></div>
 
-  <!-- Переключатель тем (можно скрыть, задав LOCKED_THEME в скрипте) -->
-  <div class="theme-switcher" id="theme-switcher" title="Выберите тему">
-    <span class="theme-dot dot-mystic active" data-set-theme="mystic" title="Elysium Mystic"></span>
-    <span class="theme-dot dot-vanilla" data-set-theme="vanilla" title="Vanilla Modern"></span>
-    <span class="theme-dot dot-violet" data-set-theme="violet" title="Dark Glass Violet"></span>
-    <span class="theme-dot dot-light" data-set-theme="light" title="Light Minimal"></span>
-  </div>
-
   <main class="card">
     <div id="form-wrap">
       <div class="brand">
@@ -515,7 +386,7 @@
         <span class="brand-sub">Набор в город</span>
       </div>
       <h1>Расскажите о себе</h1>
-      <p class="sub">Заполните анкету, чтобы мы могли познакомиться поближе и пригласить вас в город.</p>
+      <p class="sub">Заполните анкету, чтобы мы могли познакомиться поближе и пригласить Вас в город.</p>
 
       <form id="form" novalidate autocomplete="off">
         <!-- Секция 01 -->
@@ -530,17 +401,28 @@
           <input
             id="name"
             type="text"
-            placeholder="Как к вам обращаться"
+            placeholder="Как к Вам обращаться"
             autocomplete="name"
             maxlength="20"
           />
-          <div class="field-hint"><span>Русские или английские буквы</span><span id="name-count">0 / 20</span></div>
           <div class="error" id="err-name"></div>
         </div>
 
-        <!-- 2. Возраст -->
+        <!-- 2. Никнейм -->
         <div class="field">
-          <label class="field-label" for="age">2. Сколько Вам лет? <span class="req">*</span></label>
+          <label class="field-label" for="nickname">2. Никнейм на сервере VanillaSquad <span class="req">*</span></label>
+          <input
+            id="nickname"
+            type="text"
+            placeholder="Ваш ник в игре"
+            maxlength="24"
+          />
+          <div class="error" id="err-nickname"></div>
+        </div>
+
+        <!-- 3. Возраст -->
+        <div class="field">
+          <label class="field-label" for="age">3. Сколько Вам лет? <span class="req">*</span></label>
           <input
             id="age"
             type="text"
@@ -551,15 +433,14 @@
           <div class="error" id="err-age"></div>
         </div>
 
-        <!-- 3. Опишите себя -->
+        <!-- 4. Опишите себя -->
         <div class="field">
-          <label class="field-label" for="bio">3. Опишите себя, как человека <span class="req">*</span></label>
+          <label class="field-label" for="bio">4. Опишите себя, как человека <span class="req">*</span></label>
           <textarea
             id="bio"
             placeholder="Расскажите немного о себе, характере и интересах"
             maxlength="1000"
           ></textarea>
-          <div class="field-hint"><span>До 1000 символов</span><span id="bio-count">0 / 1000</span></div>
           <div class="error" id="err-bio"></div>
         </div>
 
@@ -569,9 +450,9 @@
           <span class="section-title">О городе и планах</span>
         </div>
 
-        <!-- 4. От кого узнали -->
+        <!-- 5. От кого узнали -->
         <div class="field">
-          <label class="field-label" for="source">4. От кого узнали о городе? <span class="req">*</span></label>
+          <label class="field-label" for="source">5. От кого узнали о городе? <span class="req">*</span></label>
           <select id="source">
             <option value="">Выберите вариант</option>
             <option>От рекламы в игре/Дискорде</option>
@@ -581,21 +462,20 @@
           <div class="error" id="err-source"></div>
         </div>
 
-        <!-- 5. Как давно знакомы с VanillaSquad -->
+        <!-- 6. Как давно знакомы с VanillaSquad -->
         <div class="field">
-          <label class="field-label" for="familiarity">5. Как давно знакомы с VanillaSquad? <span class="req">*</span></label>
+          <label class="field-label" for="familiarity">6. Как давно знакомы с VanillaSquad? <span class="req">*</span></label>
           <textarea
             id="familiarity"
-            placeholder="Напишите, как давно вы знаете о VanillaSquad"
+            placeholder="Напишите, как давно Вы знаете о VanillaSquad"
             maxlength="1000"
           ></textarea>
-          <div class="field-hint"><span>До 1000 символов</span><span id="familiarity-count">0 / 1000</span></div>
           <div class="error" id="err-familiarity"></div>
         </div>
 
-        <!-- 6. Чем хотите заниматься -->
+        <!-- 7. Чем хотите заниматься -->
         <div class="field">
-          <label class="field-label" for="activity">6. Чем хотите заниматься в городе? <span class="req">*</span></label>
+          <label class="field-label" for="activity">7. Чем хотите заниматься в городе? <span class="req">*</span></label>
           <textarea
             id="activity"
             placeholder="Постройки, Фермы, Добыча ресурсов, Помощь и т.д."
@@ -609,9 +489,9 @@
           <span class="section-title">Связь и правила</span>
         </div>
 
-        <!-- 7. Микрофон -->
+        <!-- 8. Микрофон -->
         <div class="field">
-          <label class="field-label">7. Наличие микрофона <span class="req">*</span></label>
+          <label class="field-label">8. Наличие микрофона <span class="req">*</span></label>
           <div class="radio-group">
             <label class="radio-option">
               <input type="radio" name="mic" value="Есть микрофон" />
@@ -644,16 +524,15 @@
           <div class="error" id="err-mic"></div>
         </div>
 
-        <!-- 8. Кодовая фраза из правил -->
+        <!-- 9. Кодовая фраза из правил -->
         <div class="field">
-          <label class="field-label" for="rulesPhrase">8. Ознакомлены ли Вы с правилами нашего Города и Дискорда? <span class="req">*</span></label>
+          <label class="field-label" for="rulesPhrase">9. Ознакомлены ли Вы с правилами нашего Города и Дискорда? <span class="req">*</span></label>
           <input
             id="rulesPhrase"
             type="text"
             placeholder="Укажите кодовую фразу, спрятанную в правилах"
             maxlength="50"
           />
-          <div class="field-hint"><span>Кодовая фраза из правил</span><span id="rules-count">0 / 50</span></div>
           <div class="error" id="err-rules"></div>
         </div>
 
@@ -680,16 +559,12 @@
       </div>
       <h2>Спасибо! Заявка отправлена</h2>
       <div class="application-number" id="application-number">Заявка № <strong>—</strong></div>
-      <p>Мы получили ваши данные и скоро свяжемся с вами.</p>
+      <p>Мы получили Ваши данные и скоро свяжемся с Вами.</p>
       <button type="button" class="ghost" id="again-btn">Заполнить ещё раз</button>
     </div>
   </main>
 
   <script>
-    // Если хочешь зафиксировать одну тему и убрать переключатель — напиши здесь её название:
-    // "mystic" | "vanilla" | "violet" | "light"
-    const LOCKED_THEME = null;
-
     // Защищённый прокси-эндпоинт Vercel (URL вебхука хранится в Environment Variables)
     const API_URL = "/api/send";
 
@@ -697,31 +572,6 @@
     const COUNTER_KEY       = "zayavki_v1"; // Поменяй на v2, если нужно сбросить нумерацию на 1
     const MIN_FILL_MS = 5000;
 
-    // ---- ТЕМЫ ----
-    const themeSwitcher = document.getElementById("theme-switcher");
-    const savedTheme = localStorage.getItem("anketa_theme");
-
-    if (LOCKED_THEME) {
-      document.documentElement.setAttribute("data-theme", LOCKED_THEME);
-      themeSwitcher.classList.add("hidden");
-    } else if (savedTheme) {
-      document.documentElement.setAttribute("data-theme", savedTheme);
-      document.querySelectorAll(".theme-dot").forEach(dot => {
-        dot.classList.toggle("active", dot.dataset.setTheme === savedTheme);
-      });
-    }
-
-    document.querySelectorAll(".theme-dot").forEach(dot => {
-      dot.addEventListener("click", () => {
-        const theme = dot.dataset.setTheme;
-        document.documentElement.setAttribute("data-theme", theme);
-        localStorage.setItem("anketa_theme", theme);
-        document.querySelectorAll(".theme-dot").forEach(d => d.classList.remove("active"));
-        dot.classList.add("active");
-      });
-    });
-
-    // ---- ЭЛЕМЕНТЫ ----
     const form       = document.getElementById("form");
     const formWrap   = document.getElementById("form-wrap");
     const success    = document.getElementById("success");
@@ -732,6 +582,7 @@
     const applicationNumber = document.getElementById("application-number");
 
     const nameInput        = document.getElementById("name");
+    const nicknameInput    = document.getElementById("nickname");
     const ageInput         = document.getElementById("age");
     const bioInput         = document.getElementById("bio");
     const sourceSelect     = document.getElementById("source");
@@ -739,26 +590,7 @@
     const activityInput    = document.getElementById("activity");
     const rulesInput       = document.getElementById("rulesPhrase");
 
-    const nameCount        = document.getElementById("name-count");
-    const bioCount         = document.getElementById("bio-count");
-    const familiarityCount = document.getElementById("familiarity-count");
-    const rulesCount       = document.getElementById("rules-count");
-
     startedAt.value = String(Date.now());
-
-    // Живые счётчики символов
-    nameInput.addEventListener("input", () => {
-      nameCount.textContent = `${nameInput.value.length} / 20`;
-    });
-    bioInput.addEventListener("input", () => {
-      bioCount.textContent = `${bioInput.value.length} / 1000`;
-    });
-    familiarityInput.addEventListener("input", () => {
-      familiarityCount.textContent = `${familiarityInput.value.length} / 1000`;
-    });
-    rulesInput.addEventListener("input", () => {
-      rulesCount.textContent = `${rulesInput.value.length} / 50`;
-    });
 
     // Возраст: только цифры и не более 2 символов
     ageInput.addEventListener("input", () => {
@@ -855,7 +687,6 @@
       throw new Error("Все счётчики недоступны");
     }
 
-    // Discord embed field max 1024 chars
     function truncateDiscord(str, max = 1024) {
       return str.length > max ? str.slice(0, max - 1) + "…" : str;
     }
@@ -870,6 +701,7 @@
       }
 
       const name        = nameInput.value.trim();
+      const nickname    = nicknameInput.value.trim();
       const age         = ageInput.value.trim();
       const bio         = bioInput.value.trim();
       const source      = sourceSelect.value;
@@ -894,7 +726,17 @@
         ok = false;
       }
 
-      // 2. Возраст
+      // 2. Никнейм
+      const nickRegex = /^[A-Za-zА-Яа-яЁё0-9_-]{2,24}$/;
+      if (!nickname) {
+        showError("err-nickname", "Укажите никнейм на сервере");
+        ok = false;
+      } else if (!nickRegex.test(nickname)) {
+        showError("err-nickname", "От 2 до 24 символов: буквы, цифры, _ или -");
+        ok = false;
+      }
+
+      // 3. Возраст
       if (!age) {
         showError("err-age", "Укажите возраст");
         ok = false;
@@ -909,7 +751,7 @@
         }
       }
 
-      // 3. О себе
+      // 4. О себе
       if (!bio) {
         showError("err-bio", "Опишите себя");
         ok = false;
@@ -918,13 +760,13 @@
         ok = false;
       }
 
-      // 4. От кого узнали
+      // 5. От кого узнали
       if (!source) {
         showError("err-source", "Выберите вариант из списка");
         ok = false;
       }
 
-      // 5. Знакомство с VanillaSquad
+      // 6. Знакомство с VanillaSquad
       if (!familiarity) {
         showError("err-familiarity", "Напишите, как давно знакомы с VanillaSquad");
         ok = false;
@@ -933,19 +775,19 @@
         ok = false;
       }
 
-      // 6. Чем хотите заниматься
+      // 7. Чем хотите заниматься
       if (!activity) {
         showError("err-activity", "Опишите, чем хотите заниматься");
         ok = false;
       }
 
-      // 7. Микрофон
+      // 8. Микрофон
       if (!mic) {
         showError("err-mic", "Выберите вариант");
         ok = false;
       }
 
-      // 8. Кодовая фраза
+      // 9. Кодовая фраза
       if (!rulesPhrase) {
         showError("err-rules", "Укажите кодовую фразу из правил");
         ok = false;
@@ -974,6 +816,7 @@
             color: 0xA879FF,
             fields: [
               { name: "👤 Имя", value: name.slice(0, 256), inline: true },
+              { name: "🏷️ Никнейм", value: nickname.slice(0, 256), inline: true },
               { name: "🎂 Возраст", value: age.slice(0, 16), inline: true },
               { name: "📝 О себе", value: truncateDiscord(bio, 1024), inline: false },
               { name: "📢 От кого узнали о городе", value: source.slice(0, 256), inline: false },
@@ -1018,10 +861,6 @@
       submitBtn.textContent = "Отправить заявку";
       startedAt.value = String(Date.now());
       applicationNumber.innerHTML = 'Заявка № <strong>—</strong>';
-      nameCount.textContent = "0 / 20";
-      bioCount.textContent = "0 / 1000";
-      familiarityCount.textContent = "0 / 1000";
-      rulesCount.textContent = "0 / 50";
       success.classList.add("hidden");
       formWrap.classList.remove("hidden");
     });
