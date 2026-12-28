@@ -6,7 +6,23 @@
   <meta name="theme-color" content="#07060f">
   <meta name="description" content="Elysium Squad: команда, наш город, состав, правила, анкета и сборка модов.">
   <title>Elysium Squad</title>
+
+  <!-- ===== OG / TWITTER ===== -->
+  <meta property="og:title" content="Elysium Squad — команда, город, моды">
+  <meta property="og:description" content="Elysium Squad: команда, наш город, состав, правила, анкета и сборка модов.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://elysium-squad.example/">
+  <meta property="og:image" content="https://elysium-squad.example/elysium-og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Elysium Squad">
+  <meta name="twitter:description" content="Elysium Squad: команда, наш город, состав, правила, анкета и сборка модов.">
+  <meta name="twitter:image" content="https://elysium-squad.example/elysium-og.png">
+
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23e9d5ff'/%3E%3Cstop offset='50%25' stop-color='%23a855f7'/%3E%3Cstop offset='100%25' stop-color='%2334d399'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230c0a18'/%3E%3Cpath d='M32 7 54 19v26L32 57 10 45V19L32 7Z' fill='url(%23g)'/%3E%3Cpath d='M32 7v50M10 19l44 26M54 19 10 45' stroke='%230c0a18' stroke-opacity='.4' stroke-width='2'/%3E%3C/svg%3E" />
+
+  <!-- ===== PRELOAD SCENE ===== -->
+  <link rel="preload" as="image" href="elysium-scene.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -49,137 +65,101 @@
     main{flex:1;display:flex;flex-direction:column;position:relative;z-index:2;padding-right:136px}
     .wrap{width:min(1080px,calc(100% - 40px));margin-left:max(20px,5vw);margin-right:auto;transition:width .3s}
 
+    /* ===== SCROLL PROGRESS ===== */
+    .scroll-progress{
+      position:fixed; top:0; left:0;
+      height:3px; width:0;
+      background:linear-gradient(90deg, #a855f7, #34d399);
+      z-index:100;
+      transition:width .08s linear;
+      box-shadow:0 0 12px rgba(168,85,247,.6);
+      pointer-events:none;
+    }
+
     /* ===== ФОНОВАЯ СЦЕНА ELYSIUM ===== */
     #scene-wrap{
-      position:fixed;
-      inset:0;
-      width:100vw;
-      height:100vh;
-      z-index:1;
-      pointer-events:none;
-      overflow:hidden;
-      background:#080617;
-      opacity:1;
+      position:fixed; inset:0; width:100vw; height:100vh;
+      z-index:1; pointer-events:none; overflow:hidden;
+      background:#080617; opacity:1;
       transition:opacity .45s ease, filter .45s ease;
     }
     #scene-wrap img{
-      display:block;
-      width:100%;
-      height:100%;
-      object-fit:cover;
-      object-position:center center;
+      display:block; width:100%; height:100%;
+      object-fit:cover; object-position:center center;
       filter:saturate(1.08) contrast(1.04);
+      transform:scale(1.06);
+      opacity:0;
+      transition:opacity .8s ease;
+      will-change:transform, opacity;
+    }
+    #scene-wrap img.loaded{ opacity:1; }
+    #scene-particles{
+      position:absolute; inset:0; width:100%; height:100%;
+      pointer-events:none; z-index:1;
     }
     #scene-wrap::after{
-      content:"";
-      position:absolute;
-      inset:0;
+      content:""; position:absolute; inset:0;
       background:
         linear-gradient(90deg, rgba(7,6,15,.30) 0%, rgba(7,6,15,.10) 42%, transparent 72%),
         linear-gradient(180deg, rgba(7,6,15,.24) 0%, transparent 24%, transparent 76%, rgba(7,6,15,.20) 100%);
       pointer-events:none;
+      z-index:2;
     }
     body.subpage #scene-wrap{opacity:.20; filter:blur(1px)}
+    @media (prefers-reduced-motion: reduce){
+      #scene-wrap img{transition:opacity .3s ease; transform:none !important}
+      .scroll-progress{transition:none}
+      .back-to-top{transition:opacity .1s}
+    }
 
-    /* ===== ПРАВАЯ ИКОНОЧНАЯ РЕЙКА (УВЕЛИЧЕНА) ===== */
+    /* ===== ПРАВАЯ ИКОНОЧНАЯ РЕЙКА ===== */
     .side-rail{
-      position:fixed;
-      right:22px;
-      top:50%;
-      transform:translateY(-50%);
-      z-index:40;
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      gap:10px;
-      padding:14px 11px;
-      border:1px solid rgba(220,205,255,.16);
-      border-radius:24px;
-      background:rgba(15,12,22,.78);
-      backdrop-filter:blur(18px);
+      position:fixed; right:22px; top:50%; transform:translateY(-50%);
+      z-index:40; display:flex; flex-direction:column; align-items:center;
+      gap:10px; padding:14px 11px;
+      border:1px solid rgba(220,205,255,.16); border-radius:24px;
+      background:rgba(15,12,22,.78); backdrop-filter:blur(18px);
       box-shadow:0 18px 55px rgba(0,0,0,.32);
     }
     .rail-link{
-      width:60px;
-      height:60px;
-      display:grid;
-      place-items:center;
-      border-radius:17px;
-      color:#aaa2b7;
-      position:relative;
-      transition:background .22s,color .22s,transform .22s;
-      cursor:pointer;
+      width:60px; height:60px; display:grid; place-items:center;
+      border-radius:17px; color:#aaa2b7; position:relative;
+      transition:background .22s,color .22s,transform .22s; cursor:pointer;
     }
     .rail-link svg{
-      width:28px;
-      height:28px;
-      fill:none;
-      stroke:currentColor;
-      stroke-width:1.65;
-      stroke-linecap:round;
-      stroke-linejoin:round;
+      width:28px; height:28px; fill:none; stroke:currentColor;
+      stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round;
     }
-    .rail-link:hover{
-      color:#f3eaff;
-      background:rgba(169,134,220,.16);
-      transform:scale(1.06);
-    }
+    .rail-link:hover{ color:#f3eaff; background:rgba(169,134,220,.16); transform:scale(1.06); }
     .rail-link.active{
       color:#d8c1f6;
       background:linear-gradient(145deg,rgba(169,134,220,.24),rgba(165,233,180,.10));
       box-shadow:inset 0 0 0 1px rgba(202,176,238,.16);
     }
     .rail-link:after{
-      content:attr(data-tip);
-      position:absolute;
-      right:71px;
-      white-space:nowrap;
-      padding:7px 11px;
-      border-radius:8px;
-      background:#211b2b;
-      border:1px solid var(--line);
-      font-size:11px;
-      font-weight:700;
-      color:#f2eafc;
-      opacity:0;
-      transform:translateX(5px);
-      pointer-events:none;
-      transition:.18s;
+      content:attr(data-tip); position:absolute; right:71px; white-space:nowrap;
+      padding:7px 11px; border-radius:8px; background:#211b2b;
+      border:1px solid var(--line); font-size:11px; font-weight:700;
+      color:#f2eafc; opacity:0; transform:translateX(5px);
+      pointer-events:none; transition:.18s;
     }
-    .rail-link:hover:after,.rail-link:focus-visible:after{
-      opacity:1;
-      transform:translateX(0);
-    }
-    .rail-divider{
-      width:30px;
-      height:1px;
-      background:var(--line);
-      margin:4px 0;
-    }
+    .rail-link:hover:after,.rail-link:focus-visible:after{ opacity:1; transform:translateX(0); }
+    .rail-divider{ width:30px; height:1px; background:var(--line); margin:4px 0; }
     .rail-discord{color:#9ca5ff}
     .rail-discord:hover{background:rgba(88,101,242,.2);color:#fff}
     .rail-discord svg,
     .rail-discord:hover svg,
     .rail-discord.is-clicked svg{
-      fill:currentColor !important;
-      stroke:none !important;
-      width:30px;
-      height:30px;
-      transform-origin:50% 50%;
+      fill:currentColor !important; stroke:none !important;
+      width:30px; height:30px; transform-origin:50% 50%;
     }
     .rail-discord:hover svg{animation:discord-bounce .7s ease-in-out}
     .rail-discord.is-clicked svg{animation:discord-spin .55s ease}
 
-    /* ===== АНИМИРОВАННАЯ DISCORD КНОПКА ===== */
+    /* ===== DISCORD КНОПКА ===== */
     .discord-animated{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      gap:9px;
-      padding:14px 22px;
-      border-radius:13px;
-      font-weight:800;
-      font-size:15px;
+      display:inline-flex; align-items:center; justify-content:center; gap:9px;
+      padding:14px 22px; border-radius:13px; font-weight:800; font-size:15px;
       color:#fff !important;
       background:linear-gradient(110deg,#5865F2,#8b5cf6,#5865F2);
       background-size:200% 200%;
@@ -189,18 +169,10 @@
       transition:transform .2s, filter .2s;
       white-space:nowrap;
     }
-    .discord-animated:hover{
-      transform:translateY(-3px) scale(1.02);
-      filter:brightness(1.12);
-    }
+    .discord-animated:hover{ transform:translateY(-3px) scale(1.02); filter:brightness(1.12); }
     .discord-animated svg{
-      width:19px;
-      height:19px;
-      display:block;
-      flex-shrink:0;
-      transform-origin:50% 50%;
-      fill:currentColor !important;
-      stroke:none !important;
+      width:19px; height:19px; display:block; flex-shrink:0;
+      transform-origin:50% 50%; fill:currentColor !important; stroke:none !important;
     }
     .discord-animated:hover svg{animation:discord-bounce .7s ease-in-out}
     .discord-animated.is-clicked svg{animation:discord-spin .55s ease}
@@ -231,14 +203,37 @@
     /* ===== HERO ===== */
     .hero{padding:74px 0 64px; max-width:620px}
     h1{font-family:Sora,sans-serif; font-size:clamp(42px,6vw,78px); line-height:1.04; letter-spacing:-.055em; margin:8px 0 18px; font-weight:800}
-    .gradient{background:linear-gradient(105deg,#ffffff 8%,#d8b4fe 48%,#6ee7b7 100%); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .gradient{
+      background:linear-gradient(105deg,#ffffff 8%,#d8b4fe 48%,#6ee7b7 100%);
+      background-size:200% 200%;
+      -webkit-background-clip:text; background-clip:text;
+      color:transparent;
+      animation:gradShift 9s ease-in-out infinite;
+    }
+    @keyframes gradShift{
+      0%, 100%{ background-position:0% 50% }
+      50%{ background-position:100% 50% }
+    }
+    @media (prefers-reduced-motion: reduce){ .gradient{ animation:none } }
     .lead{max-width:540px; color:#c5bede; font-size:clamp(15px,1.7vw,19px); margin:0}
     .actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; align-items:center}
-    .btn{display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:13px 20px; border-radius:13px; font-weight:800; font-size:14px; font-family:inherit; border:1px solid var(--line-strong); background:rgba(255,255,255,.04); color:var(--text); cursor:pointer; transition:.2s; backdrop-filter:blur(10px)}
-    .btn:hover{transform:translateY(-2px); border-color:var(--violet-2); background:rgba(168,85,247,.14)}
-    .btn.primary{background:linear-gradient(115deg,#7c3aed,#a855f7); border:0; color:#fff; box-shadow:0 12px 30px rgba(124,58,237,.35)}
-    .btn.primary:hover{filter:brightness(1.08)}
-    .btn.mint{background:linear-gradient(115deg,#059669,#34d399); border:0; color:#04120c; box-shadow:0 12px 30px rgba(52,211,153,.28)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:9px;
+      padding:13px 20px; border-radius:13px; font-weight:800; font-size:14px;
+      font-family:inherit; border:1px solid var(--line-strong);
+      background:rgba(255,255,255,.04); color:var(--text); cursor:pointer;
+      transition:.2s; backdrop-filter:blur(10px);
+    }
+    .btn:hover{ transform:translateY(-2px); border-color:var(--violet-2); background:rgba(168,85,247,.14); }
+    .btn.primary{
+      background:linear-gradient(115deg,#7c3aed,#a855f7);
+      border:0; color:#fff; box-shadow:0 12px 30px rgba(124,58,237,.35);
+    }
+    .btn.primary:hover{ filter:brightness(1.08); }
+    .btn.mint{
+      background:linear-gradient(115deg,#059669,#34d399);
+      border:0; color:#04120c; box-shadow:0 12px 30px rgba(52,211,153,.28);
+    }
 
     /* ===== СЕКЦИИ ===== */
     section{padding:58px 0; scroll-margin-top:40px}
@@ -252,11 +247,20 @@
       background:linear-gradient(155deg,rgba(255,255,255,.055),rgba(255,255,255,0) 42%), var(--surface);
       border:1px solid var(--line); border-radius:20px; padding:24px;
       backdrop-filter:blur(16px); box-shadow:0 18px 48px rgba(0,0,0,.32);
-      transition:transform .25s,border-color .25s,box-shadow .25s; position:relative; overflow:hidden;
+      transition:transform .25s,border-color .25s,box-shadow .25s;
+      position:relative; overflow:hidden;
     }
-    .glass-card::before{content:""; position:absolute; inset:0; background:radial-gradient(380px 160px at 100% 0, rgba(168,85,247,.15), transparent 60%); pointer-events:none}
-    .glass-card:hover{transform:translateY(-4px); border-color:var(--line-strong); box-shadow:0 24px 56px rgba(0,0,0,.42)}
-    .card-icon{width:46px; height:46px; border-radius:14px; display:grid; place-items:center; background:linear-gradient(145deg,rgba(168,85,247,.2),rgba(52,211,153,.16)); border:1px solid var(--line-strong); color:var(--violet-2); margin-bottom:18px}
+    .glass-card::before{
+      content:""; position:absolute; inset:0;
+      background:radial-gradient(380px 160px at 100% 0, rgba(168,85,247,.15), transparent 60%);
+      pointer-events:none;
+    }
+    .glass-card:hover{ transform:translateY(-4px); border-color:var(--line-strong); box-shadow:0 24px 56px rgba(0,0,0,.42); }
+    .card-icon{
+      width:46px; height:46px; border-radius:14px; display:grid; place-items:center;
+      background:linear-gradient(145deg,rgba(168,85,247,.2),rgba(52,211,153,.16));
+      border:1px solid var(--line-strong); color:var(--violet-2); margin-bottom:18px;
+    }
     .card h3{margin:0 0 7px; font-family:Sora,sans-serif; font-size:18px; color:#fff}
     .card p{margin:0; color:var(--muted); font-size:14px}
 
@@ -265,31 +269,63 @@
     .stat b{display:block; font-family:Sora,sans-serif; font-size:20px; color:var(--mint); margin-bottom:4px}
     .stat span{color:var(--muted); font-size:12px}
 
-    /* ===== КОМАНДА (БЕЗ АВАТАРОК И ОНЛАЙНА) ===== */
+    /* ===== КОМАНДА ===== */
     .members{display:grid; grid-template-columns:repeat(2,1fr); gap:18px}
     .member-card{display:flex; align-items:center; gap:18px; padding:24px}
-    .role{display:inline-flex; align-items:center; gap:7px; color:#fbbf24; font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; margin-bottom:4px}
+    .role{
+      display:inline-flex; align-items:center; gap:7px; color:#fbbf24;
+      font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
+      margin-bottom:4px;
+    }
     .role .dot{width:6px; height:6px; background:var(--gold); box-shadow:0 0 10px var(--gold)}
     .member-info h3{margin:0; font-family:Sora,sans-serif; font-size:20px; color:#fff}
     .member-info small{color:var(--muted)}
     .member-links{display:flex; gap:8px; margin-top:14px; flex-wrap:wrap}
-    .member-links a{font-size:12px; font-weight:700; color:var(--muted); background:rgba(255,255,255,.035); border:1px solid var(--line); padding:6px 11px; border-radius:9px; transition:.2s}
-    .member-links a:hover{color:var(--lilac); border-color:var(--violet-2); background:rgba(168,85,247,.12)}
+    .member-links a{
+      font-size:12px; font-weight:700; color:var(--muted);
+      background:rgba(255,255,255,.035); border:1px solid var(--line);
+      padding:6px 11px; border-radius:9px; transition:.2s;
+    }
+    .member-links a:hover{ color:var(--lilac); border-color:var(--violet-2); background:rgba(168,85,247,.12); }
 
-    /* ===== ПРАВИЛА ===== */
-    .rules-intro{padding:20px 24px; border-left:3px solid var(--emerald); background:rgba(52,211,153,.07); border-radius:0 14px 14px 0; color:#c9d8d0; margin-bottom:20px}
-    .rule-group{margin:14px 0; border:1px solid var(--line); border-radius:16px; background:var(--surface-2); overflow:hidden}
-    .rule-group summary{list-style:none; cursor:pointer; padding:19px 22px; font-family:Sora,sans-serif; font-weight:700; font-size:16px; display:flex; align-items:center; justify-content:space-between; color:#fff}
+    /* ===== ПРАВИЛА / FAQ ===== */
+    .rules-intro{
+      padding:20px 24px; border-left:3px solid var(--emerald);
+      background:rgba(52,211,153,.07); border-radius:0 14px 14px 0;
+      color:#c9d8d0; margin-bottom:20px;
+    }
+    .rule-group{
+      margin:14px 0; border:1px solid var(--line);
+      border-radius:16px; background:var(--surface-2); overflow:hidden;
+    }
+    .rule-group summary{
+      list-style:none; cursor:pointer; padding:19px 22px;
+      font-family:Sora,sans-serif; font-weight:700; font-size:16px;
+      display:flex; align-items:center; justify-content:space-between; color:#fff;
+    }
     .rule-group summary::-webkit-details-marker{display:none}
     .rule-group summary:after{content:"+"; color:var(--mint); font-size:22px; font-family:Sora,sans-serif}
     .rule-group[open] summary:after{content:"-"}
-    .rule-content{padding:0 22px 20px; color:#c2bad8; font-size:14px}
+    .rule-content{
+      padding:0 22px 20px; color:#c2bad8; font-size:14px;
+      content-visibility:auto; contain-intrinsic-size:auto 400px;
+    }
+    .rule-content p{margin:0; line-height:1.65}
     .rule-content ol{padding-left:22px; margin:0}
     .rule-content li{padding:5px 0}
     .rule-content li::marker{color:var(--violet-2); font-weight:800}
 
     /* ===== CTA ===== */
-    .join{border:1px solid var(--line-strong); background:radial-gradient(440px 220px at 100% 0, rgba(168,85,247,.24), transparent 60%), radial-gradient(440px 220px at 0 100%, rgba(52,211,153,.16), transparent 60%), var(--surface); border-radius:24px; padding:34px; display:flex; align-items:center; justify-content:space-between; gap:24px; backdrop-filter:blur(16px)}
+    .join{
+      border:1px solid var(--line-strong);
+      background:
+        radial-gradient(440px 220px at 100% 0, rgba(168,85,247,.24), transparent 60%),
+        radial-gradient(440px 220px at 0 100%, rgba(52,211,153,.16), transparent 60%),
+        var(--surface);
+      border-radius:24px; padding:34px;
+      display:flex; align-items:center; justify-content:space-between; gap:24px;
+      backdrop-filter:blur(16px);
+    }
     .join h2{font-family:Sora,sans-serif; font-size:clamp(24px,3.6vw,34px); margin:8px 0; letter-spacing:-.04em; color:#fff}
     .join p{margin:0; color:var(--muted); max-width:580px}
 
@@ -299,38 +335,113 @@
     .form-head{margin-bottom:26px; padding-bottom:20px; border-bottom:1px solid var(--line)}
     .form-head h2{margin:14px 0 8px; font-family:Sora,sans-serif; font-size:clamp(24px,3.4vw,34px); line-height:1.15; letter-spacing:-.04em; color:#fff}
     .form-head p{margin:0; color:var(--muted); font-size:14px}
+
+    /* === FORM PROGRESS === */
+    .form-progress-wrap{margin-top:18px}
+    .form-progress{
+      height:6px; background:rgba(255,255,255,.06);
+      border-radius:999px; overflow:hidden; border:1px solid var(--line);
+    }
+    .form-progress-bar{
+      height:100%; width:0;
+      background:linear-gradient(90deg, #7c3aed, #34d399);
+      border-radius:999px;
+      transition:width .35s ease;
+      box-shadow:0 0 12px rgba(124,58,237,.4);
+    }
+    .form-progress-text{
+      font-size:11px; font-weight:700; color:var(--muted);
+      margin-top:8px; letter-spacing:.04em;
+    }
+
     .field{margin-bottom:18px}
     .field-label{display:block; font-size:13px; font-weight:700; color:#ddd3f5; margin-bottom:8px}
     .field-label .req{color:var(--mint); margin-left:3px}
-    input,select,textarea{width:100%; background:rgba(8,6,16,.82); border:1px solid var(--line-strong); border-radius:12px; padding:13px 15px; color:var(--text); font-size:15px; font-family:inherit; outline:none; transition:border-color .2s,box-shadow .2s,background .2s}
+    input,select,textarea{
+      width:100%; background:rgba(8,6,16,.82);
+      border:1px solid var(--line-strong); border-radius:12px;
+      padding:13px 15px; color:var(--text); font-size:15px;
+      font-family:inherit; outline:none;
+      transition:border-color .2s,box-shadow .2s,background .2s;
+    }
     input::placeholder,textarea::placeholder{color:#6f668d}
-    input:focus,select:focus,textarea:focus{border-color:var(--violet-2); box-shadow:0 0 0 3px rgba(168,85,247,.2); background:rgba(17,12,34,.95)}
-    select{appearance:none; -webkit-appearance:none; padding-right:40px; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%239b92b8' d='M6 8 0 0h12z'/></svg>"); background-repeat:no-repeat; background-position:right 15px center; cursor:pointer}
+    input:focus,select:focus,textarea:focus{
+      border-color:var(--violet-2);
+      box-shadow:0 0 0 3px rgba(168,85,247,.2);
+      background:rgba(17,12,34,.95);
+    }
+    select{
+      appearance:none; -webkit-appearance:none; padding-right:40px;
+      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%239b92b8' d='M6 8 0 0h12z'/></svg>");
+      background-repeat:no-repeat; background-position:right 15px center; cursor:pointer;
+    }
     select option{background:#120e24; color:var(--text)}
     textarea{min-height:96px; resize:vertical; line-height:1.55}
     .error{color:var(--danger); font-size:12px; font-weight:600; margin-top:6px; display:none}
     .error.show{display:block}
     .radio-group{display:grid; grid-template-columns:1fr 1fr; gap:12px}
-    .radio-option{position:relative; display:flex; align-items:center; gap:12px; padding:13px 15px; border-radius:14px; border:1px solid var(--line-strong); background:rgba(8,6,16,.6); cursor:pointer; font-size:14px; font-weight:700; color:var(--text); transition:.2s}
+    .radio-option{
+      position:relative; display:flex; align-items:center; gap:12px;
+      padding:13px 15px; border-radius:14px;
+      border:1px solid var(--line-strong);
+      background:rgba(8,6,16,.6); cursor:pointer;
+      font-size:14px; font-weight:700; color:var(--text); transition:.2s;
+    }
     .radio-option:hover{border-color:var(--violet-2)}
     .radio-option input{position:absolute; opacity:0; pointer-events:none}
-    .radio-icon{width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:rgba(168,85,247,.14); color:var(--lilac); flex-shrink:0; transition:.2s}
-    .radio-option:has(input:checked){border-color:var(--mint); background:rgba(52,211,153,.08); box-shadow:0 0 0 2px rgba(52,211,153,.14)}
-    .radio-option:has(input:checked) .radio-icon{background:linear-gradient(135deg,#7c3aed,#34d399); color:#fff}
-    .submit-btn{width:100%; border:0; border-radius:13px; padding:15px; font-size:15px; font-weight:800; font-family:inherit; color:#fff; background:linear-gradient(110deg,#7c3aed,#a855f7); cursor:pointer; box-shadow:0 12px 30px rgba(124,58,237,.35); transition:.2s; margin-top:8px}
-    .submit-btn:hover:not(:disabled){transform:translateY(-2px); filter:brightness(1.08)}
+    .radio-icon{
+      width:36px; height:36px; border-radius:10px;
+      display:flex; align-items:center; justify-content:center;
+      background:rgba(168,85,247,.14); color:var(--lilac); flex-shrink:0; transition:.2s;
+    }
+    .radio-option:has(input:checked){
+      border-color:var(--mint); background:rgba(52,211,153,.08);
+      box-shadow:0 0 0 2px rgba(52,211,153,.14);
+    }
+    .radio-option:has(input:checked) .radio-icon{
+      background:linear-gradient(135deg,#7c3aed,#34d399); color:#fff;
+    }
+    .submit-btn{
+      width:100%; border:0; border-radius:13px; padding:15px;
+      font-size:15px; font-weight:800; font-family:inherit; color:#fff;
+      background:linear-gradient(110deg,#7c3aed,#a855f7); cursor:pointer;
+      box-shadow:0 12px 30px rgba(124,58,237,.35); transition:.2s; margin-top:8px;
+    }
+    .submit-btn:hover:not(:disabled){ transform:translateY(-2px); filter:brightness(1.08); }
     .submit-btn:disabled{opacity:.65; cursor:not-allowed}
-    .ghost-btn{width:100%; background:rgba(255,255,255,.04); border:1px solid var(--line-strong); color:var(--text); border-radius:13px; padding:13px; font-size:14px; font-weight:700; font-family:inherit; cursor:pointer; transition:.2s; margin-top:10px}
+    .ghost-btn{
+      width:100%; background:rgba(255,255,255,.04);
+      border:1px solid var(--line-strong); color:var(--text);
+      border-radius:13px; padding:13px; font-size:14px;
+      font-weight:700; font-family:inherit; cursor:pointer; transition:.2s; margin-top:10px;
+    }
     .ghost-btn:hover{background:rgba(168,85,247,.14); border-color:var(--violet-2)}
     .success{text-align:center; padding:18px 0 8px}
-    .check{width:68px; height:68px; border-radius:20px; background:linear-gradient(135deg,#7c3aed,#34d399); display:flex; align-items:center; justify-content:center; margin:0 auto 18px; box-shadow:0 12px 30px rgba(124,58,237,.35); animation:pop .4s cubic-bezier(.2,1.4,.4,1) both}
+    .check{
+      width:68px; height:68px; border-radius:20px;
+      background:linear-gradient(135deg,#7c3aed,#34d399);
+      display:flex; align-items:center; justify-content:center;
+      margin:0 auto 18px;
+      box-shadow:0 12px 30px rgba(124,58,237,.35);
+      animation:pop .4s cubic-bezier(.2,1.4,.4,1) both;
+    }
     @keyframes pop{from{transform:scale(.6); opacity:0}to{transform:scale(1); opacity:1}}
     .success h2{font-family:Sora,sans-serif; font-size:24px; margin:0 0 10px; color:#fff}
     .success p{color:var(--muted); font-size:14px; margin:0 0 20px}
-    .application-number{display:inline-flex; align-items:center; gap:8px; margin:0 auto 18px; padding:9px 16px; border:1px solid rgba(110,231,183,.35); border-radius:999px; background:rgba(52,211,153,.08); color:var(--mint); font-size:13px; font-weight:700}
+    .application-number{
+      display:inline-flex; align-items:center; gap:8px;
+      margin:0 auto 18px; padding:9px 16px;
+      border:1px solid rgba(110,231,183,.35); border-radius:999px;
+      background:rgba(52,211,153,.08); color:var(--mint);
+      font-size:13px; font-weight:700;
+    }
     .application-number strong{color:#fff; font-size:16px}
     .hidden{display:none!important}
-    .hp-field{position:absolute!important; left:-10000px!important; top:auto!important; width:1px!important; height:1px!important; overflow:hidden!important; opacity:0!important; pointer-events:none!important}
+    .hp-field{
+      position:absolute!important; left:-10000px!important; top:auto!important;
+      width:1px!important; height:1px!important; overflow:hidden!important;
+      opacity:0!important; pointer-events:none!important;
+    }
 
     /* ===== МОДПАК ===== */
     .modpack-page{padding:58px 0; display:flex; flex-direction:column; gap:36px; flex:1}
@@ -339,88 +450,244 @@
     .modpack-info h2{font-family:Sora,sans-serif; font-size:clamp(24px,3.4vw,34px); margin:10px 0; letter-spacing:-.04em; color:#fff}
     .modpack-info p{margin:0; color:var(--muted)}
     .modpack-tags{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
-    .modpack-tags span{padding:7px 13px; border-radius:10px; font-size:12px; font-weight:700; background:rgba(168,85,247,.14); border:1px solid var(--line-strong); color:var(--lilac)}
+    .modpack-tags span{
+      padding:7px 13px; border-radius:10px; font-size:12px; font-weight:700;
+      background:rgba(168,85,247,.14); border:1px solid var(--line-strong); color:var(--lilac);
+    }
     .modpack-action{display:flex; flex-direction:column; align-items:flex-end; gap:10px; flex-shrink:0}
-    .modpack-action small{color:var(--muted); font-size:12px; text-align:right}
-    .mod-list{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
-    .mod-item{display:flex; align-items:center; gap:14px; padding:18px 20px; background:var(--surface); border:1px solid var(--line); border-radius:16px; font-weight:600; font-size:15px; backdrop-filter:blur(12px)}
-    .mod-icon{width:40px; height:40px; flex:0 0 40px; border-radius:12px; display:grid; place-items:center; background:linear-gradient(145deg,rgba(168,85,247,.2),rgba(52,211,153,.16)); border:1px solid var(--line-strong); color:var(--violet-2)}
-    .mod-item .dot{width:8px; height:8px; background:var(--emerald); border-radius:50%; box-shadow:0 0 10px var(--emerald)}
+    .modpack-action small{color:var(--muted); font-size:12px; text-align:right; line-height:1.5}
+    .mod-list{
+      display:grid; grid-template-columns:repeat(2,1fr); gap:14px;
+      content-visibility:auto; contain-intrinsic-size:auto 300px;
+    }
+    .mod-item{
+      display:flex; align-items:center; gap:14px; padding:18px 20px;
+      background:var(--surface); border:1px solid var(--line);
+      border-radius:16px; font-weight:600; font-size:15px; backdrop-filter:blur(12px);
+    }
+    .mod-icon{
+      width:40px; height:40px; flex:0 0 40px; border-radius:12px;
+      display:grid; place-items:center;
+      background:linear-gradient(145deg,rgba(168,85,247,.2),rgba(52,211,153,.16));
+      border:1px solid var(--line-strong); color:var(--violet-2);
+    }
+
+    /* ===== BACK TO TOP ===== */
+    .back-to-top{
+      position:fixed; bottom:30px; right:30px;
+      z-index:50; width:52px; height:52px; border-radius:16px;
+      background:linear-gradient(145deg, rgba(124,58,237,.9), rgba(52,211,153,.8));
+      border:1px solid rgba(255,255,255,.2);
+      color:#fff; cursor:pointer; display:grid; place-items:center;
+      opacity:0; pointer-events:none; transform:translateY(20px);
+      transition:opacity .3s, transform .3s, filter .2s;
+      box-shadow:0 10px 30px rgba(124,58,237,.5);
+      backdrop-filter:blur(10px);
+    }
+    .back-to-top.show{ opacity:1; pointer-events:auto; transform:translateY(0); }
+    .back-to-top:hover{ filter:brightness(1.15); transform:translateY(-3px); }
+    .back-to-top svg{
+      width:24px; height:24px; fill:none; stroke:currentColor;
+      stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round;
+    }
 
     /* ===== ФУТЕР ===== */
-    footer{margin-top:auto; border-top:1px solid var(--line); padding:26px 0; color:var(--muted); font-size:12px; position:relative; z-index:2; background:rgba(7,6,15,.7); backdrop-filter:blur(10px)}
+    footer{
+      margin-top:auto;
+      border-top:1px solid var(--line);
+      padding:30px 0;
+      color:var(--muted);
+      font-size:13px;
+      position:relative;
+      z-index:2;
+      background:linear-gradient(180deg, rgba(7,6,15,.72), rgba(7,6,15,.92));
+      backdrop-filter:blur(12px);
+    }
     .foot{
       display:grid;
       grid-template-columns:1fr auto 1fr;
       align-items:center;
-      gap:16px;
+      gap:24px;
+      width:100%;
     }
-    .foot-left{justify-self:start; color:var(--muted)}
-    .foot-right-text{justify-self:end; color:var(--muted)}
+    .foot-left{
+      justify-self:start;
+      color:var(--muted);
+      font-weight:500;
+      line-height:1.5;
+      white-space:nowrap;
+    }
+    .foot-right-text{
+      justify-self:end;
+      color:var(--muted);
+      font-weight:500;
+      line-height:1.5;
+      white-space:nowrap;
+    }
     .foot-discord{
       justify-self:center;
-      width:40px;
-      height:40px;
-      border-radius:12px;
-      display:grid;
-      place-items:center;
-      background:rgba(88,101,242,.16);
-      border:1px solid rgba(120,130,255,.3);
+      width:48px; height:48px; border-radius:14px;
+      display:grid; place-items:center;
+      background:linear-gradient(145deg, rgba(88,101,242,.24), rgba(139,92,246,.18));
+      border:1px solid rgba(120,130,255,.35);
       color:#a5b4fc;
-      transition:background .2s, color .2s, transform .2s, box-shadow .2s;
+      transition:background .2s, color .2s, transform .2s, box-shadow .25s;
     }
     .foot-discord:hover{
-      background:#5865F2;
+      background:linear-gradient(145deg, #5865F2, #7c3aed);
       color:#fff;
-      transform:translateY(-2px);
-      box-shadow:0 8px 20px rgba(88,101,242,.4);
+      transform:translateY(-3px) scale(1.04);
+      box-shadow:0 10px 26px rgba(88,101,242,.45);
     }
     .foot-discord svg{
-      width:22px;
-      height:22px;
-      fill:currentColor !important;
-      stroke:none !important;
+      width:24px; height:24px;
+      fill:currentColor !important; stroke:none !important;
       transform-origin:50% 50%;
     }
     .foot-discord:hover svg{animation:discord-bounce .7s ease-in-out}
     .foot-discord.is-clicked svg{animation:discord-spin .55s ease}
 
-    .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1)}
+    .reveal{
+      opacity:0; transform:translateY(18px);
+      transition:opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1);
+    }
     .reveal.in{opacity:1; transform:none}
+    @media (prefers-reduced-motion: reduce){
+      .reveal{opacity:1; transform:none; transition:none}
+    }
 
+    /* =========================================================
+       АДАПТИВ
+       ========================================================= */
+
+    /* 1080px: планшет/узкий десктоп */
     @media (max-width: 1080px){
       #scene-wrap{opacity:.82}
-      main{padding-right:0; padding-bottom:96px}
-      .wrap{width:min(100% - 32px,100%); margin:0 auto; padding:0 16px}
+      main{padding-right:136px}
+      .wrap{width:min(100% - 32px, 100%); margin:0 auto; padding:0 16px}
     }
+
+    /* 900px: ещё компактнее */
     @media (max-width: 900px){
-      .side-rail{right:12px;gap:6px;padding:10px 8px}
-      .rail-link{width:50px;height:50px;border-radius:14px}
-      .rail-link svg{width:24px;height:24px}
+      main{padding-right:90px}
+      .side-rail{right:12px; gap:6px; padding:10px 8px}
+      .rail-link{width:50px; height:50px; border-radius:14px}
+      .rail-link svg{width:24px; height:24px}
       .rail-link:after{right:61px}
     }
+
+    /* 760px: планшет вертикально */
     @media (max-width: 760px){
       .grid,.members,.radio-group,.mod-list{grid-template-columns:1fr}
       .join,.modpack-banner{flex-direction:column; align-items:flex-start}
-      .modpack-action{align-items:flex-start} .modpack-action small{text-align:left}
+      .modpack-action{align-items:flex-start}
+      .modpack-action small{text-align:left}
       .hero{padding:44px 0 36px}
       .form-card{padding:24px 18px 22px; border-radius:20px}
-      .foot{grid-template-columns:1fr; justify-items:center; text-align:center; gap:12px}
-      .foot-left,.foot-right-text{justify-self:center}
+      .foot{
+        grid-template-columns:1fr; justify-items:center;
+        text-align:center; gap:14px;
+      }
+      .foot-left,.foot-right-text{
+        justify-self:center; white-space:normal; font-size:12px;
+      }
+      footer{padding:22px 0}
     }
+
+    /* 600px: мобилка (рейка уходит вниз) */
     @media (max-width: 600px){
-      .side-rail{top:auto;bottom:12px;left:50%;right:auto;transform:translateX(-50%);flex-direction:row;padding:8px 10px;border-radius:18px;gap:4px}
-      .rail-link{width:46px;height:46px;border-radius:13px}
-      .rail-link svg{width:23px;height:23px}
+      main{padding-right:0}
+      .rail-hide-mobile{display:none}
+      .side-rail{
+        top:auto; bottom:12px; left:50%; right:auto;
+        transform:translateX(-50%);
+        flex-direction:row;
+        padding:8px 10px; border-radius:18px; gap:4px;
+      }
+      .rail-link{width:46px; height:46px; border-radius:13px}
+      .rail-link svg{width:23px; height:23px}
       .rail-link:after{display:none}
-      .rail-divider{width:1px;height:24px;margin:0 3px}
-      body{padding-bottom:78px}
+      .rail-divider{width:1px; height:24px; margin:0 2px}
+      body{padding-bottom:84px}
+
+      /* компактнее контент */
+      .hero{padding:34px 0 30px}
+      h1{font-size:clamp(36px, 11vw, 54px); letter-spacing:-.05em}
+      .lead{font-size:15px; line-height:1.6}
+      .actions{gap:10px; margin-top:22px}
+      .btn{padding:12px 16px; font-size:13px; border-radius:11px}
+      .discord-animated{padding:12px 18px; font-size:14px; gap:8px}
+      .discord-animated svg{width:17px; height:17px}
+
+      section{padding:42px 0}
+      .section-head{margin-bottom:20px}
+      .section-head h2{font-size:clamp(24px, 6.8vw, 30px)}
+      .section-head p{font-size:14px}
+      .glass-card{padding:20px; border-radius:16px}
+      .glass-card h3{font-size:17px}
+      .glass-card p{font-size:13px}
+      .card-icon{width:42px; height:42px; margin-bottom:14px; border-radius:12px}
+      .member-card{padding:20px}
+      .member-info h3{font-size:18px}
+      .member-info small{font-size:12px}
+      .member-links a{font-size:11px; padding:5px 9px}
+      .rules-intro{padding:16px 18px; font-size:13px}
+      .rule-group summary{padding:16px 18px; font-size:15px}
+      .rule-content{padding:0 18px 16px; font-size:13px}
+      .join{padding:26px 22px; border-radius:20px; gap:18px}
+      .join h2{font-size:clamp(22px, 6vw, 28px)}
+      .join p{font-size:14px}
+
+      .form-card{padding:24px 18px 22px; border-radius:18px}
+      .form-head h2{font-size:clamp(22px, 6vw, 28px)}
+      .form-head{padding-bottom:16px; margin-bottom:20px}
+      .form-head p{font-size:13px}
+      .field-label{font-size:13px}
+      input,select,textarea{font-size:15px; padding:12px 14px}
+      .radio-group{gap:10px}
+      .radio-option{padding:12px 14px; font-size:13px; border-radius:12px}
+      .radio-icon{width:32px; height:32px; border-radius:9px}
+      .submit-btn{padding:14px; font-size:14px}
+      .success h2{font-size:20px}
+      .success p{font-size:13px}
+      .application-number{font-size:12px; padding:8px 14px}
+      .application-number strong{font-size:14px}
+
+      .modpack-banner{padding:24px 20px; border-radius:18px}
+      .modpack-info h2{font-size:clamp(22px, 6vw, 28px)}
+      .modpack-info p{font-size:13px}
+      .modpack-tags span{font-size:11px; padding:6px 11px}
+      .mod-list{gap:10px}
+      .mod-item{padding:14px 16px; font-size:13px; border-radius:14px}
+      .mod-icon{width:36px; height:36px; flex:0 0 36px; border-radius:10px}
+
+      footer{padding:20px 0; font-size:12px}
+
+      .back-to-top{
+        bottom:90px; right:16px;
+        width:46px; height:46px; border-radius:14px;
+      }
+      .back-to-top svg{width:20px; height:20px}
     }
+
+    /* 380px: очень узкие (iPhone SE) */
+    @media (max-width: 380px){
+      .rail-link{width:42px; height:42px; border-radius:12px}
+      .rail-link svg{width:20px; height:20px}
+      .side-rail{gap:3px; padding:7px 8px}
+      .rail-divider{width:1px; height:20px; margin:0 1px}
+    }
+
+    /* =========================================================
+       LARGE SCREENS
+       ========================================================= */
+
+    /* 1600px: ноутбуки/большие мониторы */
     @media (min-width: 1600px){
       main{padding-right:176px}
-      .wrap{width:min(1160px,56vw); margin-left:6vw}
+      .wrap{width:min(1160px, 56vw); margin-left:6vw}
       .hero{padding:94px 0 80px}
-      h1{font-size:clamp(64px,5vw,98px)}
+      h1{font-size:clamp(64px, 5vw, 98px)}
       .lead{max-width:620px; font-size:20px}
       .btn{padding:15px 24px; font-size:15px}
       .glass-card{padding:30px}
@@ -428,23 +695,111 @@
       .form-card{padding:42px 40px 38px}
       #form{display:grid; grid-template-columns:repeat(3,1fr); column-gap:20px; row-gap:20px}
       #form>.field{margin-bottom:0; grid-column:1/-1}
-      #form>.field:nth-child(1),#form>.field:nth-child(2),#form>.field:nth-child(3){grid-column:span 1}
+      #form>.field:nth-child(1),
+      #form>.field:nth-child(2),
+      #form>.field:nth-child(3){grid-column:span 1}
       #form>.submit-btn,#form>#err-form{grid-column:1/-1; margin-top:4px}
       .mod-list{grid-template-columns:repeat(3,1fr)}
+    }
+
+    /* 2000px: 2K */
+    @media (min-width: 2000px){
+      main{padding-right:220px}
+      .wrap{width:min(1440px, 62vw); margin-left:6vw}
+      .hero{padding:110px 0 90px}
+      h1{font-size:clamp(72px, 4.8vw, 118px)}
+      .lead{font-size:21px; max-width:720px}
+      .section-head h2{font-size:clamp(34px, 3.2vw, 50px)}
+      .section-head p{font-size:16px}
+      .glass-card{padding:32px}
+      .glass-card h3{font-size:21px}
+      .glass-card p{font-size:15px}
+      .card-icon{width:52px; height:52px; margin-bottom:20px}
+      .members{gap:22px}
+      .member-card{padding:30px}
+      .member-info h3{font-size:23px}
+      .join{padding:42px}
+      .join h2{font-size:clamp(28px, 3vw, 40px)}
+      .join p{font-size:16px}
+      .form-shell{max-width:1000px}
+      .form-card{padding:52px 48px 44px}
+      .form-head h2{font-size:clamp(28px, 2.8vw, 38px)}
+      .modpack-banner{padding:42px}
+      .modpack-info h2{font-size:clamp(28px, 2.8vw, 38px)}
+      .mod-item{padding:22px 26px; font-size:16px}
+      .mod-icon{width:46px; height:46px; flex:0 0 46px}
+      footer{padding:36px 0; font-size:14px}
+      .side-rail{right:30px; gap:12px; padding:18px 14px; border-radius:28px}
+      .rail-link{width:68px; height:68px; border-radius:20px}
+      .rail-link svg{width:32px; height:32px}
+      .rail-link:after{right:80px; font-size:12px; padding:8px 13px}
+      .back-to-top{width:60px; height:60px; border-radius:18px}
+      .back-to-top svg{width:28px; height:28px}
+    }
+
+    /* 3000px: 4K */
+    @media (min-width: 3000px){
+      main{padding-right:280px}
+      .wrap{width:min(1800px, 64vw); margin-left:6vw}
+      .hero{padding:140px 0 110px}
+      h1{font-size:clamp(96px, 5.4vw, 160px)}
+      .lead{font-size:26px; max-width:900px; line-height:1.6}
+      .section-head h2{font-size:clamp(44px, 3.6vw, 68px)}
+      .section-head p{font-size:19px}
+      .glass-card{padding:44px; border-radius:26px}
+      .glass-card h3{font-size:26px}
+      .glass-card p{font-size:18px}
+      .card-icon{width:64px; height:64px; margin-bottom:24px; border-radius:18px}
+      .members{gap:28px}
+      .member-card{padding:40px}
+      .member-info h3{font-size:28px}
+      .member-info small{font-size:15px}
+      .member-links a{font-size:14px; padding:9px 14px}
+      .join{padding:56px; border-radius:30px}
+      .join h2{font-size:clamp(36px, 3vw, 52px)}
+      .join p{font-size:19px}
+      .form-shell{max-width:1200px}
+      .form-card{padding:64px 56px 56px}
+      .form-head h2{font-size:clamp(34px, 2.6vw, 46px)}
+      .form-head p{font-size:16px}
+      .field-label{font-size:15px}
+      input,select,textarea{font-size:17px; padding:16px 18px}
+      .radio-option{padding:16px 18px; font-size:16px}
+      .radio-icon{width:42px; height:42px}
+      .submit-btn{padding:18px; font-size:17px}
+      .modpack-banner{padding:56px}
+      .modpack-info h2{font-size:clamp(34px, 2.6vw, 46px)}
+      .modpack-info p{font-size:18px}
+      .modpack-tags span{font-size:14px; padding:9px 16px}
+      .mod-item{padding:26px 30px; font-size:18px; border-radius:20px}
+      .mod-icon{width:54px; height:54px; flex:0 0 54px}
+      footer{padding:48px 0; font-size:16px}
+      .foot-discord{width:56px; height:56px; border-radius:16px}
+      .foot-discord svg{width:28px; height:28px}
+      .side-rail{right:40px; gap:14px; padding:22px 18px; border-radius:32px}
+      .rail-link{width:80px; height:80px; border-radius:24px}
+      .rail-link svg{width:38px; height:38px}
+      .rail-link:after{right:92px; font-size:13px; padding:9px 15px}
+      .back-to-top{width:68px; height:68px; border-radius:20px}
+      .back-to-top svg{width:32px; height:32px}
     }
   </style>
 </head>
 <body>
 
+<!-- ===== SCROLL PROGRESS ===== -->
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
 <!-- ===== ФОНОВАЯ СЦЕНА ===== -->
 <div id="scene-wrap" aria-hidden="true">
-  <img src="elysium-scene.png" alt="" fetchpriority="high">
+  <img src="elysium-scene.png" alt="" fetchpriority="high" id="scene-img">
+  <canvas id="scene-particles"></canvas>
 </div>
 
 <!-- ===== ПРАВАЯ ИКОНОЧНАЯ РЕЙКА ===== -->
 <aside class="side-rail" aria-label="Быстрая навигация">
   <a class="rail-link active" href="#top" aria-label="Главная" data-tip="Главная" onclick="railGo(event, 'top')"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></a>
-  <a class="rail-link" href="#about" aria-label="О нас" data-tip="О нас" onclick="railGo(event, 'about')"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20v-1.2A5.8 5.8 0 0 1 8.8 13h.4a5.8 5.8 0 0 1 5.8 5.8V20z"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6.1M17 14a5.8 5.8 0 0 1 4 5.5v.5"/></svg></a>
+  <a class="rail-link rail-hide-mobile" href="#about" aria-label="О нас" data-tip="О нас" onclick="railGo(event, 'about')"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20v-1.2A5.8 5.8 0 0 1 8.8 13h.4a5.8 5.8 0 0 1 5.8 5.8V20z"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6.1M17 14a5.8 5.8 0 0 1 4 5.5v.5"/></svg></a>
   <a class="rail-link" href="#team" aria-label="Команда" data-tip="Команда" onclick="railGo(event, 'team')"><svg viewBox="0 0 24 24"><path d="M4 19.5c.7-3 3.5-4.8 8-4.8s7.3 1.8 8 4.8"/><circle cx="12" cy="7.5" r="4"/></svg></a>
   <a class="rail-link" href="#rules" aria-label="Правила" data-tip="Правила" onclick="railGo(event, 'rules')"><svg viewBox="0 0 24 24"><path d="M6 3.5h9l4 4V21H6z"/><path d="M15 3.5V8h4M9 12h7M9 16h7"/></svg></a>
   <a class="rail-link" href="#anketa" aria-label="Анкета" data-tip="Анкета" onclick="railGo(event, 'anketa')"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v13H4z"/><path d="m5 7 7 5 7-5M8 3v5M16 3v5"/></svg></a>
@@ -553,7 +908,7 @@
 
       <div class="rules-intro reveal">Соблюдение правил обязательно для всех участников. С уважением друг к другу и сотрудничеством мы сможем создать уникальное и приятное сообщество в нашем городе. Правила делятся на две категории: Discord и город.</div>
 
-         <details class="rule-group reveal" open>
+      <details class="rule-group reveal" open>
         <summary>Глава I: Discord</summary>
         <div class="rule-content"><ol>
           <li>Угрозы, оскорбления и домогательства строго запрещены. За первое нарушение выдаётся предупреждение, при повторном нарушении следует исключение. Вежливое общение обязательно для всех участников.</li>
@@ -562,7 +917,7 @@
         </ol></div>
       </details>
 
-         <details class="rule-group reveal">
+      <details class="rule-group reveal">
         <summary>Глава II: Город</summary>
         <div class="rule-content"><ol>
           <li>Каждый участник клана обязан соблюдать общие правила сервера.</li>
@@ -581,6 +936,50 @@
           <li>Запрещено массовое разведение мобов и возведение крупных построек, загромождающих общественное пространство. В заявке укажите вашу любимую еду.</li>
           <li>Использование вредоносных модификаций запрещено: это включает читы, спидхаки и любые другие способы взлома игры.</li>
         </ol></div>
+      </details>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="wrap" id="faq">
+      <div class="section-head reveal">
+        <div class="kicker">Частые вопросы</div>
+        <h2>FAQ</h2>
+        <p>Ответы на самые популярные вопросы о команде Elysium Squad.</p>
+      </div>
+
+      <details class="rule-group reveal">
+        <summary>Я новичок в Minecraft. Возьмёте в клан?</summary>
+        <div class="rule-content">
+          <p>Да, конечно. Опыт игры — не главное. Важнее желание участвовать в жизни города, соблюдать правила и уважать других участников. Мы всегда помогаем новичкам освоиться.</p>
+        </div>
+      </details>
+
+      <details class="rule-group reveal">
+        <summary>Как проходит вступление в клан?</summary>
+        <div class="rule-content">
+          <p>Заполните анкету на этом сайте. Мы получим её в Discord, рассмотрим и свяжемся с вами в течение пары дней. После одобрения выдадим роль и пригласим в город.</p>
+        </div>
+      </details>
+
+      <details class="rule-group reveal">
+        <summary>Можно ли иметь свой участок или дом?</summary>
+        <div class="rule-content">
+          <p>Да. Личные постройки и фермы разрешены, если они вписываются в стиль города и не мешают остальным. Каждую постройку согласовывают с основателем или заместителем.</p>
+        </div>
+      </details>
+
+      <details class="rule-group reveal">
+        <summary>Какую сборку модов использовать?</summary>
+        <div class="rule-content">
+          <p>Мы подготовили специальную сборку от Elysium Squad — она на странице «Сборка модов». В ней только разрешённые моды, которые не нарушают правила сервера.</p>
+        </div>
+      </details>
+
+      <details class="rule-group reveal">
+        <summary>Можно ли состоять в другом клане одновременно?</summary>
+        <div class="rule-content">
+          <p>Нет. Находясь в Elysium Squad, запрещено состоять или вступать в другие кланы. Это одно из главных правил нашего города.</p>
+        </div>
       </details>
     </section>
 
@@ -612,6 +1011,14 @@
               <div class="eyebrow"><span class="dot"></span> Elysium Squad · Набор</div>
               <h2>Заявка на вступление</h2>
               <p>Заполните анкету, чтобы мы могли познакомиться поближе и пригласить Вас в клан.</p>
+
+              <!-- ===== PROGRESS ===== -->
+              <div class="form-progress-wrap">
+                <div class="form-progress">
+                  <div class="form-progress-bar" id="form-progress-bar"></div>
+                </div>
+                <div class="form-progress-text" id="form-progress-text">Заполнено: 0 из 9</div>
+              </div>
             </div>
 
             <form id="form" novalidate autocomplete="off">
@@ -733,7 +1140,7 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             Скачать сборку ↓
           </a>
-          <small>Архив с модами, шейдерами и инструкцией</small>
+          <small>v1.0 · архив с модами, шейдерами и инструкцией</small>
         </div>
       </div>
 
@@ -773,9 +1180,14 @@
   </div>
 </main>
 
+<!-- ===== BACK TO TOP ===== -->
+<button class="back-to-top" id="back-to-top" aria-label="Наверх" type="button">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+</button>
+
 <footer>
   <div class="wrap foot">
-    <span class="foot-left">Elysium Squad все права защищены</span>
+    <span class="foot-left">© <span id="copy-year">2025</span> Elysium Squad · Все права защищены</span>
     <a class="foot-discord" href="https://discord.gg/Uftvv6Q4kg" target="_blank" rel="noopener noreferrer" aria-label="Discord-канал Elysium Squad" title="Discord-канал Elysium Squad">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
     </a>
@@ -784,6 +1196,9 @@
 </footer>
 
 <script>
+/* ============================================================
+   REVEAL ANIMATION
+   ============================================================ */
 const io = ('IntersectionObserver' in window) ? new IntersectionObserver((entries) => {
   entries.forEach(en => {
     if (en.isIntersecting) {
@@ -799,14 +1214,159 @@ function bindReveal() {
 }
 bindReveal();
 
-function setRailActive(railEl) {
+/* ============================================================
+   SCENE: FADE-IN + PARALLAX + PARTICLES
+   ============================================================ */
+(function initScene() {
+  const img = document.getElementById('scene-img');
+  if (img) {
+    if (img.complete && img.naturalWidth > 0) {
+      img.classList.add('loaded');
+    } else {
+      img.addEventListener('load', () => img.classList.add('loaded'), { once: true });
+      img.addEventListener('error', () => img.classList.add('loaded'), { once: true });
+    }
+  }
+
+  // Параллакс
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && img) {
+    let rafId = null;
+    let tx = 0, ty = 0;
+    window.addEventListener('mousemove', (e) => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        const nx = (e.clientX / window.innerWidth - 0.5) * 30;
+        const ny = (e.clientY / window.innerHeight - 0.5) * 20;
+        tx = -nx;
+        ty = -ny;
+        img.style.transform = `scale(1.06) translate(${tx}px, ${ty}px)`;
+        rafId = null;
+      });
+    }, { passive: true });
+  }
+
+  // Частицы
+  if (reduceMotion) return;
+  const canvas = document.getElementById('scene-particles');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let w = 0, h = 0;
+  let particles = [];
+  let animId = null;
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+    const count = Math.min(50, Math.max(18, Math.floor((w * h) / 42000)));
+    particles = [];
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.6 + 0.4,
+        vx: (Math.random() - 0.5) * 0.18,
+        vy: (Math.random() - 0.5) * 0.18,
+        a: Math.random() * 0.45 + 0.15,
+        hue: Math.random() > 0.5 ? 270 : 160
+      });
+    }
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    for (const p of particles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < -10) p.x = w + 10;
+      if (p.x > w + 10) p.x = -10;
+      if (p.y < -10) p.y = h + 10;
+      if (p.y > h + 10) p.y = -10;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `hsla(${p.hue}, 80%, 72%, ${p.a})`;
+      ctx.fill();
+    }
+    animId = requestAnimationFrame(draw);
+  }
+  draw();
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (animId) { cancelAnimationFrame(animId); animId = null; }
+    } else if (!animId) {
+      draw();
+    }
+  });
+})();
+
+/* ============================================================
+   SCROLL PROGRESS + BACK TO TOP
+   ============================================================ */
+(function initScrollUi() {
+  const progress = document.getElementById('scroll-progress');
+  const backBtn = document.getElementById('back-to-top');
+
+  function update() {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+    if (progress) progress.style.width = pct + '%';
+    if (backBtn) backBtn.classList.toggle('show', window.scrollY > 600);
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+
+  if (backBtn) {
+    backBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+
+/* ============================================================
+   COPYRIGHT YEAR
+   ============================================================ */
+(function initCopyYear() {
+  const el = document.getElementById('copy-year');
+  if (el) el.textContent = new Date().getFullYear();
+})();
+
+/* ============================================================
+   SIDE RAIL
+   ============================================================ */
+function setRailActive(rail) {
+  const el = typeof rail === 'string'
+    ? document.querySelector(`.rail-link[href="#${rail}"]`)
+    : rail;
+
   document.querySelectorAll('.rail-link:not(.rail-discord)').forEach(b => b.classList.remove('active'));
-  if (railEl) railEl.classList.add('active');
+
+  if (!el) return;
+
+  // Если элемент скрыт (например "О нас" на мобилке) — фолбэк на "Главная"
+  if (el.getClientRects().length === 0) {
+    const href = el.getAttribute('href');
+    if (href === '#about') {
+      const fallback = document.querySelector('.rail-link[href="#top"]');
+      if (fallback && fallback.getClientRects().length > 0) {
+        fallback.classList.add('active');
+      }
+    }
+    return;
+  }
+  el.classList.add('active');
 }
 
 function showPage(name, railEl) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById('page-' + name).classList.add('active');
+  const page = document.getElementById('page-' + name);
+  if (page) page.classList.add('active');
   document.body.classList.toggle('subpage', name === 'anketa' || name === 'modpack');
 
   const rails = document.querySelectorAll('.rail-link:not(.rail-discord)');
@@ -821,7 +1381,7 @@ function showPage(name, railEl) {
   }
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  setTimeout(() => { bindReveal(); }, 60);
+  setTimeout(bindReveal, 60);
 }
 
 function goAbout(anchor, railEl) {
@@ -851,31 +1411,27 @@ function railGo(e, target) {
   }
 }
 
-/* Обновление активной иконки при прокрутке секций */
-const railLinks = [...document.querySelectorAll('.rail-link[href^="#"]')];
-const sectionIds = ['about', 'team', 'rules'];
-if ('IntersectionObserver' in window) {
-  const railObserver = new IntersectionObserver(entries => {
+/* Активная иконка при прокрутке секций (robust, через id → href) */
+(function initRailScrollObserver() {
+  if (!('IntersectionObserver' in window)) return;
+  const sectionIds = ['about', 'team', 'rules'];
+
+  const observer = new IntersectionObserver((entries) => {
     if (document.body.classList.contains('subpage')) return;
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        const id = entry.target.id;
-        const idx = id === 'about' ? 1 : (id === 'team' ? 2 : (id === 'rules' ? 3 : 0));
-        if (railLinks[idx]) {
-          document.querySelectorAll('.rail-link').forEach(l => l.classList.remove('active'));
-          railLinks[idx].classList.add('active');
-        }
+        setRailActive(entry.target.id);
       }
     });
   }, { rootMargin: '-30% 0px -55% 0px' });
 
   sectionIds.forEach(id => {
     const el = document.getElementById(id);
-    if (el) railObserver.observe(el);
+    if (el) observer.observe(el);
   });
-}
+})();
 
-/* Анимация клика по Discord-кнопкам */
+/* Discord click animation */
 document.querySelectorAll('.discord-animated, .rail-discord, .foot-discord').forEach(a => {
   a.addEventListener('click', () => {
     a.classList.remove('is-clicked');
@@ -884,36 +1440,45 @@ document.querySelectorAll('.discord-animated, .rail-discord, .foot-discord').for
   });
 });
 
+/* ============================================================
+   FORM
+   ============================================================ */
 const API_URL = "/api/send";
 const COUNTER_NAMESPACE = "elsanketa";
 const COUNTER_KEY = "zayavki_v1";
 const MIN_FILL_MS = 5000;
 
-const form = document.getElementById("form"),
-      formWrap = document.getElementById("form-wrap"),
-      success = document.getElementById("success"),
-      submitBtn = document.getElementById("submit-btn"),
-      againBtn = document.getElementById("again-btn"),
-      hpField = document.getElementById("website"),
-      startedAt = document.getElementById("form-started"),
-      applicationNumber = document.getElementById("application-number");
+const form = document.getElementById("form");
+const formWrap = document.getElementById("form-wrap");
+const success = document.getElementById("success");
+const submitBtn = document.getElementById("submit-btn");
+const againBtn = document.getElementById("again-btn");
+const hpField = document.getElementById("website");
+const startedAt = document.getElementById("form-started");
+const applicationNumber = document.getElementById("application-number");
 
-const nameInput = document.getElementById("name"),
-      nicknameInput = document.getElementById("nickname"),
-      ageInput = document.getElementById("age"),
-      bioInput = document.getElementById("bio"),
-      sourceSelect = document.getElementById("source"),
-      familiarityInput = document.getElementById("familiarity"),
-      activityInput = document.getElementById("activity"),
-      rulesInput = document.getElementById("rulesPhrase");
+const nameInput = document.getElementById("name");
+const nicknameInput = document.getElementById("nickname");
+const ageInput = document.getElementById("age");
+const bioInput = document.getElementById("bio");
+const sourceSelect = document.getElementById("source");
+const familiarityInput = document.getElementById("familiarity");
+const activityInput = document.getElementById("activity");
+const rulesInput = document.getElementById("rulesPhrase");
+
+const progressBar = document.getElementById("form-progress-bar");
+const progressText = document.getElementById("form-progress-text");
 
 startedAt.value = String(Date.now());
+
 ageInput.addEventListener("input", () => {
   ageInput.value = ageInput.value.replace(/\D/g, "").slice(0, 2);
 });
 
+/* ---- ERROR HELPERS ---- */
 const showError = (id, msg) => {
   const el = document.getElementById(id);
+  if (!el) return;
   el.textContent = msg;
   el.classList.add("show");
 };
@@ -940,6 +1505,237 @@ const isBot = () => {
   return false;
 };
 
+/* ============================================================
+   INLINE VALIDATION (по blur)
+   ============================================================ */
+const validators = {
+  name: () => {
+    const v = nameInput.value.trim();
+    if (!v) return "Введите имя";
+    if (!/^[А-Яа-яЁёA-Za-z\s-]+$/.test(v)) return "Только русские и английские буквы, пробел и дефис";
+    if (v.length > 20) return "Не более 20 символов";
+    return "";
+  },
+  nickname: () => {
+    const v = nicknameInput.value.trim();
+    if (!v) return "Укажите никнейм";
+    if (!/^[A-Za-zА-Яа-яЁё0-9_-]{2,24}$/.test(v)) return "От 2 до 24 символов: буквы, цифры, _ или -";
+    return "";
+  },
+  age: () => {
+    const v = ageInput.value.trim();
+    if (!v) return "Укажите возраст";
+    if (!/^\d{1,2}$/.test(v)) return "Только цифры, до 2 символов";
+    const a = Number(v);
+    if (a < 15 || a > 30) return "Возраст от 15 до 30";
+    return "";
+  },
+  bio: () => {
+    const v = bioInput.value.trim();
+    if (!v) return "Опишите себя";
+    if (v.length > 1000) return "Максимум 1000 символов";
+    return "";
+  },
+  source: () => {
+    if (!sourceSelect.value) return "Выберите вариант";
+    return "";
+  },
+  familiarity: () => {
+    const v = familiarityInput.value.trim();
+    if (!v) return "Напишите, как давно вы с нами";
+    if (v.length > 1000) return "Максимум 1000 символов";
+    return "";
+  },
+  activity: () => {
+    const v = activityInput.value.trim();
+    if (!v) return "Опишите, чем хотите заниматься";
+    return "";
+  },
+  mic: () => {
+    const el = document.querySelector('input[name="mic"]:checked');
+    if (!el) return "Выберите вариант";
+    return "";
+  },
+  rulesPhrase: () => {
+    const v = rulesInput.value.trim();
+    if (!v) return "Укажите кодовую фразу";
+    if (v.length > 50) return "Не более 50 символов";
+    return "";
+  }
+};
+
+const blurFields = [
+  { input: nameInput, errId: "err-name", key: "name" },
+  { input: nicknameInput, errId: "err-nickname", key: "nickname" },
+  { input: ageInput, errId: "err-age", key: "age" },
+  { input: bioInput, errId: "err-bio", key: "bio" },
+  { input: sourceSelect, errId: "err-source", key: "source" },
+  { input: familiarityInput, errId: "err-familiarity", key: "familiarity" },
+  { input: activityInput, errId: "err-activity", key: "activity" },
+  { input: rulesInput, errId: "err-rules", key: "rulesPhrase" }
+];
+
+blurFields.forEach(({ input, errId, key }) => {
+  input.addEventListener("blur", () => {
+    // Не показываем ошибку пустого поля при простом перелистывании
+    if (input.value.trim() === "" && input !== sourceSelect) return;
+    const msg = validators[key]();
+    const errEl = document.getElementById(errId);
+    if (!errEl) return;
+    if (msg) {
+      errEl.textContent = msg;
+      errEl.classList.add("show");
+    } else {
+      errEl.textContent = "";
+      errEl.classList.remove("show");
+    }
+  });
+});
+
+document.querySelectorAll('input[name="mic"]').forEach(r => {
+  r.addEventListener("change", () => {
+    const errEl = document.getElementById("err-mic");
+    if (errEl) {
+      errEl.textContent = "";
+      errEl.classList.remove("show");
+    }
+  });
+});
+
+/* ============================================================
+   PROGRESS BAR
+   ============================================================ */
+function updateFormProgress() {
+  const fields = [
+    nameInput, nicknameInput, ageInput, bioInput,
+    sourceSelect, familiarityInput, activityInput, rulesInput
+  ];
+  let filled = 0;
+  fields.forEach(f => { if (f.value.trim()) filled++; });
+  if (document.querySelector('input[name="mic"]:checked')) filled++;
+  const total = fields.length + 1;
+  const pct = (filled / total) * 100;
+  if (progressBar) progressBar.style.width = pct + "%";
+  if (progressText) progressText.textContent = `Заполнено: ${filled} из ${total}`;
+}
+
+form.addEventListener("input", updateFormProgress);
+form.addEventListener("change", updateFormProgress);
+
+/* ============================================================
+   DRAFT (localStorage)
+   ============================================================ */
+const DRAFT_KEY = "elysium_anketa_draft_v1";
+const DRAFT_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
+let draftTimer = null;
+function scheduleSave() {
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(saveDraft, 400);
+}
+
+function saveDraft() {
+  try {
+    const micEl = document.querySelector('input[name="mic"]:checked');
+    const draft = {
+      name: nameInput.value,
+      nickname: nicknameInput.value,
+      age: ageInput.value,
+      bio: bioInput.value,
+      source: sourceSelect.value,
+      familiarity: familiarityInput.value,
+      activity: activityInput.value,
+      mic: micEl ? micEl.value : "",
+      rulesPhrase: rulesInput.value,
+      savedAt: Date.now()
+    };
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+  } catch (e) { /* ignore quota */ }
+}
+
+function loadDraft() {
+  let restored = false;
+  try {
+    const raw = localStorage.getItem(DRAFT_KEY);
+    if (!raw) return false;
+    const draft = JSON.parse(raw);
+    if (Date.now() - (draft.savedAt || 0) > DRAFT_TTL_MS) {
+      localStorage.removeItem(DRAFT_KEY);
+      return false;
+    }
+    if (draft.name) { nameInput.value = draft.name; restored = true; }
+    if (draft.nickname) { nicknameInput.value = draft.nickname; restored = true; }
+    if (draft.age) { ageInput.value = draft.age; restored = true; }
+    if (draft.bio) { bioInput.value = draft.bio; restored = true; }
+    if (draft.source) { sourceSelect.value = draft.source; restored = true; }
+    if (draft.familiarity) { familiarityInput.value = draft.familiarity; restored = true; }
+    if (draft.activity) { activityInput.value = draft.activity; restored = true; }
+    if (draft.mic) {
+      const r = document.querySelector(`input[name="mic"][value="${draft.mic}"]`);
+      if (r) { r.checked = true; restored = true; }
+    }
+    if (draft.rulesPhrase) { rulesInput.value = draft.rulesPhrase; restored = true; }
+  } catch (e) { /* ignore */ }
+  return restored;
+}
+
+function clearDraft() {
+  try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+}
+
+[nameInput, nicknameInput, ageInput, bioInput, familiarityInput, activityInput, rulesInput].forEach(el => {
+  el.addEventListener("input", scheduleSave);
+});
+sourceSelect.addEventListener("change", scheduleSave);
+document.querySelectorAll('input[name="mic"]').forEach(r => {
+  r.addEventListener("change", scheduleSave);
+});
+
+// Восстанавливаем черновик и корректируем timestamp, чтобы не сработал антибот
+if (loadDraft()) {
+  startedAt.value = String(Date.now() - 10000);
+}
+updateFormProgress();
+
+/* ============================================================
+   SUCCESS SOUND + VIBRATION
+   ============================================================ */
+let audioCtx = null;
+
+function ensureAudioCtx() {
+  if (audioCtx) return audioCtx;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtx) audioCtx = new AudioCtx();
+  } catch (e) { /* ignore */ }
+  return audioCtx;
+}
+
+function playSuccessSound() {
+  if (!audioCtx) return;
+  try {
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const t = audioCtx.currentTime;
+    const notes = [523.25, 659.25, 783.99];
+    notes.forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, t + i * 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.12, t + i * 0.12 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.12 + 0.3);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(t + i * 0.12);
+      osc.stop(t + i * 0.12 + 0.35);
+    });
+  } catch (e) { /* ignore */ }
+}
+
+/* ============================================================
+   COUNTER (с кэшированием рабочего endpoint)
+   ============================================================ */
 async function fetchWithTimeout(url, ms = 3500) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), ms);
@@ -950,29 +1746,48 @@ async function fetchWithTimeout(url, ms = 3500) {
   }
 }
 
+let counterEndpoint = null;
+
+function extractNumber(d) {
+  return d.value ?? d.count ?? d.data?.value ?? d.data?.count;
+}
+
 async function getNextNumber() {
-  try {
-    const r = await fetchWithTimeout(`https://abacus.jasoncameron.dev/hit/${COUNTER_NAMESPACE}/${COUNTER_KEY}`);
-    if (r.ok) {
-      const d = await r.json();
-      if (typeof d.value === "number") return d.value;
+  // 1) Пробуем последний удачный endpoint
+  if (counterEndpoint) {
+    try {
+      const r = await fetchWithTimeout(counterEndpoint);
+      if (r.ok) {
+        const d = await r.json();
+        const v = extractNumber(d);
+        if (typeof v === "number") return v;
+      }
+      counterEndpoint = null;
+    } catch (e) {
+      counterEndpoint = null;
     }
-  } catch (e) {}
-  try {
-    const r = await fetchWithTimeout(`https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_KEY}/up`);
-    if (r.ok) {
-      const d = await r.json();
-      const v = d.value ?? d.count ?? d.data?.value ?? d.data?.count;
-      if (typeof v === "number") return v;
-    }
-  } catch (e) {}
-  try {
-    const r = await fetchWithTimeout(`https://api.countapi.xyz/hit/${COUNTER_NAMESPACE}/${COUNTER_KEY}`);
-    if (r.ok) {
-      const d = await r.json();
-      if (typeof d.value === "number") return d.value;
-    }
-  } catch (e) {}
+  }
+
+  // 2) Перебор всех endpoints
+  const endpoints = [
+    `https://abacus.jasoncameron.dev/hit/${COUNTER_NAMESPACE}/${COUNTER_KEY}`,
+    `https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_KEY}/up`,
+    `https://api.countapi.xyz/hit/${COUNTER_NAMESPACE}/${COUNTER_KEY}`
+  ];
+
+  for (const url of endpoints) {
+    try {
+      const r = await fetchWithTimeout(url);
+      if (r.ok) {
+        const d = await r.json();
+        const v = extractNumber(d);
+        if (typeof v === "number") {
+          counterEndpoint = url;
+          return v;
+        }
+      }
+    } catch (e) { /* try next */ }
+  }
   throw new Error("counters unavailable");
 }
 
@@ -980,6 +1795,9 @@ function truncateDiscord(str, max = 1024) {
   return str.length > max ? str.slice(0, max - 1) + "..." : str;
 }
 
+/* ============================================================
+   SUBMIT
+   ============================================================ */
 form.addEventListener("submit", async e => {
   e.preventDefault();
   clearErrors();
@@ -988,57 +1806,50 @@ form.addEventListener("submit", async e => {
     return;
   }
 
-  const name = nameInput.value.trim(),
-        nickname = nicknameInput.value.trim(),
-        age = ageInput.value.trim(),
-        bio = bioInput.value.trim(),
-        source = sourceSelect.value,
-        familiarity = familiarityInput.value.trim(),
-        activity = activityInput.value.trim(),
-        micEl = document.querySelector('input[name="mic"]:checked'),
-        mic = micEl ? micEl.value : "",
-        rulesPhrase = rulesInput.value.trim();
+  const name = nameInput.value.trim();
+  const nickname = nicknameInput.value.trim();
+  const age = ageInput.value.trim();
+  const bio = bioInput.value.trim();
+  const source = sourceSelect.value;
+  const familiarity = familiarityInput.value.trim();
+  const activity = activityInput.value.trim();
+  const micEl = document.querySelector('input[name="mic"]:checked');
+  const mic = micEl ? micEl.value : "";
+  const rulesPhrase = rulesInput.value.trim();
 
   let ok = true;
-
-  const nameRegex = /^[А-Яа-яЁёA-Za-z\s-]+$/;
-  if (!name) { showError("err-name", "Введите имя"); ok = false; }
-  else if (!nameRegex.test(name)) { showError("err-name", "Только русские и английские буквы, пробел и дефис"); ok = false; }
-  else if (name.length > 20) { showError("err-name", "Не более 20 символов"); ok = false; }
-
-  const nickRegex = /^[A-Za-zА-Яа-яЁё0-9_-]{2,24}$/;
-  if (!nickname) { showError("err-nickname", "Укажите никнейм"); ok = false; }
-  else if (!nickRegex.test(nickname)) { showError("err-nickname", "От 2 до 24 символов: буквы, цифры, _ или -"); ok = false; }
-
-  if (!age) { showError("err-age", "Укажите возраст"); ok = false; }
-  else if (!/^\d{1,2}$/.test(age)) { showError("err-age", "Только цифры, до 2 символов"); ok = false; }
-  else {
-    const a = Number(age);
-    if (a < 15 || a > 30) { showError("err-age", "Возраст от 15 до 30"); ok = false; }
+  const checks = [
+    { key: "name", errId: "err-name" },
+    { key: "nickname", errId: "err-nickname" },
+    { key: "age", errId: "err-age" },
+    { key: "bio", errId: "err-bio" },
+    { key: "source", errId: "err-source" },
+    { key: "familiarity", errId: "err-familiarity" },
+    { key: "activity", errId: "err-activity" },
+    { key: "mic", errId: "err-mic" },
+    { key: "rulesPhrase", errId: "err-rules" }
+  ];
+  for (const { key, errId } of checks) {
+    const msg = validators[key]();
+    if (msg) {
+      showError(errId, msg);
+      ok = false;
+    }
   }
-
-  if (!bio) { showError("err-bio", "Опишите себя"); ok = false; }
-  else if (bio.length > 1000) { showError("err-bio", "Максимум 1000 символов"); ok = false; }
-
-  if (!source) { showError("err-source", "Выберите вариант"); ok = false; }
-
-  if (!familiarity) { showError("err-familiarity", "Напишите, как давно вы с нами"); ok = false; }
-  else if (familiarity.length > 1000) { showError("err-familiarity", "Максимум 1000 символов"); ok = false; }
-
-  if (!activity) { showError("err-activity", "Опишите, чем хотите заниматься"); ok = false; }
-
-  if (!mic) { showError("err-mic", "Выберите вариант"); ok = false; }
-
-  if (!rulesPhrase) { showError("err-rules", "Укажите кодовую фразу"); ok = false; }
-  else if (rulesPhrase.length > 50) { showError("err-rules", "Не более 50 символов"); ok = false; }
-
   if (!ok) return;
+
+  // Инициализируем аудиоконтекст пока пользовательский жест «свежий»
+  ensureAudioCtx();
 
   submitBtn.disabled = true;
   submitBtn.textContent = "Отправляем...";
 
   let number = "-";
-  try { number = await getNextNumber(); } catch (err) { console.error(err); }
+  try {
+    number = await getNextNumber();
+  } catch (err) {
+    console.error(err);
+  }
 
   const payload = {
     username: "Анкета Elysium",
@@ -1074,6 +1885,11 @@ form.addEventListener("submit", async e => {
     applicationNumber.innerHTML = 'Заявка № <strong>' + number + '</strong>';
     formWrap.classList.add("hidden");
     success.classList.remove("hidden");
+
+    // Побочные эффекты успеха
+    clearDraft();
+    playSuccessSound();
+    if (navigator.vibrate) { try { navigator.vibrate([80, 40, 80]); } catch (e) {} }
   } catch (err) {
     console.error(err);
     showError("err-form", "Не удалось отправить заявку. Попробуйте ещё раз.");
@@ -1082,15 +1898,20 @@ form.addEventListener("submit", async e => {
   }
 });
 
+/* ============================================================
+   AGAIN
+   ============================================================ */
 againBtn.addEventListener("click", () => {
   form.reset();
   clearErrors();
+  clearDraft();
   submitBtn.disabled = false;
   submitBtn.textContent = "Отправить заявку";
   startedAt.value = String(Date.now());
   applicationNumber.innerHTML = 'Заявка № <strong>-</strong>';
   success.classList.add("hidden");
   formWrap.classList.remove("hidden");
+  updateFormProgress();
 });
 </script>
 </body>
