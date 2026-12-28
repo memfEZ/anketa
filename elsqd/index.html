@@ -754,11 +754,53 @@
       .back-to-top svg{width:32px; height:32px}
     }
 
-    /* iOS: усиленное подавление rubber-band overscroll */
+      /* ===== ФИКСЫ ДЛЯ МОБИЛОК (перекрывают всё выше) ===== */
+    @media (max-width: 900px){
+      body{
+        background-attachment: scroll !important;
+      }
+    }
+
+    @media (max-width: 768px){
+      /* 1. Убираем градиентную полосу, которая выскакивает поверх элементов */
+      .scroll-progress{
+        display:none !important;
+      }
+
+      /* 2. Убираем прыжки высоты при скрытии панели браузера (100dvh -> 100svh) */
+      body{
+        min-height: 100svh !important;
+      }
+
+      /* 3. Убираем пустоту под футером: padding переносим ВНУТРЬ футера */
+      body{
+        padding-bottom: 0 !important;
+      }
+      footer{
+        padding: 24px 0 calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+        background: linear-gradient(180deg, rgba(7,6,15,.85), rgba(7,6,15,.98)) !important;
+      }
+      .foot{
+        padding: 0 16px;
+      }
+
+      /* 4. Кнопка «наверх» больше не наезжает на футер */
+      .back-to-top{
+        bottom: calc(146px + env(safe-area-inset-bottom, 0px)) !important;
+        right: 14px !important;
+      }
+
+      /* 5. Нижняя рейка с учётом safe-area на iPhone */
+      .side-rail{
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+    }
+
+    /* 6. Страховка от iOS rubber-band */
     @supports (-webkit-touch-callout: none){
       html, body{
-        overscroll-behavior: none;
-        overflow-anchor: none;
+        overscroll-behavior: none !important;
+        overflow-anchor: none !important;
       }
     }
   </style>
