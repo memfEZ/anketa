@@ -1876,4 +1876,27 @@ form.addEventListener("submit", async e => {
     if (navigator.vibrate) { try { navigator.vibrate([80, 40, 80]); } catch (e) {} }
   } catch (err) {
     console.error(err);
-    showError("err-form", "Не удалось отправить за
+    showError("err-form", "Не удалось отправить заявку. Попробуйте ещё раз.");
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Отправить заявку";
+  }
+});
+
+/* ============================================================
+   AGAIN
+   ============================================================ */
+againBtn.addEventListener("click", () => {
+  form.reset();
+  clearErrors();
+  clearDraft();
+  submitBtn.disabled = false;
+  submitBtn.textContent = "Отправить заявку";
+  startedAt.value = String(Date.now());
+  applicationNumber.innerHTML = 'Заявка № <strong>-</strong>';
+  success.classList.add("hidden");
+  formWrap.classList.remove("hidden");
+  updateFormProgress();
+});
+</script>
+</body>
+</html>
