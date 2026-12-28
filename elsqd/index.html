@@ -46,11 +46,11 @@
       --danger:#ff859d;
     }
     *{box-sizing:border-box}
-  html{scroll-behavior:smooth; overscroll-behavior:none; overflow-x:clip}
-  body{
-  margin:0; min-height:100vh; min-height:100svh; display:flex; flex-direction:column;
-  overscroll-behavior:none;
-  color:var(--text); font-family:Manrope,system-ui,sans-serif; line-height:1.65; overflow-x:clip;
+    html{scroll-behavior:smooth; overscroll-behavior:none; overflow-x:clip}
+    body{
+      margin:0; min-height:100vh; display:flex; flex-direction:column;
+      overscroll-behavior:none; overflow-x:clip;
+      color:var(--text); font-family:Manrope,system-ui,sans-serif; line-height:1.65;
       background-color:var(--bg);
       background-image:
         radial-gradient(900px 600px at 10% 0%, rgba(109, 40, 217, .26), transparent 60%),
@@ -67,25 +67,26 @@
     .wrap{width:min(1080px,calc(100% - 40px));margin-left:max(20px,5vw);margin-right:auto;transition:width .3s}
 
     /* ===== SCROLL PROGRESS ===== */
-   .scroll-progress{
-  position:fixed; top:0; left:0;
-  height:3px; width:0;
-  background:linear-gradient(90deg, #a855f7, #34d399);
-  z-index:100;
-  transition:width .08s linear;
-  box-shadow:0 0 12px rgba(168,85,247,.6);
-  pointer-events:none;
-  transform:translateZ(0);
-  will-change:width;
-}
+    .scroll-progress{
+      position:fixed; top:0; left:0;
+      height:3px; width:0;
+      background:linear-gradient(90deg, #a855f7, #34d399);
+      z-index:100;
+      transition:width .08s linear;
+      box-shadow:0 0 12px rgba(168,85,247,.6);
+      pointer-events:none;
+      transform:translateZ(0);
+      will-change:width;
+    }
 
     /* ===== ФОНОВАЯ СЦЕНА ELYSIUM ===== */
-  #scene-wrap{
-  position:fixed; inset:0; width:100vw; height:100vh; height:100svh;
-  z-index:1; pointer-events:none; overflow:hidden;
-  background:#080617; opacity:1;
-  transition:opacity .45s ease, filter .45s ease;
-}
+    #scene-wrap{
+      position:fixed; inset:0; width:100vw;
+      height:100vh; height:100svh;
+      z-index:1; pointer-events:none; overflow:hidden;
+      background:#080617; opacity:1;
+      transition:opacity .45s ease, filter .45s ease;
+    }
     #scene-wrap img{
       display:block; width:100%; height:100%;
       object-fit:cover; object-position:center center;
@@ -541,14 +542,13 @@
     }
 
     /* 900px */
- @media (max-width: 900px){
-  main{padding-right:90px}
-  .side-rail{right:12px; gap:6px; padding:10px 8px}
-  .rail-link{width:50px; height:50px; border-radius:14px}
-  .rail-link svg{width:24px; height:24px}
-  .rail-link:after{right:61px}
-  body{background-attachment:scroll}
-}
+    @media (max-width: 900px){
+      main{padding-right:90px}
+      .side-rail{right:12px; gap:6px; padding:10px 8px}
+      .rail-link{width:50px; height:50px; border-radius:14px}
+      .rail-link svg{width:24px; height:24px}
+      .rail-link:after{right:61px}
+    }
 
     /* 760px */
     @media (max-width: 760px){
@@ -585,7 +585,6 @@
       .rail-link svg{width:23px; height:23px}
       .rail-link:after{display:none}
       .rail-divider{width:1px; height:24px; margin:0 2px}
-      body{padding-bottom:84px}
 
       .hero{padding:34px 0 30px}
       h1{font-size:clamp(36px, 11vw, 54px); letter-spacing:-.05em}
@@ -644,8 +643,8 @@
       .back-to-top svg{width:20px; height:20px}
     }
 
-    /* 380px */
-    @media (max-width: 380px){
+    /* 420px — сжатие рейки под 7 иконок */
+    @media (max-width: 420px){
       .rail-link{width:42px; height:42px; border-radius:12px}
       .rail-link svg{width:20px; height:20px}
       .side-rail{gap:3px; padding:7px 8px}
@@ -754,7 +753,7 @@
       .back-to-top svg{width:32px; height:32px}
     }
 
-      /* ===== ФИКСЫ ДЛЯ МОБИЛОК (перекрывают всё выше) ===== */
+    /* ===== ФИКСЫ ДЛЯ МОБИЛОК (перекрывают всё выше) ===== */
     @media (max-width: 900px){
       body{
         background-attachment: scroll !important;
@@ -822,6 +821,7 @@
   <a class="rail-link rail-hide-mobile" href="#about" aria-label="О нас" data-tip="О нас" onclick="railGo(event, 'about')"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20v-1.2A5.8 5.8 0 0 1 8.8 13h.4a5.8 5.8 0 0 1 5.8 5.8V20z"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6.1M17 14a5.8 5.8 0 0 1 4 5.5v.5"/></svg></a>
   <a class="rail-link" href="#team" aria-label="Команда" data-tip="Команда" onclick="railGo(event, 'team')"><svg viewBox="0 0 24 24"><path d="M4 19.5c.7-3 3.5-4.8 8-4.8s7.3 1.8 8 4.8"/><circle cx="12" cy="7.5" r="4"/></svg></a>
   <a class="rail-link" href="#rules" aria-label="Правила" data-tip="Правила" onclick="railGo(event, 'rules')"><svg viewBox="0 0 24 24"><path d="M6 3.5h9l4 4V21H6z"/><path d="M15 3.5V8h4M9 12h7M9 16h7"/></svg></a>
+  <a class="rail-link" href="#faq" aria-label="FAQ" data-tip="FAQ" onclick="railGo(event, 'faq')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-2.9 3-2.9 3"/><path d="M12 17h.01"/></svg></a>
   <a class="rail-link" href="#anketa" aria-label="Анкета" data-tip="Анкета" onclick="railGo(event, 'anketa')"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v13H4z"/><path d="m5 7 7 5 7-5M8 3v5M16 3v5"/></svg></a>
   <a class="rail-link" href="#modpack" aria-label="Сборка модов" data-tip="Сборка модов" onclick="railGo(event, 'modpack')"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4.5 7.8 7.5 4.4 7.5-4.4M12 12.2V21"/></svg></a>
   <span class="rail-divider"></span>
@@ -1382,15 +1382,15 @@ function showPage(name, railEl) {
   if (page) page.classList.add('active');
   document.body.classList.toggle('subpage', name === 'anketa' || name === 'modpack');
 
-  const rails = document.querySelectorAll('.rail-link:not(.rail-discord)');
-  if (railEl) {
+  const railFor = (href) => document.querySelector(`.rail-link[href="${href}"]`);
+  if (railEl && railEl.classList && railEl.classList.contains('rail-link')) {
     setRailActive(railEl);
-  } else if (name === 'anketa' && rails[4]) {
-    setRailActive(rails[4]);
-  } else if (name === 'modpack' && rails[5]) {
-    setRailActive(rails[5]);
-  } else if (name === 'about' && rails[0]) {
-    setRailActive(rails[0]);
+  } else if (name === 'anketa') {
+    setRailActive(railFor('#anketa'));
+  } else if (name === 'modpack') {
+    setRailActive(railFor('#modpack'));
+  } else if (name === 'about') {
+    setRailActive(railFor('#top'));
   }
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1407,27 +1407,29 @@ function goAbout(anchor, railEl) {
 
 function railGo(e, target) {
   e.preventDefault();
-  const rails = document.querySelectorAll('.rail-link:not(.rail-discord)');
+  const railFor = (href) => document.querySelector(`.rail-link[href="${href}"]`);
   if (target === 'top') {
-    showPage('about', rails[0]);
+    showPage('about', railFor('#top'));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } else if (target === 'about') {
-    goAbout('#about', rails[1]);
+    goAbout('#about', railFor('#about'));
   } else if (target === 'team') {
-    goAbout('#team', rails[2]);
+    goAbout('#team', railFor('#team'));
   } else if (target === 'rules') {
-    goAbout('#rules', rails[3]);
+    goAbout('#rules', railFor('#rules'));
+  } else if (target === 'faq') {
+    goAbout('#faq', railFor('#faq'));
   } else if (target === 'anketa') {
-    showPage('anketa', rails[4]);
+    showPage('anketa', railFor('#anketa'));
   } else if (target === 'modpack') {
-    showPage('modpack', rails[5]);
+    showPage('modpack', railFor('#modpack'));
   }
 }
 
 /* Активная иконка при прокрутке секций */
 (function initRailScrollObserver() {
   if (!('IntersectionObserver' in window)) return;
-  const sectionIds = ['about', 'team', 'rules'];
+  const sectionIds = ['about', 'team', 'rules', 'faq'];
 
   const observer = new IntersectionObserver((entries) => {
     if (document.body.classList.contains('subpage')) return;
@@ -1874,27 +1876,4 @@ form.addEventListener("submit", async e => {
     if (navigator.vibrate) { try { navigator.vibrate([80, 40, 80]); } catch (e) {} }
   } catch (err) {
     console.error(err);
-    showError("err-form", "Не удалось отправить заявку. Попробуйте ещё раз.");
-    submitBtn.disabled = false;
-    submitBtn.textContent = "Отправить заявку";
-  }
-});
-
-/* ============================================================
-   AGAIN
-   ============================================================ */
-againBtn.addEventListener("click", () => {
-  form.reset();
-  clearErrors();
-  clearDraft();
-  submitBtn.disabled = false;
-  submitBtn.textContent = "Отправить заявку";
-  startedAt.value = String(Date.now());
-  applicationNumber.innerHTML = 'Заявка № <strong>-</strong>';
-  success.classList.add("hidden");
-  formWrap.classList.remove("hidden");
-  updateFormProgress();
-});
-</script>
-</body>
-</html>
+    showError("err-form", "Не удалось отправить за
