@@ -504,48 +504,18 @@
       backdrop-filter:blur(12px);
     }
     .foot{
-      display:grid;
-      grid-template-columns:1fr auto 1fr;
+      display:flex;
       align-items:center;
-      gap:24px;
+      justify-content:center;
       width:100%;
+      gap:16px;
     }
     .foot-left{
-      justify-self:start;
       color:var(--muted);
       font-weight:500;
       line-height:1.5;
-      white-space:nowrap;
+      text-align:center;
     }
-    .foot-right-text{
-      justify-self:end;
-      color:var(--muted);
-      font-weight:500;
-      line-height:1.5;
-      white-space:nowrap;
-    }
-    .foot-discord{
-      justify-self:center;
-      width:48px; height:48px; border-radius:14px;
-      display:grid; place-items:center;
-      background:linear-gradient(145deg, rgba(88,101,242,.24), rgba(139,92,246,.18));
-      border:1px solid rgba(120,130,255,.35);
-      color:#a5b4fc;
-      transition:background .2s, color .2s, transform .2s, box-shadow .25s;
-    }
-    .foot-discord:hover{
-      background:linear-gradient(145deg, #5865F2, #7c3aed);
-      color:#fff;
-      transform:translateY(-3px) scale(1.04);
-      box-shadow:0 10px 26px rgba(88,101,242,.45);
-    }
-    .foot-discord svg{
-      width:24px; height:24px;
-      fill:currentColor !important; stroke:none !important;
-      transform-origin:50% 50%;
-    }
-    .foot-discord:hover svg{animation:discord-bounce .7s ease-in-out}
-    .foot-discord.is-clicked svg{animation:discord-spin .55s ease}
 
     .reveal{
       opacity:0; transform:translateY(18px);
@@ -560,14 +530,14 @@
        АДАПТИВ
        ========================================================= */
 
-    /* 1080px: планшет/узкий десктоп */
+    /* 1080px */
     @media (max-width: 1080px){
       #scene-wrap{opacity:.82}
       main{padding-right:136px}
       .wrap{width:min(100% - 32px, 100%); margin:0 auto; padding:0 16px}
     }
 
-    /* 900px: ещё компактнее */
+    /* 900px */
     @media (max-width: 900px){
       main{padding-right:90px}
       .side-rail{right:12px; gap:6px; padding:10px 8px}
@@ -576,7 +546,7 @@
       .rail-link:after{right:61px}
     }
 
-    /* 760px: планшет вертикально */
+    /* 760px */
     @media (max-width: 760px){
       .grid,.members,.radio-group,.mod-list{grid-template-columns:1fr}
       .join,.modpack-banner{flex-direction:column; align-items:flex-start}
@@ -585,16 +555,19 @@
       .hero{padding:44px 0 36px}
       .form-card{padding:24px 18px 22px; border-radius:20px}
       .foot{
-        grid-template-columns:1fr; justify-items:center;
-        text-align:center; gap:14px;
+        flex-direction:column;
+        align-items:center;
+        text-align:center;
+        gap:10px;
       }
-      .foot-left,.foot-right-text{
-        justify-self:center; white-space:normal; font-size:12px;
+      .foot-left{
+        font-size:12px;
+        white-space:normal;
       }
       footer{padding:22px 0}
     }
 
-    /* 600px: мобилка (рейка уходит вниз) */
+    /* 600px */
     @media (max-width: 600px){
       main{padding-right:0}
       .rail-hide-mobile{display:none}
@@ -610,7 +583,6 @@
       .rail-divider{width:1px; height:24px; margin:0 2px}
       body{padding-bottom:84px}
 
-      /* компактнее контент */
       .hero{padding:34px 0 30px}
       h1{font-size:clamp(36px, 11vw, 54px); letter-spacing:-.05em}
       .lead{font-size:15px; line-height:1.6}
@@ -661,8 +633,6 @@
       .mod-item{padding:14px 16px; font-size:13px; border-radius:14px}
       .mod-icon{width:36px; height:36px; flex:0 0 36px; border-radius:10px}
 
-      footer{padding:20px 0; font-size:12px}
-
       .back-to-top{
         bottom:90px; right:16px;
         width:46px; height:46px; border-radius:14px;
@@ -670,7 +640,7 @@
       .back-to-top svg{width:20px; height:20px}
     }
 
-    /* 380px: очень узкие (iPhone SE) */
+    /* 380px */
     @media (max-width: 380px){
       .rail-link{width:42px; height:42px; border-radius:12px}
       .rail-link svg{width:20px; height:20px}
@@ -678,11 +648,9 @@
       .rail-divider{width:1px; height:20px; margin:0 1px}
     }
 
-    /* =========================================================
-       LARGE SCREENS
-       ========================================================= */
+    /* ===== LARGE SCREENS ===== */
 
-    /* 1600px: ноутбуки/большие мониторы */
+    /* 1600px */
     @media (min-width: 1600px){
       main{padding-right:176px}
       .wrap{width:min(1160px, 56vw); margin-left:6vw}
@@ -702,7 +670,7 @@
       .mod-list{grid-template-columns:repeat(3,1fr)}
     }
 
-    /* 2000px: 2K */
+    /* 2000px — 2K */
     @media (min-width: 2000px){
       main{padding-right:220px}
       .wrap{width:min(1440px, 62vw); margin-left:6vw}
@@ -737,7 +705,7 @@
       .back-to-top svg{width:28px; height:28px}
     }
 
-    /* 3000px: 4K */
+    /* 3000px — 4K */
     @media (min-width: 3000px){
       main{padding-right:280px}
       .wrap{width:min(1800px, 64vw); margin-left:6vw}
@@ -774,8 +742,6 @@
       .mod-item{padding:26px 30px; font-size:18px; border-radius:20px}
       .mod-icon{width:54px; height:54px; flex:0 0 54px}
       footer{padding:48px 0; font-size:16px}
-      .foot-discord{width:56px; height:56px; border-radius:16px}
-      .foot-discord svg{width:28px; height:28px}
       .side-rail{right:40px; gap:14px; padding:22px 18px; border-radius:32px}
       .rail-link{width:80px; height:80px; border-radius:24px}
       .rail-link svg{width:38px; height:38px}
@@ -969,13 +935,6 @@
       </details>
 
       <details class="rule-group reveal">
-        <summary>Какую сборку модов использовать?</summary>
-        <div class="rule-content">
-          <p>Мы подготовили специальную сборку от Elysium Squad — она на странице «Сборка модов». В ней только разрешённые моды, которые не нарушают правила сервера.</p>
-        </div>
-      </details>
-
-      <details class="rule-group reveal">
         <summary>Можно ли состоять в другом клане одновременно?</summary>
         <div class="rule-content">
           <p>Нет. Находясь в Elysium Squad, запрещено состоять или вступать в другие кланы. Это одно из главных правил нашего города.</p>
@@ -1017,7 +976,7 @@
                 <div class="form-progress">
                   <div class="form-progress-bar" id="form-progress-bar"></div>
                 </div>
-                <div class="form-progress-text" id="form-progress-text">Заполнено: 0 из 9</div>
+                <div class="form-progress-text" id="form-progress-text">Заполнено: 0 из 7</div>
               </div>
             </div>
 
@@ -1047,30 +1006,13 @@
               </div>
 
               <div class="field">
-                <label class="field-label" for="source">5. От кого узнали о клане? <span class="req">*</span></label>
-                <select id="source">
-                  <option value="">Выберите вариант</option>
-                  <option>От рекламы в игре/Дискорде</option>
-                  <option>От друзей</option>
-                  <option>Другое</option>
-                </select>
-                <div class="error" id="err-source"></div>
-              </div>
-
-              <div class="field">
-                <label class="field-label" for="familiarity">6. Как давно вы с нами? <span class="req">*</span></label>
-                <textarea id="familiarity" placeholder="Напишите, как давно вы с нами" maxlength="1000"></textarea>
-                <div class="error" id="err-familiarity"></div>
-              </div>
-
-              <div class="field">
-                <label class="field-label" for="activity">7. Чем хотите заниматься в клане? <span class="req">*</span></label>
+                <label class="field-label" for="activity">5. Чем хотите заниматься в клане? <span class="req">*</span></label>
                 <textarea id="activity" placeholder="Постройки, Фермы, Добыча ресурсов, Помощь и т.д."></textarea>
                 <div class="error" id="err-activity"></div>
               </div>
 
               <div class="field">
-                <label class="field-label">8. Наличие микрофона <span class="req">*</span></label>
+                <label class="field-label">6. Наличие микрофона <span class="req">*</span></label>
                 <div class="radio-group">
                   <label class="radio-option">
                     <input type="radio" name="mic" value="Есть микрофон">
@@ -1091,7 +1033,7 @@
               </div>
 
               <div class="field">
-                <label class="field-label" for="rulesPhrase">9. Ознакомлены ли Вы с правилами нашего Клана и Дискорда? <span class="req">*</span></label>
+                <label class="field-label" for="rulesPhrase">7. Ознакомлены ли Вы с правилами нашего Клана и Дискорда? <span class="req">*</span></label>
                 <input id="rulesPhrase" type="text" placeholder="Укажите кодовую фразу, спрятанную в правилах" maxlength="50">
                 <div class="error" id="err-rules"></div>
               </div>
@@ -1188,10 +1130,6 @@
 <footer>
   <div class="wrap foot">
     <span class="foot-left">© <span id="copy-year">2025</span> Elysium Squad · Все права защищены</span>
-    <a class="foot-discord" href="https://discord.gg/Uftvv6Q4kg" target="_blank" rel="noopener noreferrer" aria-label="Discord-канал Elysium Squad" title="Discord-канал Elysium Squad">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
-    </a>
-    <span class="foot-right-text">Site created by envy</span>
   </div>
 </footer>
 
@@ -1228,7 +1166,6 @@ bindReveal();
     }
   }
 
-  // Параллакс
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduceMotion && img) {
     let rafId = null;
@@ -1246,7 +1183,6 @@ bindReveal();
     }, { passive: true });
   }
 
-  // Частицы
   if (reduceMotion) return;
   const canvas = document.getElementById('scene-particles');
   if (!canvas) return;
@@ -1349,7 +1285,6 @@ function setRailActive(rail) {
 
   if (!el) return;
 
-  // Если элемент скрыт (например "О нас" на мобилке) — фолбэк на "Главная"
   if (el.getClientRects().length === 0) {
     const href = el.getAttribute('href');
     if (href === '#about') {
@@ -1411,7 +1346,7 @@ function railGo(e, target) {
   }
 }
 
-/* Активная иконка при прокрутке секций (robust, через id → href) */
+/* Активная иконка при прокрутке секций */
 (function initRailScrollObserver() {
   if (!('IntersectionObserver' in window)) return;
   const sectionIds = ['about', 'team', 'rules'];
@@ -1432,7 +1367,7 @@ function railGo(e, target) {
 })();
 
 /* Discord click animation */
-document.querySelectorAll('.discord-animated, .rail-discord, .foot-discord').forEach(a => {
+document.querySelectorAll('.discord-animated, .rail-discord').forEach(a => {
   a.addEventListener('click', () => {
     a.classList.remove('is-clicked');
     void a.offsetWidth;
@@ -1461,8 +1396,6 @@ const nameInput = document.getElementById("name");
 const nicknameInput = document.getElementById("nickname");
 const ageInput = document.getElementById("age");
 const bioInput = document.getElementById("bio");
-const sourceSelect = document.getElementById("source");
-const familiarityInput = document.getElementById("familiarity");
 const activityInput = document.getElementById("activity");
 const rulesInput = document.getElementById("rulesPhrase");
 
@@ -1536,16 +1469,6 @@ const validators = {
     if (v.length > 1000) return "Максимум 1000 символов";
     return "";
   },
-  source: () => {
-    if (!sourceSelect.value) return "Выберите вариант";
-    return "";
-  },
-  familiarity: () => {
-    const v = familiarityInput.value.trim();
-    if (!v) return "Напишите, как давно вы с нами";
-    if (v.length > 1000) return "Максимум 1000 символов";
-    return "";
-  },
   activity: () => {
     const v = activityInput.value.trim();
     if (!v) return "Опишите, чем хотите заниматься";
@@ -1569,16 +1492,13 @@ const blurFields = [
   { input: nicknameInput, errId: "err-nickname", key: "nickname" },
   { input: ageInput, errId: "err-age", key: "age" },
   { input: bioInput, errId: "err-bio", key: "bio" },
-  { input: sourceSelect, errId: "err-source", key: "source" },
-  { input: familiarityInput, errId: "err-familiarity", key: "familiarity" },
   { input: activityInput, errId: "err-activity", key: "activity" },
   { input: rulesInput, errId: "err-rules", key: "rulesPhrase" }
 ];
 
 blurFields.forEach(({ input, errId, key }) => {
   input.addEventListener("blur", () => {
-    // Не показываем ошибку пустого поля при простом перелистывании
-    if (input.value.trim() === "" && input !== sourceSelect) return;
+    if (input.value.trim() === "") return;
     const msg = validators[key]();
     const errEl = document.getElementById(errId);
     if (!errEl) return;
@@ -1603,12 +1523,12 @@ document.querySelectorAll('input[name="mic"]').forEach(r => {
 });
 
 /* ============================================================
-   PROGRESS BAR
+   PROGRESS BAR (6 текстовых + 1 радио = 7)
    ============================================================ */
 function updateFormProgress() {
   const fields = [
     nameInput, nicknameInput, ageInput, bioInput,
-    sourceSelect, familiarityInput, activityInput, rulesInput
+    activityInput, rulesInput
   ];
   let filled = 0;
   fields.forEach(f => { if (f.value.trim()) filled++; });
@@ -1625,7 +1545,7 @@ form.addEventListener("change", updateFormProgress);
 /* ============================================================
    DRAFT (localStorage)
    ============================================================ */
-const DRAFT_KEY = "elysium_anketa_draft_v1";
+const DRAFT_KEY = "elysium_anketa_draft_v2";
 const DRAFT_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 let draftTimer = null;
@@ -1642,8 +1562,6 @@ function saveDraft() {
       nickname: nicknameInput.value,
       age: ageInput.value,
       bio: bioInput.value,
-      source: sourceSelect.value,
-      familiarity: familiarityInput.value,
       activity: activityInput.value,
       mic: micEl ? micEl.value : "",
       rulesPhrase: rulesInput.value,
@@ -1667,8 +1585,6 @@ function loadDraft() {
     if (draft.nickname) { nicknameInput.value = draft.nickname; restored = true; }
     if (draft.age) { ageInput.value = draft.age; restored = true; }
     if (draft.bio) { bioInput.value = draft.bio; restored = true; }
-    if (draft.source) { sourceSelect.value = draft.source; restored = true; }
-    if (draft.familiarity) { familiarityInput.value = draft.familiarity; restored = true; }
     if (draft.activity) { activityInput.value = draft.activity; restored = true; }
     if (draft.mic) {
       const r = document.querySelector(`input[name="mic"][value="${draft.mic}"]`);
@@ -1683,15 +1599,13 @@ function clearDraft() {
   try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
 }
 
-[nameInput, nicknameInput, ageInput, bioInput, familiarityInput, activityInput, rulesInput].forEach(el => {
+[nameInput, nicknameInput, ageInput, bioInput, activityInput, rulesInput].forEach(el => {
   el.addEventListener("input", scheduleSave);
 });
-sourceSelect.addEventListener("change", scheduleSave);
 document.querySelectorAll('input[name="mic"]').forEach(r => {
   r.addEventListener("change", scheduleSave);
 });
 
-// Восстанавливаем черновик и корректируем timestamp, чтобы не сработал антибот
 if (loadDraft()) {
   startedAt.value = String(Date.now() - 10000);
 }
@@ -1734,7 +1648,7 @@ function playSuccessSound() {
 }
 
 /* ============================================================
-   COUNTER (с кэшированием рабочего endpoint)
+   COUNTER
    ============================================================ */
 async function fetchWithTimeout(url, ms = 3500) {
   const ctrl = new AbortController();
@@ -1753,7 +1667,6 @@ function extractNumber(d) {
 }
 
 async function getNextNumber() {
-  // 1) Пробуем последний удачный endpoint
   if (counterEndpoint) {
     try {
       const r = await fetchWithTimeout(counterEndpoint);
@@ -1768,7 +1681,6 @@ async function getNextNumber() {
     }
   }
 
-  // 2) Перебор всех endpoints
   const endpoints = [
     `https://abacus.jasoncameron.dev/hit/${COUNTER_NAMESPACE}/${COUNTER_KEY}`,
     `https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_KEY}/up`,
@@ -1810,8 +1722,6 @@ form.addEventListener("submit", async e => {
   const nickname = nicknameInput.value.trim();
   const age = ageInput.value.trim();
   const bio = bioInput.value.trim();
-  const source = sourceSelect.value;
-  const familiarity = familiarityInput.value.trim();
   const activity = activityInput.value.trim();
   const micEl = document.querySelector('input[name="mic"]:checked');
   const mic = micEl ? micEl.value : "";
@@ -1823,8 +1733,6 @@ form.addEventListener("submit", async e => {
     { key: "nickname", errId: "err-nickname" },
     { key: "age", errId: "err-age" },
     { key: "bio", errId: "err-bio" },
-    { key: "source", errId: "err-source" },
-    { key: "familiarity", errId: "err-familiarity" },
     { key: "activity", errId: "err-activity" },
     { key: "mic", errId: "err-mic" },
     { key: "rulesPhrase", errId: "err-rules" }
@@ -1838,7 +1746,6 @@ form.addEventListener("submit", async e => {
   }
   if (!ok) return;
 
-  // Инициализируем аудиоконтекст пока пользовательский жест «свежий»
   ensureAudioCtx();
 
   submitBtn.disabled = true;
@@ -1861,8 +1768,6 @@ form.addEventListener("submit", async e => {
         { name: "🏷️ Никнейм", value: nickname.slice(0, 256), inline: true },
         { name: "🎂 Возраст", value: age.slice(0, 16), inline: true },
         { name: "📝 О себе", value: truncateDiscord(bio, 1024), inline: false },
-        { name: "📢 От кого узнали", value: source.slice(0, 256), inline: false },
-        { name: "🕰️ Как давно вы с нами", value: truncateDiscord(familiarity, 1024), inline: false },
         { name: "🏗️ Чем хочет заниматься", value: truncateDiscord(activity, 1024), inline: false },
         { name: "🎤 Микрофон", value: mic.slice(0, 64), inline: true },
         { name: "🔑 Кодовая фраза", value: rulesPhrase.slice(0, 256), inline: true }
@@ -1886,7 +1791,6 @@ form.addEventListener("submit", async e => {
     formWrap.classList.add("hidden");
     success.classList.remove("hidden");
 
-    // Побочные эффекты успеха
     clearDraft();
     playSuccessSound();
     if (navigator.vibrate) { try { navigator.vibrate([80, 40, 80]); } catch (e) {} }
