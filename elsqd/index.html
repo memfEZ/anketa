@@ -46,11 +46,11 @@
       --danger:#ff859d;
     }
     *{box-sizing:border-box}
-  html{scroll-behavior:smooth; overscroll-behavior-y:none}
-   body{
-  margin:0; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column;
-  overscroll-behavior-y:none;
-  color:var(--text); font-family:Manrope,system-ui,sans-serif; line-height:1.65; overflow-x:hidden;
+  html{scroll-behavior:smooth; overscroll-behavior:none; overflow-x:clip}
+  body{
+  margin:0; min-height:100vh; min-height:100svh; display:flex; flex-direction:column;
+  overscroll-behavior:none;
+  color:var(--text); font-family:Manrope,system-ui,sans-serif; line-height:1.65; overflow-x:clip;
       background-color:var(--bg);
       background-image:
         radial-gradient(900px 600px at 10% 0%, rgba(109, 40, 217, .26), transparent 60%),
@@ -67,23 +67,25 @@
     .wrap{width:min(1080px,calc(100% - 40px));margin-left:max(20px,5vw);margin-right:auto;transition:width .3s}
 
     /* ===== SCROLL PROGRESS ===== */
-    .scroll-progress{
-      position:fixed; top:0; left:0;
-      height:3px; width:0;
-      background:linear-gradient(90deg, #a855f7, #34d399);
-      z-index:100;
-      transition:width .08s linear;
-      box-shadow:0 0 12px rgba(168,85,247,.6);
-      pointer-events:none;
-    }
+   .scroll-progress{
+  position:fixed; top:0; left:0;
+  height:3px; width:0;
+  background:linear-gradient(90deg, #a855f7, #34d399);
+  z-index:100;
+  transition:width .08s linear;
+  box-shadow:0 0 12px rgba(168,85,247,.6);
+  pointer-events:none;
+  transform:translateZ(0);
+  will-change:width;
+}
 
     /* ===== ФОНОВАЯ СЦЕНА ELYSIUM ===== */
-    #scene-wrap{
-      position:fixed; inset:0; width:100vw; height:100vh;
-      z-index:1; pointer-events:none; overflow:hidden;
-      background:#080617; opacity:1;
-      transition:opacity .45s ease, filter .45s ease;
-    }
+  #scene-wrap{
+  position:fixed; inset:0; width:100vw; height:100vh; height:100svh;
+  z-index:1; pointer-events:none; overflow:hidden;
+  background:#080617; opacity:1;
+  transition:opacity .45s ease, filter .45s ease;
+}
     #scene-wrap img{
       display:block; width:100%; height:100%;
       object-fit:cover; object-position:center center;
@@ -539,13 +541,14 @@
     }
 
     /* 900px */
-    @media (max-width: 900px){
-      main{padding-right:90px}
-      .side-rail{right:12px; gap:6px; padding:10px 8px}
-      .rail-link{width:50px; height:50px; border-radius:14px}
-      .rail-link svg{width:24px; height:24px}
-      .rail-link:after{right:61px}
-    }
+ @media (max-width: 900px){
+  main{padding-right:90px}
+  .side-rail{right:12px; gap:6px; padding:10px 8px}
+  .rail-link{width:50px; height:50px; border-radius:14px}
+  .rail-link svg{width:24px; height:24px}
+  .rail-link:after{right:61px}
+  body{background-attachment:scroll}
+}
 
     /* 760px */
     @media (max-width: 760px){
@@ -749,6 +752,14 @@
       .rail-link:after{right:92px; font-size:13px; padding:9px 15px}
       .back-to-top{width:68px; height:68px; border-radius:20px}
       .back-to-top svg{width:32px; height:32px}
+    }
+
+    /* iOS: усиленное подавление rubber-band overscroll */
+    @supports (-webkit-touch-callout: none){
+      html, body{
+        overscroll-behavior: none;
+        overflow-anchor: none;
+      }
     }
   </style>
 </head>
