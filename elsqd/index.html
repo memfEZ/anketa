@@ -510,7 +510,7 @@
     .foot{
       display:flex;
       align-items:center;
-      justify-content:center;
+      justify-content:flex-start;
       width:100%;
       gap:16px;
     }
@@ -518,7 +518,7 @@
       color:var(--muted);
       font-weight:500;
       line-height:1.5;
-      text-align:center;
+      text-align:left;
     }
 
     .reveal{
@@ -560,13 +560,14 @@
       .form-card{padding:24px 18px 22px; border-radius:20px}
       .foot{
         flex-direction:column;
-        align-items:center;
-        text-align:center;
+        align-items:flex-start;
+        text-align:left;
         gap:10px;
       }
       .foot-left{
         font-size:12px;
         white-space:normal;
+        text-align:left;
       }
       footer{padding:22px 0}
     }
@@ -778,9 +779,6 @@
       footer{
         padding: 24px 0 calc(96px + env(safe-area-inset-bottom, 0px)) !important;
         background: linear-gradient(180deg, rgba(7,6,15,.85), rgba(7,6,15,.98)) !important;
-      }
-      .foot{
-        padding: 0 16px;
       }
 
       /* 4. Кнопка «наверх» больше не наезжает на футер */
